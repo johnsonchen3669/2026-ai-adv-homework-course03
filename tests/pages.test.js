@@ -33,4 +33,14 @@ describe('Front pages', () => {
     const res = await request(app).get('/checkout');
     expectPage(res, ['id="app"', 'aria-label="結帳進度"', 'id="checkout-form"', 'autocomplete="email"']);
   });
+
+  it('should render order page with payment return state and a live result region', async () => {
+    const res = await request(app).get('/orders/some-order-id?payment=pending');
+    expectPage(res, [
+      'data-order-id="some-order-id"',
+      'data-payment-result="pending"',
+      'id="payment-result"',
+      'aria-live="polite"',
+    ]);
+  });
 });

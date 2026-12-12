@@ -6,40 +6,49 @@ createApp({
 
     const el = document.getElementById('app');
     const orderId = el.dataset.orderId;
-    const paymentResult = ref(el.dataset.paymentResult || null);
+    // ECPay's ClientBackURL lands here with ?payment=pending
+    const returnedFromPayment = el.dataset.paymentResult === 'pending';
 
     const order = ref(null);
     const loading = ref(true);
     const paying = ref(false);
+    // confirm | detail | checking | success | failed
+    const view = ref('confirm');
 
     const statusMap = {
-      pending: { label: '待付款', cls: 'bg-apricot/20 text-apricot' },
-      paid: { label: '已付款', cls: 'bg-sage/20 text-sage' },
-      failed: { label: '付款失敗', cls: 'bg-red-100 text-red-600' },
+      pending: { label: '待付款', cls: 'badge-pending' },
+      paid: { label: '已付款', cls: 'badge-paid' },
+      failed: { label: '付款失敗', cls: 'badge-failed' },
     };
 
-    const paymentMessages = {
-      success: { text: '付款成功！感謝您的購買。', cls: 'bg-sage/10 text-sage border border-sage/20' },
-      failed: { text: '付款失敗，請重試。', cls: 'bg-red-50 text-red-600 border border-red-100' },
-      cancel: { text: '付款已取消。', cls: 'bg-apricot/10 text-apricot border border-apricot/20' },
-      pending: { text: '付款處理中，請點擊「查詢付款狀態」確認結果。', cls: 'bg-apricot/10 text-apricot border border-apricot/20' },
-    };
+    function formatDate(value) {
+      return new Date(value).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
+
+    function viewFor(status) {
+      if (status === 'pending') return 'confirm';
+      return 'detail';
+    }
 
     async function checkPayment() {
       if (!order.value || paying.value) return;
       paying.value = true;
+      const fromResultScreen = view.value === 'checking' || view.value === 'failed';
       try {
         const res = await apiFetch('/api/orders/' + order.value.id + '/check-payment', {
           method: 'POST'
         });
-        order.value = res.data;
+        order.value = { ...order.value, ...res.data };
         if (res.data.status === 'paid') {
-          paymentResult.value = 'success';
+          view.value = 'success';
+        } else if (fromResultScreen) {
+          view.value = 'failed';
         } else {
-          Notification.show(res.message || '尚未完成付款，請稍後再查詢', 'info');
+          Notification.show('綠界尚未收到這筆付款。完成付款後再查詢一次。', 'info');
         }
       } catch (e) {
-        Notification.show(e?.data?.message || '查詢付款狀態失敗', 'error');
+        if (fromResultScreen) view.value = 'failed';
+        Notification.show(e?.data?.message || '暫時無法查詢付款狀態，請稍後再試', 'error');
       } finally {
         paying.value = false;
       }
@@ -49,17 +58,25 @@ createApp({
       try {
         const res = await apiFetch('/api/orders/' + orderId);
         order.value = res.data;
-
-        if (paymentResult.value === 'pending' && order.value.status === 'pending') {
-          await checkPayment();
-        }
       } catch (e) {
-        Notification.show('載入訂單失敗', 'error');
-      } finally {
+        order.value = null;
         loading.value = false;
+        return;
       }
+
+      if (returnedFromPayment && order.value.status === 'pending') {
+        view.value = 'checking';
+        loading.value = false;
+        // Drop ?payment=pending so a reload doesn't repeat the automatic check
+        history.replaceState(null, '', window.location.pathname);
+        await checkPayment();
+        return;
+      }
+
+      view.value = returnedFromPayment && order.value.status === 'paid' ? 'success' : viewFor(order.value.status);
+      loading.value = false;
     });
 
-    return { order, loading, paying, paymentResult, statusMap, paymentMessages, checkPayment };
+    return { order, loading, paying, view, statusMap, formatDate, checkPayment };
   }
 }).mount('#app');
