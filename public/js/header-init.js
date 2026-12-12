@@ -17,6 +17,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // Close the narrow-layout menu after following one of its links
+  const siteMenu = document.getElementById('site-menu');
+  if (siteMenu) {
+    siteMenu.addEventListener('click', function (e) {
+      if (e.target.closest('a') && siteMenu.matches(':popover-open')) siteMenu.hidePopover();
+    });
+  }
+
   if (ordersLink) {
     ordersLink.style.display = Auth.isLoggedIn() ? '' : 'none';
   }

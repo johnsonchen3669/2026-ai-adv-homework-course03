@@ -85,7 +85,10 @@ description: 花漾生活（Flower Life）的設計系統與設計→切版流�
 
 | 時機 | 效果 | 規格 |
 |---|---|---|
-| 按鈕、連結、輸入框 hover / focus | 顏色、邊框、焦點環過渡 | `transition-colors duration-150 ease-out` |
+| 按鈕、連結、輸入框 hover / focus | 顏色、邊框、焦點環過渡；可點元素游標一律為手指 | `transition-colors duration-150 ease-out`、`cursor: pointer` |
+| 按鈕按下 | 底色轉深一階、縮放 0.98 | 100ms |
+| 頁內錨點連結（導覽列「所有花藝」「品牌故事」） | 平滑捲動到區塊，區塊頂端留出 header 高度 | `scroll-behavior: smooth`、`scroll-margin-top` |
+| 手機選單開啟 | 淡入並由上往下移 8px；點選單內連結後自動收起 | 150ms |
 | ProductCard hover | 品名加底線、圖片亮度微升 | `duration-200`；不放大、不浮起、不加陰影 |
 | 加入購物車成功 | 購物車數字徽章放大到 1.15 再回原樣；toast 淡入並上移 8px | 徽章 200ms；toast 200ms 進、3 秒後 150ms 淡出 |
 | Dialog 開關 | 遮罩淡入，面板淡入並上移 8px | 150ms `ease-out` |

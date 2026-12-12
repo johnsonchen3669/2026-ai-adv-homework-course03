@@ -29,6 +29,18 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Tailwind v4 preflight resets buttons to the default cursor */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for],
+  select {
+    cursor: pointer;
   }
 
   body {
@@ -85,7 +97,13 @@
     font-weight: 500;
     letter-spacing: 0.06em;
     white-space: nowrap;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, scale 100ms ease-out;
+
+    &:not(:disabled):active {
+      @media (prefers-reduced-motion: no-preference) {
+        scale: 0.98;
+      }
+    }
 
     &:disabled,
     &[aria-disabled="true"] {
@@ -98,7 +116,8 @@
     background-color: var(--color-moss);
     color: var(--color-surface);
 
-    &:not(:disabled):hover {
+    &:not(:disabled):hover,
+    &:not(:disabled):active {
       background-color: var(--color-moss-deep);
     }
   }
@@ -339,6 +358,24 @@
     border-radius: var(--radius-card);
     background-color: var(--color-surface);
     box-shadow: 0 16px 48px rgb(34 38 30 / 0.12);
+
+    /* Narrow layout: the popover fades and drops in */
+    @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+      opacity: 0;
+      translate: 0 -8px;
+      transition: opacity 150ms ease-out, translate 150ms ease-out, display 150ms, overlay 150ms;
+      transition-behavior: allow-discrete;
+
+      &:popover-open {
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+          opacity: 0;
+          translate: 0 -8px;
+        }
+      }
+    }
 
     & a,
     & button {
