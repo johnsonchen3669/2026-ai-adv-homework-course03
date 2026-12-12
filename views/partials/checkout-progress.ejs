@@ -20,7 +20,7 @@
         <%= bad ? 'border-danger bg-danger text-surface' : (done || now ? 'border-moss bg-moss text-surface' : 'border-line bg-surface text-ink-muted') %>">
         <% if (done) { %><%- include('icon', { name: 'check', cls: 'text-sm' }) %><span class="sr-only">已完成</span><% } else { %><%= n %><% } %>
       </span>
-      <span class="text-sm <%= done || now ? 'text-ink' : 'text-ink-muted' %> <%= now ? 'font-medium' : '' %>"><%= label %></span>
+      <span class="whitespace-nowrap text-sm <%= done || now ? 'text-ink' : 'text-ink-muted' %> <%= now ? 'font-medium' : '' %>"><%= label %></span>
     </li>
     <% }) %>
   </ol>
