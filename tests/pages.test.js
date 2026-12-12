@@ -28,4 +28,9 @@ describe('Front pages', () => {
     const res = await request(app).get('/cart');
     expectPage(res, ['id="app"', 'aria-label="結帳進度"', '<dialog']);
   });
+
+  it('should render checkout with progress and an autofill-ready recipient form', async () => {
+    const res = await request(app).get('/checkout');
+    expectPage(res, ['id="app"', 'aria-label="結帳進度"', 'id="checkout-form"', 'autocomplete="email"']);
+  });
 });

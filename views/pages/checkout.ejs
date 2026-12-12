@@ -1,87 +1,105 @@
-<div id="app">
-  <h1 class="text-2xl font-bold text-text-primary mb-6" style="font-family: 'Noto Serif TC', serif;">結帳</h1>
-
-  <div v-if="loading" class="flex justify-center py-12">
-    <div class="w-8 h-8 border-4 border-rose-primary border-t-transparent rounded-full animate-spin"></div>
+<div id="app" class="container-page pt-6 md:pb-28 md:pt-12">
+  <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+    <h1 class="text-[28px] font-bold md:text-[39px]">結帳</h1>
+    <%- include('../partials/checkout-progress', { step: 2 }) %>
   </div>
 
-  <div v-else class="flex flex-col lg:flex-row gap-8">
-    <!-- Left: Form -->
-    <div class="lg:w-3/5">
-      <div class="bg-white rounded-2xl shadow-sm p-6">
-        <h2 class="font-medium text-text-primary mb-4">收件資訊</h2>
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm text-text-secondary mb-1">收件人姓名</label>
-            <input
-              v-model="form.recipientName"
-              type="text"
-              placeholder="請輸入收件人姓名"
-              class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary transition-colors"
-              :class="{ 'border-red-400': errors.recipientName }"
-            />
-            <p v-if="errors.recipientName" class="text-red-500 text-xs mt-1">{{ errors.recipientName }}</p>
-          </div>
-          <div>
-            <label class="block text-sm text-text-secondary mb-1">Email</label>
-            <input
-              v-model="form.recipientEmail"
-              type="email"
-              placeholder="請輸入 Email"
-              class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary transition-colors"
-              :class="{ 'border-red-400': errors.recipientEmail }"
-            />
-            <p v-if="errors.recipientEmail" class="text-red-500 text-xs mt-1">{{ errors.recipientEmail }}</p>
-          </div>
-          <div>
-            <label class="block text-sm text-text-secondary mb-1">收件地址</label>
-            <input
-              v-model="form.recipientAddress"
-              type="text"
-              placeholder="請輸入收件地址"
-              class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary transition-colors"
-              :class="{ 'border-red-400': errors.recipientAddress }"
-            />
-            <p v-if="errors.recipientAddress" class="text-red-500 text-xs mt-1">{{ errors.recipientAddress }}</p>
-          </div>
-        </div>
-      </div>
+  <div v-if="loading" class="flex justify-center py-24 text-2xl text-moss">
+    <span class="spinner" role="status" aria-label="載入中"></span>
+  </div>
+
+  <div v-else class="mt-5 flex flex-col gap-5 md:mt-10 lg:flex-row lg:items-start lg:gap-12" v-cloak>
+    <!-- Mobile: collapsible summary above the form -->
+    <div class="rounded-[12px] bg-paper-deep lg:hidden">
+      <button type="button" @click="summaryOpen = !summaryOpen" :aria-expanded="summaryOpen" aria-controls="mobile-summary" class="flex w-full items-center justify-between px-4 py-3.5">
+        <span class="flex items-center gap-2 text-sm font-medium">
+          訂單摘要（{{ cartItems.length }} 件）
+          <%- include('../partials/icon', { name: 'chevron-down', cls: 'text-base text-ink-soft transition-transform duration-150' }) %>
+        </span>
+        <span class="price text-[22px]">NT$ {{ grandTotal.toLocaleString() }}</span>
+      </button>
+      <ul id="mobile-summary" v-show="summaryOpen" class="flex flex-col gap-3 border-t border-line px-4 py-4">
+        <li v-for="item in cartItems" :key="item.id" class="flex justify-between gap-3 text-sm">
+          <span class="text-ink-soft">{{ item.product.name }} × {{ item.quantity }}</span>
+          <span>NT$ {{ (item.product.price * item.quantity).toLocaleString() }}</span>
+        </li>
+        <li class="flex justify-between text-sm"><span class="text-ink-soft">運費</span><span>{{ shipping === 0 ? '免運' : 'NT$ ' + shipping }}</span></li>
+      </ul>
     </div>
 
-    <!-- Right: Summary -->
-    <div class="lg:w-2/5">
-      <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-24">
-        <h2 class="font-medium text-text-primary mb-4">訂單摘要</h2>
-        <div class="space-y-3 mb-4">
-          <div v-for="item in cartItems" :key="item.id" class="flex justify-between text-sm">
-            <span class="text-text-secondary">{{ item.product.name }} x {{ item.quantity }}</span>
-            <span class="text-text-primary">NT$ {{ (item.product.price * item.quantity).toLocaleString() }}</span>
+    <form id="checkout-form" @submit.prevent="submitOrder" novalidate class="flex flex-1 flex-col gap-5 md:gap-8">
+      <fieldset class="panel flex flex-col gap-4 p-5 md:gap-6 md:p-8">
+        <legend class="contents">
+          <span class="block font-serif text-lg font-bold md:text-xl">收件資訊</span>
+        </legend>
+        <p class="-mt-2 hidden text-sm text-ink-muted md:block">我們會依這裡的資料配送，並寄送訂單通知信。</p>
+        <div class="grid gap-4 md:grid-cols-2 md:gap-5">
+          <div>
+            <label for="recipient-name" class="field-label">收件人姓名</label>
+            <input id="recipient-name" v-model="form.recipientName" type="text" autocomplete="name" placeholder="請輸入收件人姓名" class="field-input"
+              :aria-invalid="!!errors.recipientName" :aria-describedby="errors.recipientName ? 'recipient-name-error' : null" />
+            <p v-if="errors.recipientName" id="recipient-name-error" class="field-error">{{ errors.recipientName }}</p>
+          </div>
+          <div>
+            <label for="recipient-email" class="field-label">Email</label>
+            <input id="recipient-email" v-model="form.recipientEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" class="field-input"
+              :aria-invalid="!!errors.recipientEmail" :aria-describedby="errors.recipientEmail ? 'recipient-email-error' : null" />
+            <p v-if="errors.recipientEmail" id="recipient-email-error" class="field-error">{{ errors.recipientEmail }}</p>
           </div>
         </div>
-        <div class="border-t border-gray-100 pt-3 space-y-2 text-sm">
-          <div class="flex justify-between">
-            <span class="text-text-secondary">商品小計</span>
-            <span>NT$ {{ cartTotal.toLocaleString() }}</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-text-secondary">運費</span>
-            <span>{{ cartTotal >= 500 ? '免運' : 'NT$ 150' }}</span>
-          </div>
+        <div>
+          <label for="recipient-address" class="field-label">收件地址</label>
+          <input id="recipient-address" v-model="form.recipientAddress" type="text" autocomplete="street-address" placeholder="例如：台北市大安區溫州街 18 巷 3 號" class="field-input"
+            :aria-invalid="!!errors.recipientAddress" :aria-describedby="errors.recipientAddress ? 'recipient-address-error' : null" />
+          <p v-if="errors.recipientAddress" id="recipient-address-error" class="field-error">{{ errors.recipientAddress }}</p>
         </div>
-        <div class="border-t border-gray-100 pt-3 mt-3 flex justify-between items-center">
-          <span class="font-bold text-text-primary">總計</span>
-          <span class="font-bold text-xl text-rose-primary">
-            NT$ {{ (cartTotal + (cartTotal >= 500 ? 0 : 150)).toLocaleString() }}
+      </fieldset>
+
+      <fieldset class="panel flex flex-col gap-4 p-5 md:p-8">
+        <legend class="contents">
+          <span class="block font-serif text-lg font-bold md:text-xl">付款方式</span>
+        </legend>
+        <label class="flex items-center gap-3 rounded-[8px] border-[1.5px] border-moss bg-moss-tint px-4 py-3.5 md:gap-4 md:px-5 md:py-4">
+          <input type="radio" name="payment" value="ecpay" checked class="size-5 accent-moss" />
+          <span class="flex-1">
+            <span class="block text-[15px] font-medium">綠界 ECPay</span>
+            <span class="block text-[13px] text-ink-soft">信用卡、ATM 轉帳、超商代碼。確認訂單後前往綠界頁面付款。</span>
           </span>
+          <%- include('../partials/icon', { name: 'shield-check', cls: 'hidden text-[22px] text-moss md:block' }) %>
+        </label>
+      </fieldset>
+    </form>
+
+    <aside class="flex flex-col gap-4 lg:sticky lg:top-24 lg:w-[420px]" aria-label="訂單摘要">
+      <div class="panel hidden flex-col gap-5 p-7 lg:flex">
+        <h2 class="text-xl font-bold">訂單摘要</h2>
+        <ul class="flex flex-col gap-3.5">
+          <li v-for="item in cartItems" :key="item.id" class="flex items-center gap-3.5">
+            <img :src="item.product.image_url" alt="" class="size-14 rounded-[4px] object-cover" />
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[15px]">{{ item.product.name }}</p>
+              <p class="text-[13px] text-ink-muted">數量 {{ item.quantity }}</p>
+            </div>
+            <p class="text-[15px]">NT$ {{ (item.product.price * item.quantity).toLocaleString() }}</p>
+          </li>
+        </ul>
+        <dl class="flex flex-col gap-2.5 border-t border-line pt-4 text-[15px]">
+          <div class="flex justify-between"><dt class="text-ink-soft">商品小計</dt><dd>NT$ {{ cartTotal.toLocaleString() }}</dd></div>
+          <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd>{{ shipping === 0 ? '免運' : 'NT$ ' + shipping }}</dd></div>
+        </dl>
+        <div class="flex items-end justify-between border-t border-line pt-4">
+          <span class="font-medium">總計</span>
+          <span class="price text-[31px] leading-none">NT$ {{ grandTotal.toLocaleString() }}</span>
         </div>
-        <button
-          @click="submitOrder"
-          :disabled="submitting"
-          class="w-full mt-4 bg-rose-primary text-white py-3 rounded-full text-sm font-medium hover:bg-rose-dark transition-colors disabled:opacity-50"
-        >
-          {{ submitting ? '處理中...' : '確認送出訂單' }}
-        </button>
       </div>
-    </div>
+
+      <div class="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-line bg-surface px-4 pb-4 pt-3 md:-mx-8 md:px-8 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
+        <button type="submit" form="checkout-form" :disabled="submitting" class="btn btn-primary min-h-[52px] w-full">
+          <span v-if="submitting" class="spinner"></span>
+          {{ submitting ? '建立訂單中…' : '建立訂單' }}
+        </button>
+        <p class="text-center text-xs leading-relaxed text-ink-muted md:text-[13px]">建立訂單後，你可以在下一頁再次確認內容，再前往綠界付款。</p>
+      </div>
+    </aside>
   </div>
 </div>
