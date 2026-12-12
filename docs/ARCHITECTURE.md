@@ -53,11 +53,14 @@
 │       ├── admin-header.ejs        # 後台導覽列
 │       ├── admin-sidebar.ejs       # 後台側邊欄
 │       ├── footer.ejs              # 頁尾
+│       ├── icon.ejs                # 線條 SVG 圖示（依名稱輸出）
+│       ├── checkout-progress.ejs   # 結帳進度條（購物車 → 結帳 → 確認 → 付款）
 │       └── notification.ejs        # 通知元件
 │
 ├── public/
+│   ├── images/                     # 首頁主視覺 hero.jpg、品牌故事 story.jpg
 │   ├── css/
-│   │   ├── input.css               # Tailwind CSS 輸入檔
+│   │   ├── input.css               # Tailwind CSS 輸入檔（@theme 為 bloom-design 設計 token）
 │   │   └── output.css              # 編譯後的 CSS
 │   ├── stylesheets/
 │   │   └── style.css               # 額外自訂樣式

@@ -34,6 +34,7 @@ export default defineConfig({
         'tests/orders.test.js',
         'tests/adminProducts.test.js',
         'tests/adminOrders.test.js',
+        'tests/pages.test.js',
       ],
     },
     hookTimeout: 10000,     // beforeAll/afterAll 等 hook 的逾時時間（10 秒）
@@ -52,6 +53,7 @@ export default defineConfig({
 | `tests/orders.test.js` | 建立訂單、空購物車、認證要求、訂單列表、詳情、付款 | 依賴購物車有品項 |
 | `tests/adminProducts.test.js` | 後台商品列表、新增、更新、刪除、權限檢查 | 依賴 admin 帳號 |
 | `tests/adminOrders.test.js` | 後台訂單列表、詳情、狀態篩選 | 依賴訂單存在 + admin 帳號 |
+| `tests/pages.test.js` | 前台與後台頁面能渲染，且保留頁面腳本依賴的 DOM 鉤子（`#app`、`data-*`、`#cart-badge` 等）、404 狀態碼 | 依賴種子商品存在 |
 
 ## 執行順序與依賴關係
 
@@ -67,6 +69,8 @@ orders.test.js        ← 第 4 順位：需要購物車有品項
 adminProducts.test.js ← 第 5 順位：需要 admin token
     ↓
 adminOrders.test.js   ← 第 6 順位：需要訂單存在 + admin token
+    ↓
+pages.test.js         ← 第 7 順位：頁面渲染（只讀取資料）
 ```
 
 **為何要循序執行**：測試間存在資料依賴（例如 cart 測試新增的品項會在 orders 測試中用來建立訂單）。`fileParallelism: false` 確保測試檔案依序執行，避免競態條件。
