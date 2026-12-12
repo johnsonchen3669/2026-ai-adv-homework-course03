@@ -6,13 +6,13 @@ const Notification = {
     if (!el) return;
 
     const colors = {
-      success: 'bg-sage text-white',
-      error: 'bg-red-500 text-white',
-      warning: 'bg-apricot text-white',
-      info: 'bg-gray-700 text-white'
+      success: 'bg-moss text-surface',
+      error: 'bg-danger text-surface',
+      warning: 'bg-terracotta text-surface',
+      info: 'bg-ink text-surface'
     };
 
-    el.className = 'fixed top-20 right-4 z-[100] px-5 py-3 rounded-xl shadow-lg text-sm transition-all duration-300 ' + (colors[type] || colors.info);
+    el.className = 'fixed left-4 right-4 top-20 z-[100] rounded-lg px-5 py-3 text-sm shadow-lg transition-opacity duration-150 sm:left-auto sm:max-w-sm fade-in ' + (colors[type] || colors.info);
     el.textContent = message;
     el.style.display = 'block';
     el.style.opacity = '1';
@@ -20,7 +20,7 @@ const Notification = {
     if (this._timeout) clearTimeout(this._timeout);
     this._timeout = setTimeout(() => {
       el.style.opacity = '0';
-      setTimeout(() => { el.style.display = 'none'; }, 300);
+      setTimeout(() => { el.style.display = 'none'; }, 150);
     }, 3000);
   }
 };

@@ -8,13 +8,12 @@ document.addEventListener('DOMContentLoaded', function () {
       const user = Auth.getUser();
       let html = '';
       if (Auth.isAdmin()) {
-        html += '<a href="/admin/products" class="text-rose-primary hover:text-rose-dark">後台管理</a>';
+        html += '<a href="/admin/products">後台管理</a>';
       }
-      html += '<span class="text-text-secondary">' + (user?.name || '') + '</span>';
-      html += '<button onclick="Auth.logout()" class="text-text-muted hover:text-rose-primary transition-colors">登出</button>';
+      html += '<button type="button" onclick="Auth.logout()" class="site-menu-cta">登出 ' + escapeHtml(user?.name || '') + '</button>';
       authNav.innerHTML = html;
     } else {
-      authNav.innerHTML = '<a href="/login" class="bg-rose-primary text-white px-4 py-1.5 rounded-full hover:bg-rose-dark transition-colors">登入</a>';
+      authNav.innerHTML = '<a href="/login" class="site-menu-cta">登入</a>';
     }
   }
 
@@ -31,3 +30,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }).catch(function () {});
   }
 });
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// Called by page scripts after a successful add-to-cart
+function bumpCartBadge(delta) {
+  const badge = document.getElementById('cart-badge');
+  if (!badge) return;
+  badge.textContent = parseInt(badge.textContent || '0') + delta;
+  badge.style.display = 'flex';
+  badge.classList.remove('badge-bump');
+  void badge.offsetWidth;
+  badge.classList.add('badge-bump');
+}
