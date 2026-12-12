@@ -83,8 +83,13 @@
   }
 }
 
-@layer components {
+@utility panel {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
 
+@layer components {
   .btn {
     display: inline-flex;
     align-items: center;
@@ -186,12 +191,6 @@
     margin-top: 4px;
     font-size: 12px;
     color: var(--color-danger);
-  }
-
-  .panel {
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    background-color: var(--color-surface);
   }
 
   .badge {

@@ -34,6 +34,23 @@ describe('Front pages', () => {
     expectPage(res, ['id="app"', 'aria-label="結帳進度"', 'id="checkout-form"', 'autocomplete="email"']);
   });
 
+  it('should render login with tabs and password autofill hints', async () => {
+    const res = await request(app).get('/login');
+    expectPage(res, ['id="app"', 'role="tablist"', 'autocomplete="current-password"', 'autocomplete="new-password"']);
+  });
+
+  it('should render my orders page', async () => {
+    const res = await request(app).get('/orders');
+    expectPage(res, ['id="app"', '我的訂單']);
+  });
+
+  it('should render the not-found page with a 404 status and a way home', async () => {
+    const res = await request(app).get('/no-such-page');
+    expect(res.status).toBe(404);
+    expect(res.text).toContain('這一頁找不到了');
+    expect(res.text).toContain('href="/"');
+  });
+
   it('should render order page with payment return state and a live result region', async () => {
     const res = await request(app).get('/orders/some-order-id?payment=pending');
     expectPage(res, [
