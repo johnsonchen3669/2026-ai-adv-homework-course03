@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <%- include('../partials/head') %>
-<body class="min-h-screen flex flex-col">
+<body class="flex min-h-screen flex-col">
   <%- include('../partials/admin-header') %>
-  <div class="flex flex-1">
+  <div class="flex flex-1 flex-col lg:flex-row">
     <%- include('../partials/admin-sidebar') %>
-    <main class="flex-1 p-8 bg-cream">
+    <main class="min-w-0 flex-1 px-4 pb-10 pt-6 lg:px-10 lg:py-8">
       <%- body %>
     </main>
   </div>
-  <%- include('../partials/footer') %>
   <%- include('../partials/notification') %>
 
   <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>

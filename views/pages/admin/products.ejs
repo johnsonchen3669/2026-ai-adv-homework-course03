@@ -1,125 +1,116 @@
 <div id="app">
-  <div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-bold text-text-primary">商品管理</h1>
-    <button
-      @click="openCreate"
-      class="bg-rose-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-rose-dark transition-colors"
-    >
-      + 新增商品
+  <div class="mb-4 flex items-center justify-between gap-4 lg:mb-6">
+    <div>
+      <h1 class="text-[25px] font-bold tracking-[0.08em] lg:text-[28px]">商品管理</h1>
+      <p class="text-xs text-ink-muted lg:text-[13px]" v-if="!loading" v-cloak>共 {{ pagination.total }} 件商品</p>
+    </div>
+    <button type="button" @click="openCreate" class="btn btn-primary min-h-11 px-5 text-sm lg:px-7 lg:text-[15px]">
+      <%- include('../../partials/icon', { name: 'plus' }) %>新增商品
     </button>
   </div>
 
-  <div v-if="loading" class="flex justify-center py-12">
-    <div class="w-8 h-8 border-4 border-rose-primary border-t-transparent rounded-full animate-spin"></div>
+  <div v-if="loading" class="flex justify-center py-16 text-2xl text-moss">
+    <span class="spinner" role="status" aria-label="載入商品中"></span>
   </div>
 
   <template v-else>
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="bg-gray-50 text-text-muted">
-            <th class="text-left px-4 py-3 font-normal">圖片</th>
-            <th class="text-left px-4 py-3 font-normal">商品名稱</th>
-            <th class="text-right px-4 py-3 font-normal">價格</th>
-            <th class="text-right px-4 py-3 font-normal">庫存</th>
-            <th class="text-right px-4 py-3 font-normal">操作</th>
+    <!-- Desktop table -->
+    <div class="hidden overflow-hidden rounded-[12px] border border-line bg-surface lg:block" v-cloak>
+      <table class="w-full text-[15px]">
+        <thead class="bg-paper-deep text-[13px] text-ink-soft">
+          <tr>
+            <th scope="col" class="px-5 py-3 text-left font-normal">商品</th>
+            <th scope="col" class="w-[120px] px-5 py-3 text-right font-normal">價格</th>
+            <th scope="col" class="w-[120px] px-5 py-3 text-right font-normal">庫存</th>
+            <th scope="col" class="w-[200px] px-5 py-3 text-right font-normal">操作</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="product in products" :key="product.id" class="border-t border-gray-50">
-            <td class="px-4 py-3">
-              <img
-                :src="product.image_url || 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=100'"
-                :alt="product.name"
-                class="w-12 h-12 rounded-lg object-cover"
-              />
+          <tr v-for="product in products" :key="product.id" class="border-t border-line">
+            <td class="px-5 py-3">
+              <div class="flex items-center gap-3.5">
+                <img :src="product.image_url" :alt="product.name" class="size-12 rounded-[4px] bg-paper-deep object-cover" />
+                <span>{{ product.name }}</span>
+              </div>
             </td>
-            <td class="px-4 py-3 text-text-primary">{{ product.name }}</td>
-            <td class="px-4 py-3 text-right text-text-secondary">NT$ {{ product.price.toLocaleString() }}</td>
-            <td class="px-4 py-3 text-right text-text-secondary">{{ product.stock }}</td>
-            <td class="px-4 py-3 text-right">
-              <button
-                @click="openEdit(product)"
-                class="text-rose-primary hover:text-rose-dark text-xs border border-rose-primary rounded px-2 py-1 mr-2"
-              >
-                編輯
-              </button>
-              <button
-                @click="confirmDeleteFn(product.id)"
-                class="text-red-500 hover:text-red-600 text-xs border border-red-300 rounded px-2 py-1"
-              >
-                刪除
-              </button>
+            <td class="px-5 py-3 text-right">NT$ {{ product.price.toLocaleString() }}</td>
+            <td class="px-5 py-3 text-right" :class="{ 'text-danger': product.stock <= 0 }">{{ product.stock <= 0 ? '售完' : product.stock }}</td>
+            <td class="px-5 py-3">
+              <div class="flex justify-end gap-2">
+                <button type="button" @click="openEdit(product)" class="btn btn-secondary min-h-[34px] px-3.5 text-[13px]">編輯</button>
+                <button type="button" @click="confirmDeleteFn(product)" class="btn min-h-[34px] border border-danger/25 px-3.5 text-[13px] text-danger hover:bg-danger-tint">刪除</button>
+              </div>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- Pagination -->
-    <div v-if="pagination.totalPages > 1" class="flex justify-center gap-2 mt-6">
-      <button
-        v-for="p in pagination.totalPages"
-        :key="p"
-        @click="loadProducts(p)"
-        class="w-10 h-10 rounded-full text-sm transition-colors"
-        :class="p === pagination.page ? 'bg-rose-primary text-white' : 'bg-white text-text-secondary hover:bg-rose-bg'"
-      >
-        {{ p }}
-      </button>
-    </div>
+    <!-- Mobile cards -->
+    <ul class="flex flex-col gap-3 lg:hidden" v-cloak>
+      <li v-for="product in products" :key="product.id" class="panel flex flex-col gap-3 p-4">
+        <div class="flex items-center gap-3">
+          <img :src="product.image_url" :alt="product.name" class="size-14 rounded-[4px] bg-paper-deep object-cover" />
+          <div class="min-w-0">
+            <p class="truncate text-[15px] font-medium">{{ product.name }}</p>
+            <p class="text-[13px]" :class="product.stock <= 0 ? 'text-danger' : 'text-ink-soft'">NT$ {{ product.price.toLocaleString() }}　庫存 {{ product.stock <= 0 ? '售完' : product.stock }}</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" @click="openEdit(product)" class="btn btn-secondary min-h-10 flex-1 text-[13px]">編輯</button>
+          <button type="button" @click="confirmDeleteFn(product)" class="btn min-h-10 flex-1 border border-danger/25 text-[13px] text-danger hover:bg-danger-tint">刪除</button>
+        </div>
+      </li>
+    </ul>
+
+    <nav v-if="pagination.totalPages > 1" aria-label="商品分頁" class="mt-6 flex justify-center gap-2" v-cloak>
+      <button v-for="p in pagination.totalPages" :key="p" type="button" @click="loadProducts(p)"
+        :aria-current="p === pagination.page ? 'page' : null"
+        class="size-11 rounded-full text-sm transition-colors duration-150"
+        :class="p === pagination.page ? 'bg-moss text-surface' : 'text-ink-soft hover:bg-paper-deep'">{{ p }}</button>
+    </nav>
   </template>
 
-  <!-- Product Modal -->
-  <div v-if="modalVisible" class="fixed inset-0 z-50 flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/40" @click="modalVisible = false"></div>
-    <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-lg mx-4 p-6">
-      <h3 class="text-lg font-semibold text-text-primary mb-4">
-        {{ editingProduct ? '編輯商品' : '新增商品' }}
-      </h3>
-      <form @submit.prevent="handleSave" class="space-y-4">
-        <div>
-          <label class="block text-sm text-text-secondary mb-1">商品名稱 *</label>
-          <input v-model="form.name" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
-        </div>
-        <div>
-          <label class="block text-sm text-text-secondary mb-1">商品描述</label>
-          <textarea v-model="form.description" rows="3" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm text-text-secondary mb-1">價格 *</label>
-            <input v-model.number="form.price" type="number" min="1" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
-          </div>
-          <div>
-            <label class="block text-sm text-text-secondary mb-1">庫存 *</label>
-            <input v-model.number="form.stock" type="number" min="0" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-sm text-text-secondary mb-1">圖片 URL</label>
-          <input v-model="form.image_url" type="text" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
-        </div>
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" @click="modalVisible = false" class="px-4 py-2 text-sm rounded-lg border border-gray-200 text-text-secondary hover:bg-gray-50">取消</button>
-          <button type="submit" :disabled="saving" class="px-4 py-2 text-sm rounded-lg bg-rose-primary text-white hover:bg-rose-dark disabled:opacity-50">
-            {{ saving ? '儲存中...' : '儲存' }}
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Confirm Delete Dialog -->
-  <div v-if="confirmVisible" class="fixed inset-0 z-50 flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/40" @click="confirmVisible = false"></div>
-    <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-sm mx-4 p-6 text-center">
-      <h3 class="text-lg font-semibold text-text-primary mb-2">確認刪除</h3>
-      <p class="text-text-secondary text-sm mb-6">確定要刪除這個商品嗎？此操作無法復原。</p>
-      <div class="flex gap-3 justify-center">
-        <button @click="confirmVisible = false" class="px-4 py-2 text-sm rounded-lg border border-gray-200 text-text-secondary hover:bg-gray-50">取消</button>
-        <button @click="handleDelete" class="px-4 py-2 text-sm rounded-lg bg-red-500 text-white hover:bg-red-600">確認刪除</button>
+  <dialog ref="productDialog" class="confirm-dialog w-[min(100%-32px,520px)]" aria-labelledby="product-dialog-title" @close="modalVisible = false">
+    <h1 id="product-dialog-title" class="text-xl font-bold">{{ editingProduct ? '編輯商品' : '新增商品' }}</h1>
+    <form @submit.prevent="handleSave" class="mt-5 flex flex-col gap-4">
+      <div>
+        <label for="p-name" class="field-label">商品名稱</label>
+        <input id="p-name" v-model="form.name" type="text" required class="field-input" autofocus />
       </div>
-    </div>
-  </div>
+      <div>
+        <label for="p-desc" class="field-label">商品描述</label>
+        <textarea id="p-desc" v-model="form.description" rows="3" class="field-input py-3"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="p-price" class="field-label">價格（NT$）</label>
+          <input id="p-price" v-model.number="form.price" type="number" min="1" required class="field-input" />
+        </div>
+        <div>
+          <label for="p-stock" class="field-label">庫存</label>
+          <input id="p-stock" v-model.number="form.stock" type="number" min="0" required class="field-input" />
+        </div>
+      </div>
+      <div>
+        <label for="p-image" class="field-label">圖片網址</label>
+        <input id="p-image" v-model="form.image_url" type="url" class="field-input" placeholder="https://" />
+      </div>
+      <div class="mt-2 flex justify-end gap-3">
+        <button type="button" @click="modalVisible = false" class="btn btn-secondary min-h-11 px-5">取消</button>
+        <button type="submit" :disabled="saving" class="btn btn-primary min-h-11 px-5">
+          <span v-if="saving" class="spinner"></span>{{ saving ? '儲存中…' : '儲存商品' }}
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog ref="deleteDialog" class="confirm-dialog" aria-labelledby="delete-dialog-title" @close="onDeleteClose">
+    <h1 id="delete-dialog-title" class="text-xl font-bold">刪除這個商品？</h1>
+    <p class="mt-2 text-sm text-ink-soft">「{{ pendingDelete?.name }}」會從商店下架，這個動作無法復原。</p>
+    <form method="dialog" class="mt-6 flex justify-end gap-3">
+      <button value="cancel" class="btn btn-secondary min-h-11 px-5" autofocus>保留</button>
+      <button value="delete" class="btn btn-danger min-h-11 px-5">刪除商品</button>
+    </form>
+  </dialog>
 </div>

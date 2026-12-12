@@ -1,4 +1,4 @@
-const { createApp, ref, onMounted } = Vue;
+const { createApp, ref, watch, onMounted } = Vue;
 
 createApp({
   setup() {
@@ -6,13 +6,19 @@ createApp({
     const pagination = ref({ total: 0, page: 1, limit: 10, totalPages: 0 });
     const loading = ref(true);
 
+    const productDialog = ref(null);
+    const deleteDialog = ref(null);
     const modalVisible = ref(false);
     const editingProduct = ref(null);
     const saving = ref(false);
     const form = ref({ name: '', description: '', price: 0, stock: 0, image_url: '' });
+    const pendingDelete = ref(null);
 
-    const confirmVisible = ref(false);
-    const deleteId = ref('');
+    watch(modalVisible, function (open) {
+      const dialog = productDialog.value;
+      if (open && !dialog.open) dialog.showModal();
+      if (!open && dialog.open) dialog.close();
+    });
 
     async function loadProducts(page) {
       page = page || 1;
@@ -22,7 +28,7 @@ createApp({
         products.value = res.data.products;
         pagination.value = res.data.pagination;
       } catch (e) {
-        Notification.show('載入商品失敗', 'error');
+        Notification.show('商品載入失敗，請重新整理頁面', 'error');
       } finally {
         loading.value = false;
       }
@@ -48,7 +54,7 @@ createApp({
 
     async function handleSave() {
       if (!form.value.name.trim() || form.value.price <= 0) {
-        Notification.show('請填寫必要欄位', 'warning');
+        Notification.show('請填寫商品名稱，價格需大於 0', 'warning');
         return;
       }
       saving.value = true;
@@ -58,36 +64,40 @@ createApp({
             method: 'PUT',
             body: JSON.stringify(form.value)
           });
-          Notification.show('商品已更新', 'success');
+          Notification.show('已更新：' + form.value.name, 'success');
         } else {
           await apiFetch('/api/admin/products', {
             method: 'POST',
             body: JSON.stringify(form.value)
           });
-          Notification.show('商品已新增', 'success');
+          Notification.show('已新增：' + form.value.name, 'success');
         }
         modalVisible.value = false;
         await loadProducts(pagination.value.page);
       } catch (e) {
-        Notification.show('儲存失敗', 'error');
+        Notification.show(e?.data?.message || '儲存失敗，請稍後再試', 'error');
       } finally {
         saving.value = false;
       }
     }
 
-    function confirmDeleteFn(id) {
-      deleteId.value = id;
-      confirmVisible.value = true;
+    function confirmDeleteFn(product) {
+      pendingDelete.value = product;
+      deleteDialog.value.showModal();
     }
 
-    async function handleDelete() {
-      confirmVisible.value = false;
+    async function onDeleteClose() {
+      const dialog = deleteDialog.value;
+      const choice = dialog.returnValue;
+      dialog.returnValue = '';
+      const product = pendingDelete.value;
+      if (choice !== 'delete' || !product) return;
       try {
-        await apiFetch('/api/admin/products/' + deleteId.value, { method: 'DELETE' });
-        Notification.show('商品已刪除', 'success');
+        await apiFetch('/api/admin/products/' + product.id, { method: 'DELETE' });
+        Notification.show('已刪除：' + product.name, 'success');
         await loadProducts(pagination.value.page);
       } catch (e) {
-        Notification.show('刪除失敗', 'error');
+        Notification.show(e?.data?.message || '刪除失敗，請稍後再試', 'error');
       }
     }
 
@@ -97,10 +107,9 @@ createApp({
 
     return {
       products, pagination, loading,
-      modalVisible, editingProduct, saving, form,
-      confirmVisible,
+      productDialog, deleteDialog, modalVisible, editingProduct, saving, form, pendingDelete,
       loadProducts, openCreate, openEdit, handleSave,
-      confirmDeleteFn, handleDelete
+      confirmDeleteFn, onDeleteClose
     };
   }
 }).mount('#app');

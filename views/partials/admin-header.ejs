@@ -1,11 +1,13 @@
-<header class="sticky top-0 z-50 bg-gray-900 text-white shadow-sm">
-  <div class="flex items-center justify-between px-6 h-16">
-    <span class="font-bold text-lg" style="font-family: 'Noto Serif TC', serif;">花漾生活</span>
-    <div id="admin-auth-nav" class="flex items-center gap-4 text-sm">
-      <a href="/" class="text-gray-300 hover:text-white">返回前台</a>
-      <span class="text-gray-600">|</span>
-      <span class="text-gray-400" id="admin-username"></span>
-      <button onclick="Auth.logout()" class="text-gray-300 hover:text-white">登出</button>
+<header class="sticky top-0 z-40 border-b border-line bg-surface">
+  <div class="flex h-14 items-center justify-between px-4 lg:h-16 lg:px-6">
+    <a href="/admin/products" class="flex items-center gap-2.5 lg:gap-3">
+      <span class="font-serif text-lg font-bold tracking-[0.15em] lg:text-xl">花漾生活</span>
+      <span class="rounded-full bg-moss-tint px-2.5 py-0.5 text-xs font-medium text-moss">後台</span>
+    </a>
+    <div id="admin-auth-nav" class="flex items-center gap-5 text-sm">
+      <a href="/" class="hidden text-moss hover:underline lg:inline">返回前台</a>
+      <span class="hidden text-ink-soft lg:inline" id="admin-username"></span>
+      <button type="button" onclick="Auth.logout()" class="btn btn-secondary min-h-9 px-4 text-[13px]">登出</button>
     </div>
   </div>
 </header>

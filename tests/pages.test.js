@@ -51,6 +51,20 @@ describe('Front pages', () => {
     expect(res.text).toContain('href="/"');
   });
 
+  it('should render admin products with the current nav item and native dialogs', async () => {
+    const res = await request(app).get('/admin/products');
+    expect(res.status).toBe(200);
+    expect(res.text).toMatch(/href="\/admin\/products"[^>]*aria-current="page"/);
+    expect(res.text).toContain('<dialog');
+  });
+
+  it('should render admin orders with the current nav item and a status filter', async () => {
+    const res = await request(app).get('/admin/orders');
+    expect(res.status).toBe(200);
+    expect(res.text).toMatch(/href="\/admin\/orders"[^>]*aria-current="page"/);
+    expect(res.text).toContain('aria-label="依狀態篩選"');
+  });
+
   it('should render order page with payment return state and a live result region', async () => {
     const res = await request(app).get('/orders/some-order-id?payment=pending');
     expectPage(res, [

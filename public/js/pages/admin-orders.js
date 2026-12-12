@@ -7,15 +7,27 @@ createApp({
     const loading = ref(true);
     const statusFilter = ref('');
 
+    const detailDialog = ref(null);
     const detailVisible = ref(false);
     const detailOrder = ref(null);
     const detailLoading = ref(false);
 
+    const filters = [
+      { value: '', label: '全部' },
+      { value: 'pending', label: '待付款' },
+      { value: 'paid', label: '已付款' },
+      { value: 'failed', label: '付款失敗', short: '失敗' }
+    ];
+
     const statusMap = {
-      pending: { label: '待付款', cls: 'bg-yellow-100 text-yellow-800' },
-      paid: { label: '已付款', cls: 'bg-green-100 text-green-800' },
-      failed: { label: '付款失敗', cls: 'bg-red-100 text-red-800' },
+      pending: { label: '待付款', cls: 'badge-pending' },
+      paid: { label: '已付款', cls: 'badge-paid' },
+      failed: { label: '付款失敗', cls: 'badge-failed' },
     };
+
+    function formatDate(value) {
+      return new Date(value).toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+    }
 
     async function loadOrders(page) {
       page = page || 1;
@@ -27,11 +39,17 @@ createApp({
         orders.value = res.data.orders;
         pagination.value = res.data.pagination;
       } catch (e) {
-        Notification.show('載入訂單失敗', 'error');
+        Notification.show('訂單載入失敗，請重新整理頁面', 'error');
       } finally {
         loading.value = false;
       }
     }
+
+    watch(detailVisible, function (open) {
+      const dialog = detailDialog.value;
+      if (open && !dialog.open) dialog.showModal();
+      if (!open && dialog.open) dialog.close();
+    });
 
     async function viewDetail(id) {
       detailVisible.value = true;
@@ -40,7 +58,7 @@ createApp({
         const res = await apiFetch('/api/admin/orders/' + id);
         detailOrder.value = res.data;
       } catch (e) {
-        Notification.show('載入訂單詳情失敗', 'error');
+        Notification.show('訂單詳情載入失敗', 'error');
         detailVisible.value = false;
       } finally {
         detailLoading.value = false;
@@ -56,9 +74,9 @@ createApp({
     });
 
     return {
-      orders, pagination, loading, statusFilter,
-      detailVisible, detailOrder, detailLoading,
-      statusMap, loadOrders, viewDetail
+      orders, pagination, loading, statusFilter, filters,
+      detailDialog, detailVisible, detailOrder, detailLoading,
+      statusMap, formatDate, loadOrders, viewDetail
     };
   }
 }).mount('#app');
