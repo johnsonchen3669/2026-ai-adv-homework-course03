@@ -1,18 +1,18 @@
 <div id="app">
   <!-- Hero -->
-  <section class="relative md:h-[600px] lg:h-[720px]">
+  <section class="relative lg:h-[720px]">
     <img
       src="/images/hero.jpg"
       alt="陶瓶中的白色毛茛、淡粉牡丹與橄欖枝花束，擺在亞麻桌布上"
-      class="h-[300px] w-full object-cover object-[78%_center] md:absolute md:inset-0 md:h-full md:object-[70%_center]"
+      class="h-[300px] w-full object-cover object-[78%_center] md:h-[440px] lg:absolute lg:inset-0 lg:h-full lg:object-[70%_center]"
       fetchpriority="high"
     />
-    <div class="container-page relative flex h-full items-start gap-8 pb-12 pt-8 md:items-center md:pb-0 md:pt-0 lg:gap-14">
-      <h1 class="hidden font-serif text-5xl font-bold leading-[1.12] tracking-[0.04em] [writing-mode:vertical-rl] md:block lg:text-[64px]">
+    <div class="container-page relative flex h-full items-start gap-8 pb-12 pt-8 md:pt-10 lg:items-center lg:gap-14 lg:pb-0 lg:pt-0">
+      <h1 class="hidden font-serif text-5xl font-bold leading-[1.12] tracking-[0.04em] [writing-mode:vertical-rl] lg:block lg:text-[64px]">
         讓花回到日常
       </h1>
-      <div class="flex w-full flex-col gap-5 md:max-w-[340px] md:gap-6 lg:max-w-[380px]">
-        <h1 class="font-serif text-[39px] font-bold tracking-[0.08em] md:hidden">讓花回到日常</h1>
+      <div class="flex w-full flex-col gap-5 md:max-w-[560px] lg:max-w-[380px] lg:gap-6">
+        <h1 class="font-serif text-[39px] font-bold tracking-[0.08em] lg:hidden">讓花回到日常</h1>
         <p class="latin text-xl leading-snug text-ink-soft lg:text-[25px]">Seasonal bouquets, hand-tied in Taipei</p>
         <p class="text-[15px] leading-[1.85] text-ink-soft md:text-base">
           花漾生活的花藝師每天清晨到濱江市場挑花，當天整理、當天出貨。不追求最多的花，只挑這一季開得最好的那幾種。
@@ -21,7 +21,7 @@
           <a href="#products" class="btn btn-primary min-h-[52px] sm:min-h-12">選購本季花束</a>
           <a href="#story" class="btn-text hidden sm:inline-flex">認識我們的花藝室</a>
         </div>
-        <p class="flex items-center gap-2 text-[13px] text-ink-soft md:border-t md:border-line md:pt-4 md:text-sm">
+        <p class="flex items-center gap-2 text-[13px] text-ink-soft lg:border-t lg:border-line lg:pt-4 lg:text-sm">
           <%- include('../partials/icon', { name: 'truck', cls: 'text-base text-moss' }) %>
           今日 14:00 前下單，台北市區當日送達
         </p>
