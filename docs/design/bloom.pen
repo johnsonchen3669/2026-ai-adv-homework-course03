@@ -10052,6 +10052,4655 @@
               "width": "fill_container"
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "auc3y",
+          "x": 11200,
+          "y": 0,
+          "name": "06 Login — Desktop",
+          "width": 1440,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ErzxN",
+              "name": "Header Wrap",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "h8RmK",
+                  "type": "ref",
+                  "ref": "kwTQa",
+                  "name": "Header"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WMrRW",
+              "name": "Login Body",
+              "width": "fill_container",
+              "gap": 96,
+              "padding": [
+                64,
+                120,
+                96,
+                120
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cTXiO",
+                  "name": "Login Photo",
+                  "width": 520,
+                  "height": 640,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "generated.png",
+                    "mode": "cover"
+                  },
+                  "cornerRadius": "$radius-image",
+                  "layout": "vertical",
+                  "padding": 32,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TMzFN",
+                      "name": "Photo Caption",
+                      "fill": "#FCFBF7E6",
+                      "cornerRadius": 8,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": [
+                        16,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CGeQq",
+                          "name": "Caption Title",
+                          "fill": "$ink",
+                          "fontFamily": "$font-serif",
+                          "fontSize": 18,
+                          "fontWeight": "500",
+                          "content": "每一束花都是當天整理"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DJ4Rr",
+                          "name": "Caption Latin",
+                          "fill": "$ink-muted",
+                          "fontFamily": "$font-display",
+                          "fontSize": 16,
+                          "fontWeight": "normal",
+                          "fontStyle": "italic",
+                          "content": "Hand-tied in our Taipei studio"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bQ7ee",
+                  "name": "Login Panel",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "padding": 48,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tGIlX",
+                      "name": "Auth Form",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "yUsS7",
+                          "name": "Auth Head",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dQrSG",
+                              "name": "Auth Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 31,
+                              "fontWeight": "700",
+                              "letterSpacing": 2,
+                              "content": "歡迎回來"
+                            },
+                            {
+                              "type": "text",
+                              "id": "g5kwzn",
+                              "name": "Auth Sub",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "登入後即可結帳，並在「我的訂單」查看配送進度。",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "oTrSH",
+                          "name": "Auth Tabs",
+                          "width": "fill_container",
+                          "height": 44,
+                          "fill": "$paper-deep",
+                          "cornerRadius": 999,
+                          "gap": 4,
+                          "padding": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "o0az3N",
+                              "name": "登入 Tab",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "fill": "$surface",
+                              "cornerRadius": 999,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "AU3rI",
+                                  "name": "登入 Tab Label",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "content": "登入"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vS8k7",
+                              "name": "註冊 Tab",
+                              "width": "fill_container",
+                              "height": "fill_container",
+                              "fill": "#00000000",
+                              "cornerRadius": 999,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cyIEd",
+                                  "name": "註冊 Tab Label",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "註冊"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "U37igy",
+                          "type": "ref",
+                          "ref": "y9EiCi",
+                          "name": "Email Field",
+                          "width": "fill_container",
+                          "descendants": {
+                            "xPavV": {
+                              "content": "Email"
+                            },
+                            "g6P79": {
+                              "content": "linyian@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "id": "I6PlNr",
+                          "type": "ref",
+                          "ref": "y9EiCi",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "descendants": {
+                            "xPavV": {
+                              "content": "密碼"
+                            },
+                            "g6P79": {
+                              "content": "••••••••"
+                            }
+                          }
+                        },
+                        {
+                          "id": "GUuKi",
+                          "type": "ref",
+                          "ref": "wJNNW",
+                          "name": "Login CTA",
+                          "width": "fill_container",
+                          "height": 52,
+                          "descendants": {
+                            "KoLAT": {
+                              "content": "登入"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PguB7",
+                          "name": "Switch Row",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "g9KQt",
+                              "name": "Switch Text",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "還沒有帳號？"
+                            },
+                            {
+                              "id": "j0byF",
+                              "type": "ref",
+                              "ref": "c0xQWj",
+                              "name": "Switch Link",
+                              "height": 28,
+                              "descendants": {
+                                "Qebc0": {
+                                  "content": "建立帳號",
+                                  "fontSize": 14
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dTuwE",
+              "name": "Footer Wrap",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "UbZuh",
+                  "type": "ref",
+                  "ref": "br5lN",
+                  "name": "Footer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "dMdRX",
+          "x": 11200,
+          "y": 3800,
+          "name": "06 Login — Mobile",
+          "width": 390,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "Q1TeE9",
+              "type": "ref",
+              "ref": "TIdhr",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "dOIKL",
+              "name": "Login Body",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                16,
+                48,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fIX8x",
+                  "name": "Auth Form",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "e7NMUl",
+                      "name": "Auth Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mW0Oz",
+                          "name": "Auth Title",
+                          "fill": "$ink",
+                          "fontFamily": "$font-serif",
+                          "fontSize": 28,
+                          "fontWeight": "700",
+                          "letterSpacing": 2,
+                          "content": "歡迎回來"
+                        },
+                        {
+                          "type": "text",
+                          "id": "o3d8Sp",
+                          "name": "Auth Sub",
+                          "width": "fill_container",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "content": "登入後即可結帳，並在「我的訂單」查看配送進度。",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ylU19",
+                      "name": "Auth Tabs",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$paper-deep",
+                      "cornerRadius": 999,
+                      "gap": 4,
+                      "padding": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VbOkY",
+                          "name": "登入 Tab",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 999,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "KUdDa",
+                              "name": "登入 Tab Label",
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "登入"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dhG1o",
+                          "name": "註冊 Tab",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "#00000000",
+                          "cornerRadius": 999,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LZIsd",
+                              "name": "註冊 Tab Label",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "註冊"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "isqSs",
+                      "type": "ref",
+                      "ref": "y9EiCi",
+                      "name": "Email Field",
+                      "width": "fill_container",
+                      "descendants": {
+                        "xPavV": {
+                          "content": "Email"
+                        },
+                        "g6P79": {
+                          "content": "linyian@example.com"
+                        }
+                      }
+                    },
+                    {
+                      "id": "jdj4H",
+                      "type": "ref",
+                      "ref": "y9EiCi",
+                      "name": "Password Field",
+                      "width": "fill_container",
+                      "descendants": {
+                        "xPavV": {
+                          "content": "密碼"
+                        },
+                        "g6P79": {
+                          "content": "••••••••"
+                        }
+                      }
+                    },
+                    {
+                      "id": "X06Ehw",
+                      "type": "ref",
+                      "ref": "wJNNW",
+                      "name": "Login CTA",
+                      "width": "fill_container",
+                      "height": 52,
+                      "descendants": {
+                        "KoLAT": {
+                          "content": "登入"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FxOOv",
+                      "name": "Switch Row",
+                      "width": "fill_container",
+                      "gap": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eWTxz",
+                          "name": "Switch Text",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "content": "還沒有帳號？"
+                        },
+                        {
+                          "id": "o4UKch",
+                          "type": "ref",
+                          "ref": "c0xQWj",
+                          "name": "Switch Link",
+                          "height": 28,
+                          "descendants": {
+                            "Qebc0": {
+                              "content": "建立帳號",
+                              "fontSize": 14
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "k3SuD8",
+              "type": "ref",
+              "ref": "Zhfiu",
+              "name": "Footer",
+              "width": "fill_container"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mBWt9",
+          "x": 12800,
+          "y": 0,
+          "name": "07 My Orders — Desktop",
+          "width": 1440,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "I2zdOL",
+              "name": "Header Wrap",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "WnviK",
+                  "type": "ref",
+                  "ref": "kwTQa",
+                  "name": "Header",
+                  "descendants": {
+                    "GYKDI/Iwr5Y": {
+                      "content": "登出"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WqGs6",
+              "name": "Orders Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 32,
+              "padding": [
+                48,
+                120,
+                120,
+                120
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NiQzM",
+                  "name": "Orders Head",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "CRX1k",
+                      "name": "Orders Title",
+                      "fill": "$ink",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 39,
+                      "fontWeight": "700",
+                      "letterSpacing": 2,
+                      "content": "我的訂單"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eXe3E",
+                      "name": "Orders Count",
+                      "fill": "$ink-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "共 4 筆訂單"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GtBYh",
+                  "name": "Orders List",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "w4YxV",
+                      "name": "ORD-20261212-7K3QF Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 32,
+                      "padding": [
+                        24,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ZeC6f",
+                          "name": "ORD-20261212-7K3QF Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yc8Hj",
+                              "name": "ORD-20261212-7K3QF Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FFd0y",
+                                  "name": "ORD-20261212-7K3QF No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261212-7K3QF"
+                                },
+                                {
+                                  "id": "J6Nsu",
+                                  "type": "ref",
+                                  "ref": "i5QRoQ",
+                                  "name": "ORD-20261212-7K3QF Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "gUI9c",
+                              "name": "ORD-20261212-7K3QF Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "2026/12/12 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "OehOf",
+                          "name": "ORD-20261212-7K3QF Amount",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "content": "NT$ 1,560"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "j4fvFI",
+                          "name": "ORD-20261212-7K3QF Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R1p64",
+                      "name": "ORD-20261128-2MPXA Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 32,
+                      "padding": [
+                        24,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WulDV",
+                          "name": "ORD-20261128-2MPXA Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "b5lZBl",
+                              "name": "ORD-20261128-2MPXA Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "o8luCJ",
+                                  "name": "ORD-20261128-2MPXA No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261128-2MPXA"
+                                },
+                                {
+                                  "id": "t8Y5wF",
+                                  "type": "ref",
+                                  "ref": "vuCQw",
+                                  "name": "ORD-20261128-2MPXA Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "QDCaU",
+                              "name": "ORD-20261128-2MPXA Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "2026/11/28 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "F6jNe",
+                          "name": "ORD-20261128-2MPXA Amount",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "content": "NT$ 1,280"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "wA8c4",
+                          "name": "ORD-20261128-2MPXA Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "K5sUZ",
+                      "name": "ORD-20261103-9QDLE Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 32,
+                      "padding": [
+                        24,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EV3x7",
+                          "name": "ORD-20261103-9QDLE Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "cRvR8",
+                              "name": "ORD-20261103-9QDLE Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jphcl",
+                                  "name": "ORD-20261103-9QDLE No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261103-9QDLE"
+                                },
+                                {
+                                  "id": "Uj8Ht",
+                                  "type": "ref",
+                                  "ref": "vuCQw",
+                                  "name": "ORD-20261103-9QDLE Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "sV7OK",
+                              "name": "ORD-20261103-9QDLE Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "2026/11/03 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "L9kkPu",
+                          "name": "ORD-20261103-9QDLE Amount",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "content": "NT$ 3,980"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "eABIb",
+                          "name": "ORD-20261103-9QDLE Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z2jYW",
+                      "name": "ORD-20261019-4HTRB Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 32,
+                      "padding": [
+                        24,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vex4i",
+                          "name": "ORD-20261019-4HTRB Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HYs5g",
+                              "name": "ORD-20261019-4HTRB Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "d5TvwP",
+                                  "name": "ORD-20261019-4HTRB No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261019-4HTRB"
+                                },
+                                {
+                                  "id": "G07tlm",
+                                  "type": "ref",
+                                  "ref": "NRH2q",
+                                  "name": "ORD-20261019-4HTRB Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "G7cRI1",
+                              "name": "ORD-20261019-4HTRB Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "2026/10/19 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "l0iuu",
+                          "name": "ORD-20261019-4HTRB Amount",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 22,
+                          "fontWeight": "600",
+                          "content": "NT$ 890"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "d5UtG",
+                          "name": "ORD-20261019-4HTRB Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YQaxG",
+              "name": "Footer Wrap",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "gL8oo",
+                  "type": "ref",
+                  "ref": "br5lN",
+                  "name": "Footer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pagJt",
+          "x": 12800,
+          "y": 3800,
+          "name": "07 My Orders — Mobile",
+          "width": 390,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "fifmj",
+              "type": "ref",
+              "ref": "TIdhr",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "nQOS4",
+              "name": "Orders Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                24,
+                16,
+                48,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VbtUn",
+                  "name": "Orders Head",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Eds2d",
+                      "name": "Orders Title",
+                      "fill": "$ink",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "letterSpacing": 2,
+                      "content": "我的訂單"
+                    },
+                    {
+                      "type": "text",
+                      "id": "n7Cqf",
+                      "name": "Orders Count",
+                      "fill": "$ink-muted",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "共 4 筆訂單"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BvlIt",
+                  "name": "Orders List",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "GsLYY",
+                      "name": "ORD-20261212-7K3QF Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "o8oiB7",
+                          "name": "ORD-20261212-7K3QF Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "C6S4Ri",
+                              "name": "ORD-20261212-7K3QF Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "YpSLP",
+                                  "name": "ORD-20261212-7K3QF No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261212-7K3QF"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "H5XLbf",
+                              "name": "ORD-20261212-7K3QF Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal",
+                              "content": "2026/12/12 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g91qdg",
+                          "name": "ORD-20261212-7K3QF Right",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JKv2O",
+                              "name": "ORD-20261212-7K3QF Amount",
+                              "fill": "$ink",
+                              "fontFamily": "$font-display",
+                              "fontSize": 20,
+                              "fontWeight": "600",
+                              "content": "NT$ 1,560"
+                            },
+                            {
+                              "id": "wsbsY",
+                              "type": "ref",
+                              "ref": "i5QRoQ",
+                              "name": "ORD-20261212-7K3QF Badge"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "rMlpT",
+                          "name": "ORD-20261212-7K3QF Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zkpqq",
+                      "name": "ORD-20261128-2MPXA Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mQpvs",
+                          "name": "ORD-20261128-2MPXA Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "x1xtY",
+                              "name": "ORD-20261128-2MPXA Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mzX0x",
+                                  "name": "ORD-20261128-2MPXA No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261128-2MPXA"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ttcwr",
+                              "name": "ORD-20261128-2MPXA Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal",
+                              "content": "2026/11/28 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zci2W",
+                          "name": "ORD-20261128-2MPXA Right",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QZUA9",
+                              "name": "ORD-20261128-2MPXA Amount",
+                              "fill": "$ink",
+                              "fontFamily": "$font-display",
+                              "fontSize": 20,
+                              "fontWeight": "600",
+                              "content": "NT$ 1,280"
+                            },
+                            {
+                              "id": "cHetm",
+                              "type": "ref",
+                              "ref": "vuCQw",
+                              "name": "ORD-20261128-2MPXA Badge"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "WNLI5",
+                          "name": "ORD-20261128-2MPXA Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q7HWL4",
+                      "name": "ORD-20261103-9QDLE Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rFMAD",
+                          "name": "ORD-20261103-9QDLE Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "MdWEn",
+                              "name": "ORD-20261103-9QDLE Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GQcEi",
+                                  "name": "ORD-20261103-9QDLE No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261103-9QDLE"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "CTcWt",
+                              "name": "ORD-20261103-9QDLE Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal",
+                              "content": "2026/11/03 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A5Cr8W",
+                          "name": "ORD-20261103-9QDLE Right",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "d7hzLf",
+                              "name": "ORD-20261103-9QDLE Amount",
+                              "fill": "$ink",
+                              "fontFamily": "$font-display",
+                              "fontSize": 20,
+                              "fontWeight": "600",
+                              "content": "NT$ 3,980"
+                            },
+                            {
+                              "id": "WNp2B",
+                              "type": "ref",
+                              "ref": "vuCQw",
+                              "name": "ORD-20261103-9QDLE Badge"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "w8zu3B",
+                          "name": "ORD-20261103-9QDLE Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g5KlS",
+                      "name": "ORD-20261019-4HTRB Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "h162qJ",
+                          "name": "ORD-20261019-4HTRB Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "fGyoH",
+                              "name": "ORD-20261019-4HTRB Top",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bpuVE",
+                                  "name": "ORD-20261019-4HTRB No",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "content": "ORD-20261019-4HTRB"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "gjWev",
+                              "name": "ORD-20261019-4HTRB Date",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal",
+                              "content": "2026/10/19 建立"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kM7ao",
+                          "name": "ORD-20261019-4HTRB Right",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u5Nyc",
+                              "name": "ORD-20261019-4HTRB Amount",
+                              "fill": "$ink",
+                              "fontFamily": "$font-display",
+                              "fontSize": 20,
+                              "fontWeight": "600",
+                              "content": "NT$ 890"
+                            },
+                            {
+                              "id": "JokJG",
+                              "type": "ref",
+                              "ref": "NRH2q",
+                              "name": "ORD-20261019-4HTRB Badge"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "EqiQT",
+                          "name": "ORD-20261019-4HTRB Chevron",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "chevron-right",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "kJztU",
+              "type": "ref",
+              "ref": "Zhfiu",
+              "name": "Footer",
+              "width": "fill_container"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "W7ieF",
+          "x": 14400,
+          "y": 0,
+          "name": "08 Not Found — Desktop",
+          "width": 1440,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "otar5",
+              "name": "Header Wrap",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "o3Hrtc",
+                  "type": "ref",
+                  "ref": "kwTQa",
+                  "name": "Header"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hhNr5",
+              "name": "NotFound Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                160,
+                120
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "RsCeY",
+                  "name": "NotFound Code",
+                  "fill": "$ink-muted",
+                  "fontFamily": "$font-display",
+                  "fontSize": 96,
+                  "fontWeight": "normal",
+                  "fontStyle": "italic",
+                  "content": "404"
+                },
+                {
+                  "type": "text",
+                  "id": "tGz0k",
+                  "name": "NotFound Title",
+                  "fill": "$ink",
+                  "fontFamily": "$font-serif",
+                  "fontSize": 39,
+                  "fontWeight": "700",
+                  "letterSpacing": 2,
+                  "content": "這一頁找不到了"
+                },
+                {
+                  "type": "text",
+                  "id": "a4AByN",
+                  "name": "NotFound Body",
+                  "fill": "$ink-soft",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "normal",
+                  "content": "網址可能打錯了，或這個頁面已經移除。"
+                },
+                {
+                  "id": "LwRgU",
+                  "type": "ref",
+                  "ref": "wJNNW",
+                  "name": "Home CTA",
+                  "descendants": {
+                    "KoLAT": {
+                      "content": "回到首頁"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "R25Vbi",
+              "name": "Footer Wrap",
+              "width": "fill_container",
+              "justifyContent": "center",
+              "children": [
+                {
+                  "id": "ddmp6",
+                  "type": "ref",
+                  "ref": "br5lN",
+                  "name": "Footer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "K33SRh",
+          "x": 14400,
+          "y": 3800,
+          "name": "08 Not Found — Mobile",
+          "width": 390,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "JJ5kp",
+              "type": "ref",
+              "ref": "TIdhr",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "UrsjL",
+              "name": "NotFound Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                96,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EM0BH",
+                  "name": "NotFound Code",
+                  "fill": "$ink-muted",
+                  "fontFamily": "$font-display",
+                  "fontSize": 64,
+                  "fontWeight": "normal",
+                  "fontStyle": "italic",
+                  "content": "404"
+                },
+                {
+                  "type": "text",
+                  "id": "QXw82",
+                  "name": "NotFound Title",
+                  "fill": "$ink",
+                  "fontFamily": "$font-serif",
+                  "fontSize": 28,
+                  "fontWeight": "700",
+                  "letterSpacing": 2,
+                  "content": "這一頁找不到了"
+                },
+                {
+                  "type": "text",
+                  "id": "OFwVv",
+                  "name": "NotFound Body",
+                  "fill": "$ink-soft",
+                  "fontFamily": "$font-sans",
+                  "fontSize": 15,
+                  "fontWeight": "normal",
+                  "content": "網址可能打錯了，或這個頁面已經移除。"
+                },
+                {
+                  "id": "d3vRt",
+                  "type": "ref",
+                  "ref": "wJNNW",
+                  "name": "Home CTA",
+                  "descendants": {
+                    "KoLAT": {
+                      "content": "回到首頁"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "nKs7l",
+              "type": "ref",
+              "ref": "Zhfiu",
+              "name": "Footer",
+              "width": "fill_container"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "eoiG2",
+          "x": 16000,
+          "y": 0,
+          "name": "09 Admin Products — Desktop",
+          "width": 1440,
+          "height": 900,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "DctbE",
+              "name": "Admin Topbar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "fill": "$surface",
+              "padding": [
+                0,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Ln8Sz",
+                  "name": "Admin Brand",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LaA2B",
+                      "name": "Admin Wordmark",
+                      "fill": "$ink",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 20,
+                      "fontWeight": "700",
+                      "letterSpacing": 3,
+                      "content": "花漾生活"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eJ29B",
+                      "name": "Admin Tag",
+                      "fill": "$moss-tint",
+                      "cornerRadius": 999,
+                      "padding": [
+                        2,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Y5E3H",
+                          "name": "Admin Tag Label",
+                          "fill": "$moss",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "後台"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QvgdX",
+                  "name": "Admin Actions",
+                  "gap": 20,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nk5Yl",
+                      "name": "Back Link",
+                      "fill": "$moss",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "返回前台"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jBYkt",
+                      "name": "Admin Name",
+                      "fill": "$ink-soft",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Admin"
+                    },
+                    {
+                      "id": "ajsHw",
+                      "type": "ref",
+                      "ref": "WRhOg",
+                      "name": "Logout",
+                      "height": 36,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "descendants": {
+                        "Iwr5Y": {
+                          "content": "登出",
+                          "fontSize": 13
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wmTvb",
+              "name": "Admin Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cekDD",
+                  "name": "Admin Sidebar",
+                  "width": 232,
+                  "height": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1
+                  },
+                  "fill": "$surface",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    24,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W66tuE",
+                      "name": "商品管理 Nav",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$moss-tint",
+                      "cornerRadius": 8,
+                      "gap": 12,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Zyx1m",
+                          "name": "商品管理 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "package",
+                          "fill": "$moss"
+                        },
+                        {
+                          "type": "text",
+                          "id": "wHk1d",
+                          "name": "商品管理 Label",
+                          "fill": "$moss",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "商品管理"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aZfWl",
+                      "name": "訂單管理 Nav",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "#00000000",
+                      "cornerRadius": 8,
+                      "gap": 12,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "w7vFf",
+                          "name": "訂單管理 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "receipt",
+                          "fill": "$ink-soft"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fCRM1",
+                          "name": "訂單管理 Label",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "訂單管理"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Rj54M",
+                  "name": "Admin Main",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    32,
+                    40
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "H3Ln1",
+                      "name": "Page Head",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ghsLD",
+                          "name": "Page Titles",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hnx9O",
+                              "name": "Page Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 28,
+                              "fontWeight": "700",
+                              "letterSpacing": 2,
+                              "content": "商品管理"
+                            },
+                            {
+                              "type": "text",
+                              "id": "L7Dvwx",
+                              "name": "Page Count",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "共 8 件商品"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "LZeqr",
+                          "type": "ref",
+                          "ref": "wJNNW",
+                          "name": "Create CTA",
+                          "height": 44,
+                          "descendants": {
+                            "KoLAT": {
+                              "content": "新增商品"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wBb3j",
+                      "name": "Products Table",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "fill": "$surface",
+                      "cornerRadius": "$radius-card",
+                      "layout": "vertical",
+                      "clip": true,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "iC9Kd",
+                          "name": "Table Head",
+                          "width": "fill_container",
+                          "fill": "$paper-deep",
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rp6rT",
+                              "name": "商品 Th",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "商品",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Zdqi9",
+                              "name": "價格 Th",
+                              "width": 120,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "價格",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZwFvR",
+                              "name": "庫存 Th",
+                              "width": 120,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "庫存",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "P6OSc5",
+                              "name": "操作 Th",
+                              "width": 180,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "操作",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CSkVc",
+                          "name": "粉色玫瑰花束 Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "EWRc2",
+                              "name": "粉色玫瑰花束 Cell",
+                              "width": "fill_container",
+                              "gap": 14,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "y7JPk",
+                                  "name": "粉色玫瑰花束 Thumb",
+                                  "width": 48,
+                                  "height": 48,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "https://images.unsplash.com/photo-1565279445322-30ab5314ff94?w=200&q=80",
+                                    "mode": "cover"
+                                  },
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZCssI",
+                                  "name": "粉色玫瑰花束 Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "粉色玫瑰花束"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "pA6C2",
+                              "name": "粉色玫瑰花束 Price",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 1,680",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "V6i9s",
+                              "name": "粉色玫瑰花束 Stock",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "18",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vsAcP",
+                              "name": "粉色玫瑰花束 Actions",
+                              "width": 180,
+                              "gap": 8,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "Jj6b0",
+                                  "type": "ref",
+                                  "ref": "WRhOg",
+                                  "name": "Edit",
+                                  "height": 34,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "descendants": {
+                                    "Iwr5Y": {
+                                      "content": "編輯",
+                                      "fontSize": 13
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "yDkhK",
+                                  "name": "Delete",
+                                  "height": 34,
+                                  "stroke": "#A23B3B40",
+                                  "strokeWidth": 1,
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "QV0nq",
+                                      "name": "Delete Label",
+                                      "fill": "$danger",
+                                      "fontFamily": "$font-sans",
+                                      "fontSize": 13,
+                                      "fontWeight": "500",
+                                      "content": "刪除"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dexIw",
+                          "name": "白色百合花禮盒 Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "G8vTX",
+                              "name": "白色百合花禮盒 Cell",
+                              "width": "fill_container",
+                              "gap": 14,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "X8Jx2Z",
+                                  "name": "白色百合花禮盒 Thumb",
+                                  "width": 48,
+                                  "height": 48,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "https://images.unsplash.com/photo-1555596112-ca9a1e964e13?w=200&q=80",
+                                    "mode": "cover"
+                                  },
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Fnaol",
+                                  "name": "白色百合花禮盒 Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "白色百合花禮盒"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "H52xOD",
+                              "name": "白色百合花禮盒 Price",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 1,280",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "SemSr",
+                              "name": "白色百合花禮盒 Stock",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "25",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MXiff",
+                              "name": "白色百合花禮盒 Actions",
+                              "width": 180,
+                              "gap": 8,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "mVIRi",
+                                  "type": "ref",
+                                  "ref": "WRhOg",
+                                  "name": "Edit",
+                                  "height": 34,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "descendants": {
+                                    "Iwr5Y": {
+                                      "content": "編輯",
+                                      "fontSize": 13
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "SrrJL",
+                                  "name": "Delete",
+                                  "height": 34,
+                                  "stroke": "#A23B3B40",
+                                  "strokeWidth": 1,
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "hSNox",
+                                      "name": "Delete Label",
+                                      "fill": "$danger",
+                                      "fontFamily": "$font-sans",
+                                      "fontSize": 13,
+                                      "fontWeight": "500",
+                                      "content": "刪除"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e12Bqu",
+                          "name": "繽紛向日葵花束 Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "wuJhV",
+                              "name": "繽紛向日葵花束 Cell",
+                              "width": "fill_container",
+                              "gap": 14,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "YxrMY",
+                                  "name": "繽紛向日葵花束 Thumb",
+                                  "width": 48,
+                                  "height": 48,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "https://images.unsplash.com/photo-1543409777-30250849aa3e?w=200&q=80",
+                                    "mode": "cover"
+                                  },
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZG60t",
+                                  "name": "繽紛向日葵花束 Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "繽紛向日葵花束"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "AO7Ev",
+                              "name": "繽紛向日葵花束 Price",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 980",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "qARDx",
+                              "name": "繽紛向日葵花束 Stock",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "29",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "j5zvKa",
+                              "name": "繽紛向日葵花束 Actions",
+                              "width": 180,
+                              "gap": 8,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "uNcPT",
+                                  "type": "ref",
+                                  "ref": "WRhOg",
+                                  "name": "Edit",
+                                  "height": 34,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "descendants": {
+                                    "Iwr5Y": {
+                                      "content": "編輯",
+                                      "fontSize": 13
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "EgmXJ",
+                                  "name": "Delete",
+                                  "height": 34,
+                                  "stroke": "#A23B3B40",
+                                  "strokeWidth": 1,
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "kUVft",
+                                      "name": "Delete Label",
+                                      "fill": "$danger",
+                                      "fontFamily": "$font-sans",
+                                      "fontSize": 13,
+                                      "fontWeight": "500",
+                                      "content": "刪除"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ro4Fm",
+                          "name": "紫色鬱金香盆栽 Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "NEl1A",
+                              "name": "紫色鬱金香盆栽 Cell",
+                              "width": "fill_container",
+                              "gap": 14,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "BysZO",
+                                  "name": "紫色鬱金香盆栽 Thumb",
+                                  "width": 48,
+                                  "height": 48,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "https://images.unsplash.com/photo-1668170782281-330e987237ba?w=200&q=80",
+                                    "mode": "cover"
+                                  },
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZsuCz",
+                                  "name": "紫色鬱金香盆栽 Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "紫色鬱金香盆栽"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "SyCer",
+                              "name": "紫色鬱金香盆栽 Price",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 750",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "hNsM2",
+                              "name": "紫色鬱金香盆栽 Stock",
+                              "width": 120,
+                              "fill": "$danger",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "售完",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aXQAs",
+                              "name": "紫色鬱金香盆栽 Actions",
+                              "width": 180,
+                              "gap": 8,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "X8FBI",
+                                  "type": "ref",
+                                  "ref": "WRhOg",
+                                  "name": "Edit",
+                                  "height": 34,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "descendants": {
+                                    "Iwr5Y": {
+                                      "content": "編輯",
+                                      "fontSize": 13
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "U341q",
+                                  "name": "Delete",
+                                  "height": 34,
+                                  "stroke": "#A23B3B40",
+                                  "strokeWidth": 1,
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "on3cE",
+                                      "name": "Delete Label",
+                                      "fill": "$danger",
+                                      "fontFamily": "$font-sans",
+                                      "fontSize": 13,
+                                      "fontWeight": "500",
+                                      "content": "刪除"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "R4fPzS",
+                          "name": "乾燥花藝術花圈 Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "VWhzo",
+                              "name": "乾燥花藝術花圈 Cell",
+                              "width": "fill_container",
+                              "gap": 14,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "gavUW",
+                                  "name": "乾燥花藝術花圈 Thumb",
+                                  "width": 48,
+                                  "height": 48,
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "https://images.unsplash.com/photo-1610467618849-66d363f5aa16?w=200&q=80",
+                                    "mode": "cover"
+                                  },
+                                  "cornerRadius": 4
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xQ0NJ",
+                                  "name": "乾燥花藝術花圈 Name",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 15,
+                                  "fontWeight": "normal",
+                                  "content": "乾燥花藝術花圈"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "I7YI5",
+                              "name": "乾燥花藝術花圈 Price",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 1,450",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cxrZ6",
+                              "name": "乾燥花藝術花圈 Stock",
+                              "width": 120,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "12",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BMbqR",
+                              "name": "乾燥花藝術花圈 Actions",
+                              "width": 180,
+                              "gap": 8,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "W8wzbh",
+                                  "type": "ref",
+                                  "ref": "WRhOg",
+                                  "name": "Edit",
+                                  "height": 34,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "descendants": {
+                                    "Iwr5Y": {
+                                      "content": "編輯",
+                                      "fontSize": 13
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "q7vrM",
+                                  "name": "Delete",
+                                  "height": 34,
+                                  "stroke": "#A23B3B40",
+                                  "strokeWidth": 1,
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    0,
+                                    14
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "q6SNY",
+                                      "name": "Delete Label",
+                                      "fill": "$danger",
+                                      "fontFamily": "$font-sans",
+                                      "fontSize": 13,
+                                      "fontWeight": "500",
+                                      "content": "刪除"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cnQai",
+          "x": 17600,
+          "y": 0,
+          "name": "10 Admin Orders — Desktop",
+          "width": 1440,
+          "height": 900,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "PXeRL",
+              "name": "Admin Topbar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "fill": "$surface",
+              "padding": [
+                0,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I7kKT",
+                  "name": "Admin Brand",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sAu3P",
+                      "name": "Admin Wordmark",
+                      "fill": "$ink",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 20,
+                      "fontWeight": "700",
+                      "letterSpacing": 3,
+                      "content": "花漾生活"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "u4aAli",
+                      "name": "Admin Tag",
+                      "fill": "$moss-tint",
+                      "cornerRadius": 999,
+                      "padding": [
+                        2,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "t29aK",
+                          "name": "Admin Tag Label",
+                          "fill": "$moss",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "後台"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o06kER",
+                  "name": "Admin Actions",
+                  "gap": 20,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c7Hy9",
+                      "name": "Back Link",
+                      "fill": "$moss",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "返回前台"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aVS9h",
+                      "name": "Admin Name",
+                      "fill": "$ink-soft",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "content": "Admin"
+                    },
+                    {
+                      "id": "d6AVVH",
+                      "type": "ref",
+                      "ref": "WRhOg",
+                      "name": "Logout",
+                      "height": 36,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "descendants": {
+                        "Iwr5Y": {
+                          "content": "登出",
+                          "fontSize": 13
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Tx9DJ",
+              "name": "Admin Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "WUAez",
+                  "name": "Admin Sidebar",
+                  "width": 232,
+                  "height": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "right": 1
+                  },
+                  "fill": "$surface",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    24,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KfDCU",
+                      "name": "商品管理 Nav",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "#00000000",
+                      "cornerRadius": 8,
+                      "gap": 12,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "IaWli",
+                          "name": "商品管理 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "package",
+                          "fill": "$ink-soft"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Rs7B3",
+                          "name": "商品管理 Label",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "商品管理"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EtX1g",
+                      "name": "訂單管理 Nav",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$moss-tint",
+                      "cornerRadius": 8,
+                      "gap": 12,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "AfKvU",
+                          "name": "訂單管理 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "library": "lucide",
+                          "icon": "receipt",
+                          "fill": "$moss"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QDau9",
+                          "name": "訂單管理 Label",
+                          "fill": "$moss",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "訂單管理"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Hk6FA",
+                  "name": "Admin Main",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    32,
+                    40
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wjrxL",
+                      "name": "Page Head",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "esrD5",
+                          "name": "Page Titles",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "d0BLBv",
+                              "name": "Page Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font-serif",
+                              "fontSize": 28,
+                              "fontWeight": "700",
+                              "letterSpacing": 2,
+                              "content": "訂單管理"
+                            },
+                            {
+                              "type": "text",
+                              "id": "NVTDf",
+                              "name": "Page Count",
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "共 24 筆訂單"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f8Ojt",
+                          "name": "Status Filter",
+                          "fill": "$paper-deep",
+                          "cornerRadius": 999,
+                          "gap": 4,
+                          "padding": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "n3qgAW",
+                              "name": "全部 Chip",
+                              "height": 34,
+                              "fill": "$surface",
+                              "cornerRadius": 999,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZHqwI",
+                                  "name": "全部 Chip Label",
+                                  "fill": "$ink",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "content": "全部"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jK8QL",
+                              "name": "待付款 Chip",
+                              "height": 34,
+                              "fill": "#00000000",
+                              "cornerRadius": 999,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oQ5s0",
+                                  "name": "待付款 Chip Label",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "400",
+                                  "content": "待付款"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "T3R7y",
+                              "name": "已付款 Chip",
+                              "height": 34,
+                              "fill": "#00000000",
+                              "cornerRadius": 999,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "VvfhG",
+                                  "name": "已付款 Chip Label",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "400",
+                                  "content": "已付款"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "L5DHE",
+                              "name": "付款失敗 Chip",
+                              "height": 34,
+                              "fill": "#00000000",
+                              "cornerRadius": 999,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FhFMm",
+                                  "name": "付款失敗 Chip Label",
+                                  "fill": "$ink-soft",
+                                  "fontFamily": "$font-sans",
+                                  "fontSize": 13,
+                                  "fontWeight": "400",
+                                  "content": "付款失敗"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dS5h7",
+                      "name": "Orders Table",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "fill": "$surface",
+                      "cornerRadius": "$radius-card",
+                      "layout": "vertical",
+                      "clip": true,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HLHit",
+                          "name": "Table Head",
+                          "width": "fill_container",
+                          "fill": "$paper-deep",
+                          "padding": [
+                            12,
+                            20
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bRKTh",
+                              "name": "訂單編號 Th",
+                              "width": 240,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "訂單編號",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "o6Diye",
+                              "name": "收件人 Th",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "收件人",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "c4xVx",
+                              "name": "金額 Th",
+                              "width": 140,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "金額",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "b2kxO",
+                              "name": "狀態 Th",
+                              "width": 140,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "狀態",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "LtT7j",
+                              "name": "建立日期 Th",
+                              "width": 140,
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "建立日期",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GSDcz",
+                          "name": "ORD-20261212-7K3QF Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            16,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VMt5g",
+                              "name": "ORD-20261212-7K3QF No",
+                              "width": 240,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "ORD-20261212-7K3QF",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "q2Ro2",
+                              "name": "ORD-20261212-7K3QF Name",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "林以安",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "K0eQnZ",
+                              "name": "ORD-20261212-7K3QF Amt",
+                              "width": 140,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 1,560",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zOERK",
+                              "name": "ORD-20261212-7K3QF Status",
+                              "width": 140,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "f8XW17",
+                                  "type": "ref",
+                                  "ref": "i5QRoQ",
+                                  "name": "Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "i4E7UF",
+                              "name": "ORD-20261212-7K3QF Date",
+                              "width": 140,
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "2026/12/12",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zHZmi",
+                          "name": "ORD-20261211-K2W9D Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            16,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CO2Po",
+                              "name": "ORD-20261211-K2W9D No",
+                              "width": 240,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "ORD-20261211-K2W9D",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "W7VdbX",
+                              "name": "ORD-20261211-K2W9D Name",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "陳怡君",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YFzVE",
+                              "name": "ORD-20261211-K2W9D Amt",
+                              "width": 140,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 3,980",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wcp3J",
+                              "name": "ORD-20261211-K2W9D Status",
+                              "width": 140,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "RynQt",
+                                  "type": "ref",
+                                  "ref": "vuCQw",
+                                  "name": "Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "MbXMw",
+                              "name": "ORD-20261211-K2W9D Date",
+                              "width": 140,
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "2026/12/11",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RHoWv",
+                          "name": "ORD-20261210-P8NQS Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            16,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dAzPV",
+                              "name": "ORD-20261210-P8NQS No",
+                              "width": 240,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "ORD-20261210-P8NQS",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "RadHy",
+                              "name": "ORD-20261210-P8NQS Name",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "王大明",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "jzyvU",
+                              "name": "ORD-20261210-P8NQS Amt",
+                              "width": 140,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 980",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "oRiYG",
+                              "name": "ORD-20261210-P8NQS Status",
+                              "width": 140,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "RRK52",
+                                  "type": "ref",
+                                  "ref": "vuCQw",
+                                  "name": "Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Cq3j6",
+                              "name": "ORD-20261210-P8NQS Date",
+                              "width": 140,
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "2026/12/10",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "LIdv1",
+                          "name": "ORD-20261209-T4FJX Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            16,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ur5pO",
+                              "name": "ORD-20261209-T4FJX No",
+                              "width": 240,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "ORD-20261209-T4FJX",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Slye0",
+                              "name": "ORD-20261209-T4FJX Name",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "李佳蓉",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "a2JTr",
+                              "name": "ORD-20261209-T4FJX Amt",
+                              "width": 140,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 1,450",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ymlyP",
+                              "name": "ORD-20261209-T4FJX Status",
+                              "width": 140,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "RSUfM",
+                                  "type": "ref",
+                                  "ref": "NRH2q",
+                                  "name": "Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "hvibo",
+                              "name": "ORD-20261209-T4FJX Date",
+                              "width": 140,
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "2026/12/09",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "x1dUB",
+                          "name": "ORD-20261208-M7VBC Tr",
+                          "width": "fill_container",
+                          "stroke": "$line",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "padding": [
+                            16,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Zvpmq",
+                              "name": "ORD-20261208-M7VBC No",
+                              "width": 240,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "ORD-20261208-M7VBC",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "T7wecj",
+                              "name": "ORD-20261208-M7VBC Name",
+                              "width": "fill_container",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "張家豪",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "text",
+                              "id": "WCrS1",
+                              "name": "ORD-20261208-M7VBC Amt",
+                              "width": 140,
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "NT$ 1,280",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YbWHd",
+                              "name": "ORD-20261208-M7VBC Status",
+                              "width": 140,
+                              "justifyContent": "end",
+                              "children": [
+                                {
+                                  "id": "k567PK",
+                                  "type": "ref",
+                                  "ref": "vuCQw",
+                                  "name": "Badge"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "XcSj8",
+                              "name": "ORD-20261208-M7VBC Date",
+                              "width": 140,
+                              "fill": "$ink-muted",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "textAlign": "right",
+                              "content": "2026/12/08",
+                              "textGrowth": "fixed-width"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Rf4nU",
+          "x": 16000,
+          "y": 3800,
+          "name": "09 Admin Products — Mobile",
+          "width": 390,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "c1ErE",
+              "name": "Admin Topbar",
+              "width": "fill_container",
+              "height": 56,
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "fill": "$surface",
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "c327f",
+                  "name": "Admin Brand",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c3jnI",
+                      "name": "Admin Wordmark",
+                      "fill": "$ink",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 18,
+                      "fontWeight": "700",
+                      "letterSpacing": 3,
+                      "content": "花漾生活"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KiJhp",
+                      "name": "Admin Tag",
+                      "fill": "$moss-tint",
+                      "cornerRadius": 999,
+                      "padding": [
+                        2,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i6b2Z",
+                          "name": "Admin Tag Label",
+                          "fill": "$moss",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "後台"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "zNAjm",
+                  "type": "ref",
+                  "ref": "WRhOg",
+                  "name": "Logout",
+                  "height": 36,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "descendants": {
+                    "Iwr5Y": {
+                      "content": "登出",
+                      "fontSize": 13
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rDit6",
+              "name": "Admin Tabs",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "fill": "$surface",
+              "gap": 24,
+              "padding": [
+                0,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CTmxh",
+                  "name": "商品管理 Tab",
+                  "height": 44,
+                  "stroke": "$moss",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Nnxa3",
+                      "name": "商品管理 Tab Label",
+                      "fill": "$moss",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "商品管理"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vn8jf",
+                  "name": "訂單管理 Tab",
+                  "height": 44,
+                  "stroke": "#00000000",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "H7p0L",
+                      "name": "訂單管理 Tab Label",
+                      "fill": "$ink-soft",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "400",
+                      "content": "訂單管理"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m9cuw",
+                  "name": "返回前台 Tab",
+                  "height": 44,
+                  "stroke": "#00000000",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c0NrC",
+                      "name": "返回前台 Tab Label",
+                      "fill": "$ink-soft",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "400",
+                      "content": "返回前台"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l1mERp",
+              "name": "Admin Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                24,
+                16,
+                40,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vaPnO",
+                  "name": "Page Head",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "VhQVZ",
+                      "name": "Page Titles",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "j3Xkm",
+                          "name": "Page Title",
+                          "fill": "$ink",
+                          "fontFamily": "$font-serif",
+                          "fontSize": 25,
+                          "fontWeight": "700",
+                          "letterSpacing": 2,
+                          "content": "商品管理"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QJGKD",
+                          "name": "Page Count",
+                          "fill": "$ink-muted",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal",
+                          "content": "共 8 件商品"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "n58Py2",
+                      "type": "ref",
+                      "ref": "wJNNW",
+                      "name": "Create CTA",
+                      "height": 44,
+                      "padding": [
+                        0,
+                        20
+                      ],
+                      "descendants": {
+                        "KoLAT": {
+                          "content": "新增商品",
+                          "fontSize": 14
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IeFzQ",
+                  "name": "粉色玫瑰花束 Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V74Rs",
+                      "name": "粉色玫瑰花束 Top",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "H1Ewy",
+                          "name": "粉色玫瑰花束 Thumb",
+                          "width": 56,
+                          "height": 56,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1565279445322-30ab5314ff94?w=200&q=80",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 4
+                        },
+                        {
+                          "type": "frame",
+                          "id": "E3AYZc",
+                          "name": "粉色玫瑰花束 Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tUhsF",
+                              "name": "粉色玫瑰花束 Name",
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "content": "粉色玫瑰花束"
+                            },
+                            {
+                              "type": "text",
+                              "id": "bOWGR",
+                              "name": "粉色玫瑰花束 Meta",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "NT$ 1,680　庫存 18"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OV1ci",
+                      "name": "粉色玫瑰花束 Actions",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "pucg0",
+                          "type": "ref",
+                          "ref": "WRhOg",
+                          "name": "Edit",
+                          "width": "fill_container",
+                          "height": 40,
+                          "descendants": {
+                            "Iwr5Y": {
+                              "content": "編輯",
+                              "fontSize": 13
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YwIOW",
+                          "name": "Delete",
+                          "width": "fill_container",
+                          "height": 40,
+                          "stroke": "#A23B3B40",
+                          "strokeWidth": 1,
+                          "cornerRadius": 999,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "E3KZ0F",
+                              "name": "Delete Label",
+                              "fill": "$danger",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "刪除"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bPRMe",
+                  "name": "白色百合花禮盒 Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sj649",
+                      "name": "白色百合花禮盒 Top",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "YcGrO",
+                          "name": "白色百合花禮盒 Thumb",
+                          "width": 56,
+                          "height": 56,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1555596112-ca9a1e964e13?w=200&q=80",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 4
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U94wO",
+                          "name": "白色百合花禮盒 Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QtzK7",
+                              "name": "白色百合花禮盒 Name",
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "content": "白色百合花禮盒"
+                            },
+                            {
+                              "type": "text",
+                              "id": "y2tpj6",
+                              "name": "白色百合花禮盒 Meta",
+                              "fill": "$ink-soft",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "NT$ 1,280　庫存 25"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R1YcR",
+                      "name": "白色百合花禮盒 Actions",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "TQKNN",
+                          "type": "ref",
+                          "ref": "WRhOg",
+                          "name": "Edit",
+                          "width": "fill_container",
+                          "height": 40,
+                          "descendants": {
+                            "Iwr5Y": {
+                              "content": "編輯",
+                              "fontSize": 13
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Wtz7P",
+                          "name": "Delete",
+                          "width": "fill_container",
+                          "height": 40,
+                          "stroke": "#A23B3B40",
+                          "strokeWidth": 1,
+                          "cornerRadius": 999,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HKIgh",
+                              "name": "Delete Label",
+                              "fill": "$danger",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "刪除"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ue9Ao",
+                  "name": "紫色鬱金香盆栽 Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "WtqU6",
+                      "name": "紫色鬱金香盆栽 Top",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "k0jHHe",
+                          "name": "紫色鬱金香盆栽 Thumb",
+                          "width": 56,
+                          "height": 56,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1668170782281-330e987237ba?w=200&q=80",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 4
+                        },
+                        {
+                          "type": "frame",
+                          "id": "B8Xxa",
+                          "name": "紫色鬱金香盆栽 Text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ThMTF",
+                              "name": "紫色鬱金香盆栽 Name",
+                              "fill": "$ink",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 15,
+                              "fontWeight": "500",
+                              "content": "紫色鬱金香盆栽"
+                            },
+                            {
+                              "type": "text",
+                              "id": "UsfxP",
+                              "name": "紫色鬱金香盆栽 Meta",
+                              "fill": "$danger",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "NT$ 750　庫存 售完"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RzNmv",
+                      "name": "紫色鬱金香盆栽 Actions",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "f5pXrj",
+                          "type": "ref",
+                          "ref": "WRhOg",
+                          "name": "Edit",
+                          "width": "fill_container",
+                          "height": 40,
+                          "descendants": {
+                            "Iwr5Y": {
+                              "content": "編輯",
+                              "fontSize": 13
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dzzjD",
+                          "name": "Delete",
+                          "width": "fill_container",
+                          "height": 40,
+                          "stroke": "#A23B3B40",
+                          "strokeWidth": 1,
+                          "cornerRadius": 999,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VV5uO",
+                              "name": "Delete Label",
+                              "fill": "$danger",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 13,
+                              "fontWeight": "500",
+                              "content": "刪除"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "x2XUk",
+          "x": 17600,
+          "y": 3800,
+          "name": "10 Admin Orders — Mobile",
+          "width": 390,
+          "fill": "$paper",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "YkHGL",
+              "name": "Admin Topbar",
+              "width": "fill_container",
+              "height": 56,
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "fill": "$surface",
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "T7dF55",
+                  "name": "Admin Brand",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zF2OF",
+                      "name": "Admin Wordmark",
+                      "fill": "$ink",
+                      "fontFamily": "$font-serif",
+                      "fontSize": 18,
+                      "fontWeight": "700",
+                      "letterSpacing": 3,
+                      "content": "花漾生活"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aWXZQ",
+                      "name": "Admin Tag",
+                      "fill": "$moss-tint",
+                      "cornerRadius": 999,
+                      "padding": [
+                        2,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "y8aRA",
+                          "name": "Admin Tag Label",
+                          "fill": "$moss",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "後台"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "gU2Ek",
+                  "type": "ref",
+                  "ref": "WRhOg",
+                  "name": "Logout",
+                  "height": 36,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "descendants": {
+                    "Iwr5Y": {
+                      "content": "登出",
+                      "fontSize": 13
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UuJbU",
+              "name": "Admin Tabs",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "fill": "$surface",
+              "gap": 24,
+              "padding": [
+                0,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aOO7Y",
+                  "name": "商品管理 Tab",
+                  "height": 44,
+                  "stroke": "#00000000",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tCCjB",
+                      "name": "商品管理 Tab Label",
+                      "fill": "$ink-soft",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "400",
+                      "content": "商品管理"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "K7zNg",
+                  "name": "訂單管理 Tab",
+                  "height": 44,
+                  "stroke": "$moss",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aMVkk",
+                      "name": "訂單管理 Tab Label",
+                      "fill": "$moss",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "訂單管理"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "w1u0b",
+                  "name": "返回前台 Tab",
+                  "height": 44,
+                  "stroke": "#00000000",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "A4obIf",
+                      "name": "返回前台 Tab Label",
+                      "fill": "$ink-soft",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "400",
+                      "content": "返回前台"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gSiZE",
+              "name": "Admin Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                24,
+                16,
+                40,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YdyXD",
+                  "name": "Page Title",
+                  "fill": "$ink",
+                  "fontFamily": "$font-serif",
+                  "fontSize": 25,
+                  "fontWeight": "700",
+                  "letterSpacing": 2,
+                  "content": "訂單管理"
+                },
+                {
+                  "type": "frame",
+                  "id": "GibG1",
+                  "name": "Status Filter",
+                  "width": "fill_container",
+                  "fill": "$paper-deep",
+                  "cornerRadius": 999,
+                  "gap": 4,
+                  "padding": 4,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vfV6m",
+                      "name": "全部 Chip",
+                      "width": "fill_container",
+                      "height": 34,
+                      "fill": "$surface",
+                      "cornerRadius": 999,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "S4Vs3Z",
+                          "name": "全部 Chip Label",
+                          "fill": "$ink",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "content": "全部"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "i3gebO",
+                      "name": "待付款 Chip",
+                      "width": "fill_container",
+                      "height": 34,
+                      "fill": "#00000000",
+                      "cornerRadius": 999,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SffBC",
+                          "name": "待付款 Chip Label",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "content": "待付款"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F5uDjY",
+                      "name": "已付款 Chip",
+                      "width": "fill_container",
+                      "height": 34,
+                      "fill": "#00000000",
+                      "cornerRadius": 999,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "NbfYx",
+                          "name": "已付款 Chip Label",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "content": "已付款"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RyPJZ",
+                      "name": "失敗 Chip",
+                      "width": "fill_container",
+                      "height": 34,
+                      "fill": "#00000000",
+                      "cornerRadius": 999,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rExzu",
+                          "name": "失敗 Chip Label",
+                          "fill": "$ink-soft",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "400",
+                          "content": "失敗"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oMbcy",
+                  "name": "ORD-20261212-7K3QF Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "r4t8p1",
+                      "name": "ORD-20261212-7K3QF R1",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LhX92",
+                          "name": "ORD-20261212-7K3QF No",
+                          "fill": "$ink",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "ORD-20261212-7K3QF"
+                        },
+                        {
+                          "id": "S0Bwv4",
+                          "type": "ref",
+                          "ref": "i5QRoQ",
+                          "name": "Badge"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "s1Gup",
+                      "name": "ORD-20261212-7K3QF R2",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "W9Uyi",
+                          "name": "ORD-20261212-7K3QF Meta",
+                          "fill": "$ink-muted",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "林以安・2026/12/12"
+                        },
+                        {
+                          "type": "text",
+                          "id": "e2V8C",
+                          "name": "ORD-20261212-7K3QF Amt",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "600",
+                          "content": "NT$ 1,560"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X5c0IK",
+                  "name": "ORD-20261211-K2W9D Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Uk2pz",
+                      "name": "ORD-20261211-K2W9D R1",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "sQ0Wa",
+                          "name": "ORD-20261211-K2W9D No",
+                          "fill": "$ink",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "ORD-20261211-K2W9D"
+                        },
+                        {
+                          "id": "vZloI",
+                          "type": "ref",
+                          "ref": "vuCQw",
+                          "name": "Badge"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D582F2",
+                      "name": "ORD-20261211-K2W9D R2",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aOt8t",
+                          "name": "ORD-20261211-K2W9D Meta",
+                          "fill": "$ink-muted",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "陳怡君・2026/12/11"
+                        },
+                        {
+                          "type": "text",
+                          "id": "EbY1y",
+                          "name": "ORD-20261211-K2W9D Amt",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "600",
+                          "content": "NT$ 3,980"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QtO7x",
+                  "name": "ORD-20261209-T4FJX Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-card",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "U0FpEY",
+                      "name": "ORD-20261209-T4FJX R1",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "P15DZx",
+                          "name": "ORD-20261209-T4FJX No",
+                          "fill": "$ink",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "ORD-20261209-T4FJX"
+                        },
+                        {
+                          "id": "vcxVR",
+                          "type": "ref",
+                          "ref": "NRH2q",
+                          "name": "Badge"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GkPxA",
+                      "name": "ORD-20261209-T4FJX R2",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EG5Qt",
+                          "name": "ORD-20261209-T4FJX Meta",
+                          "fill": "$ink-muted",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "李佳蓉・2026/12/09"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YIn1t",
+                          "name": "ORD-20261209-T4FJX Amt",
+                          "fill": "$ink",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "600",
+                          "content": "NT$ 1,450"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
