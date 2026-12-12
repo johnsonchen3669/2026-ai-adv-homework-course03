@@ -12,8 +12,15 @@ createApp({
     const order = ref(null);
     const loading = ref(true);
     const paying = ref(false);
-    // confirm | detail | checking | success | failed
+    // confirm | detail | checking | success | failed | unknown
     const view = ref('confirm');
+
+    const resultTitle = {
+      checking: '確認付款結果中',
+      success: '付款完成',
+      failed: '付款未完成',
+      unknown: '暫時無法確認付款結果'
+    };
 
     const statusMap = {
       pending: { label: '待付款', cls: 'badge-pending' },
@@ -33,7 +40,7 @@ createApp({
     async function checkPayment() {
       if (!order.value || paying.value) return;
       paying.value = true;
-      const fromResultScreen = view.value === 'checking' || view.value === 'failed';
+      const fromResultScreen = ['checking', 'failed', 'unknown'].includes(view.value);
       try {
         const res = await apiFetch('/api/orders/' + order.value.id + '/check-payment', {
           method: 'POST'
@@ -47,7 +54,8 @@ createApp({
           Notification.show('綠界尚未收到這筆付款。完成付款後再查詢一次。', 'info');
         }
       } catch (e) {
-        if (fromResultScreen) view.value = 'failed';
+        // A failed query says nothing about the payment itself
+        if (fromResultScreen) view.value = 'unknown';
         Notification.show(e?.data?.message || '暫時無法查詢付款狀態，請稍後再試', 'error');
       } finally {
         paying.value = false;
@@ -77,6 +85,6 @@ createApp({
       loading.value = false;
     });
 
-    return { order, loading, paying, view, statusMap, formatDate, checkPayment };
+    return { order, loading, paying, view, resultTitle, statusMap, formatDate, checkPayment };
   }
 }).mount('#app');

@@ -10,8 +10,8 @@
       <a href="/orders" class="btn btn-primary mt-8">查看我的訂單</a>
     </div>
 
-    <!-- Payment result: checking / success / failed -->
-    <div v-else-if="view === 'checking' || view === 'success' || view === 'failed'" class="flex flex-col items-center gap-6 pb-10 md:gap-12" v-cloak>
+    <!-- Payment result: checking / success / failed / unknown -->
+    <div v-else-if="['checking', 'success', 'failed', 'unknown'].includes(view)" class="flex flex-col items-center gap-6 pb-10 md:gap-12" v-cloak>
       <div class="w-full md:w-auto">
         <div v-if="view === 'success'"><%- include('../partials/checkout-progress', { step: 5 }) %></div>
         <div v-else-if="view === 'failed'"><%- include('../partials/checkout-progress', { step: 4, failed: true }) %></div>
@@ -23,16 +23,18 @@
           :class="view === 'success' ? 'bg-moss-tint text-moss' : (view === 'failed' ? 'bg-danger-tint text-danger' : 'bg-paper-deep text-moss')">
           <span v-if="view === 'checking'" class="spinner text-[28px]"></span>
           <span v-else-if="view === 'success'" class="text-[28px] md:text-[32px]"><%- include('../partials/icon', { name: 'check' }) %></span>
+          <span v-else-if="view === 'unknown'" class="font-display text-[32px] font-semibold leading-none" aria-hidden="true">?</span>
           <span v-else class="text-[28px] md:text-[32px]"><%- include('../partials/icon', { name: 'x' }) %></span>
         </div>
 
         <div class="flex flex-col items-center gap-2.5 text-center md:gap-3">
           <h1 class="text-[31px] font-bold tracking-[0.08em] md:text-[39px]">
-            {{ view === 'success' ? '付款完成' : (view === 'failed' ? '付款未完成' : '確認付款結果中') }}
+            {{ resultTitle[view] }}
           </h1>
           <p class="max-w-[520px] text-[15px] leading-[1.8] text-ink-soft md:text-base">
             <template v-if="view === 'success'">謝謝你。花藝師會在今天下午整理你的花，出貨時會再寄信通知。</template>
             <template v-else-if="view === 'failed'">綠界回報這筆交易尚未完成，可能是付款頁面被關閉，或卡片授權未通過。訂單仍為你保留，可以直接重新付款。</template>
+            <template v-else-if="view === 'unknown'">目前無法連線到綠界查詢付款結果，這不代表付款失敗。訂單仍為你保留，請稍後再查詢一次，或到「我的訂單」查看狀態。</template>
             <template v-else>正在向綠界查詢這筆交易，通常只需要幾秒鐘，請不要關閉頁面。</template>
           </p>
         </div>
@@ -58,6 +60,13 @@
           </div>
           <p class="text-center text-xs leading-relaxed text-ink-muted md:text-[13px]">已在綠界完成付款卻顯示未完成？綠界通知可能延遲幾分鐘，請稍後再查詢一次。</p>
         </template>
+        <div v-else-if="view === 'unknown'" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
+          <button type="button" @click="checkPayment" :disabled="paying" class="btn btn-primary min-h-[52px] sm:min-h-12">
+            <span v-if="paying" class="spinner"></span>
+            {{ paying ? '查詢中…' : '再次查詢付款狀態' }}
+          </button>
+          <a href="/orders" class="btn btn-secondary min-h-[52px] sm:min-h-12">查看我的訂單</a>
+        </div>
       </section>
     </div>
 
