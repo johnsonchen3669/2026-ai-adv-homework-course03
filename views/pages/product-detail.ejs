@@ -1,78 +1,100 @@
 <div id="app" data-product-id="<%= productId %>">
-  <div v-if="loading" class="flex justify-center py-12">
-    <div class="w-8 h-8 border-4 border-rose-primary border-t-transparent rounded-full animate-spin"></div>
+  <div v-if="loading" class="flex justify-center py-32 text-2xl text-moss">
+    <span class="spinner" role="status" aria-label="載入商品中"></span>
   </div>
 
-  <div v-else-if="notFound" class="text-center py-16">
-    <div class="text-5xl mb-4">&#127804;</div>
-    <h2 class="text-xl font-medium text-text-primary mb-2">找不到此商品</h2>
-    <a href="/" class="text-rose-primary hover:text-rose-dark text-sm">回到首頁</a>
+  <div v-else-if="notFound" class="container-page py-32 text-center" v-cloak>
+    <h1 class="text-2xl font-bold">找不到這個商品</h1>
+    <p class="mt-2 text-ink-soft">它可能已經下架。看看這一季的其他花束吧。</p>
+    <a href="/#products" class="btn btn-primary mt-8">瀏覽所有花藝</a>
   </div>
 
-  <div v-else-if="product" class="flex flex-col md:flex-row gap-8 md:gap-12">
-    <!-- Left: Image -->
-    <div class="md:w-1/2">
-      <div class="rounded-2xl overflow-hidden shadow-sm">
+  <template v-else-if="product">
+    <div class="md:container-page md:pt-8" v-cloak>
+      <nav aria-label="頁面路徑" class="hidden items-center gap-2 text-sm md:flex">
+        <a href="/#products" class="text-moss hover:underline">所有花藝</a>
+        <%- include('../partials/icon', { name: 'chevron-right', cls: 'text-ink-muted' }) %>
+        <span class="text-ink-muted" aria-current="page">{{ product.name }}</span>
+      </nav>
+
+      <div class="flex flex-col md:mt-8 md:flex-row md:gap-12 lg:gap-20">
         <img
-          :src="product.image_url || 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600'"
+          :src="product.image_url"
           :alt="product.name"
-          class="w-full aspect-square object-cover"
+          class="aspect-[4/5] w-full object-cover md:w-1/2 md:rounded-[4px] lg:w-[640px]"
+          :class="{ 'grayscale': product.stock <= 0 }"
         />
-      </div>
-    </div>
 
-    <!-- Right: Info -->
-    <div class="md:w-1/2">
-      <h1 class="text-2xl md:text-3xl font-bold text-text-primary mb-2" style="font-family: 'Noto Serif TC', serif;">
-        {{ product.name }}
-      </h1>
-      <p class="text-3xl text-rose-primary font-bold mb-4">NT$ {{ product.price.toLocaleString() }}</p>
+        <div class="flex flex-1 flex-col gap-5 px-4 pt-6 md:gap-7 md:px-0 md:pt-6">
+          <nav aria-label="頁面路徑" class="flex items-center gap-1.5 text-[13px] md:hidden">
+            <a href="/#products" class="text-moss">所有花藝</a>
+            <%- include('../partials/icon', { name: 'chevron-right', cls: 'text-ink-muted' }) %>
+            <span class="text-ink-muted" aria-current="page">{{ product.name }}</span>
+          </nav>
 
-      <div class="mb-6">
-        <span class="text-sage text-sm">&#10003; 尚有 {{ product.stock }} 件</span>
-      </div>
+          <div class="flex flex-col gap-1.5 md:gap-2.5">
+            <h1 class="text-[28px] font-bold md:text-[39px]">{{ product.name }}</h1>
+            <p class="price text-[31px] text-terracotta md:text-[39px]">NT$ {{ product.price.toLocaleString() }}</p>
+          </div>
 
-      <p class="text-text-secondary leading-relaxed mb-6">{{ product.description }}</p>
+          <p class="flex items-center gap-2 text-[13px] text-ink-soft md:text-sm">
+            <span class="size-2 rounded-full" :class="product.stock > 0 ? 'bg-moss' : 'bg-ink-muted'"></span>
+            <template v-if="product.stock > 0">現貨 {{ product.stock }} 件，今日 14:00 前下單當日配送</template>
+            <template v-else>已售完，下一批花材到貨後會重新上架</template>
+          </p>
 
-      <!-- Quantity Selector -->
-      <div class="flex items-center gap-4 mb-6">
-        <span class="text-sm text-text-secondary">數量</span>
-        <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
-          <button
-            @click="decrease"
-            class="w-10 h-10 flex items-center justify-center hover:bg-gray-50 text-text-secondary transition-colors"
-          >
-            -
-          </button>
-          <span class="w-12 h-10 flex items-center justify-center text-sm border-x border-gray-200">
-            {{ quantity }}
-          </span>
-          <button
-            @click="increase"
-            class="w-10 h-10 flex items-center justify-center hover:bg-gray-50 text-text-secondary transition-colors"
-          >
-            +
-          </button>
+          <p class="text-[15px] leading-[1.85] text-ink-soft md:text-base">{{ product.description }}</p>
+
+          <div class="sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t border-line bg-surface px-4 py-3 md:static md:mx-0 md:gap-4 md:border-0 md:bg-transparent md:p-0">
+            <div class="stepper h-[52px] md:h-12" v-if="product.stock > 0">
+              <button type="button" @click="decrease" :disabled="quantity <= 1" aria-label="減少數量">
+                <%- include('../partials/icon', { name: 'minus' }) %>
+              </button>
+              <output aria-live="polite" :aria-label="'數量 ' + quantity">{{ quantity }}</output>
+              <button type="button" @click="increase" :disabled="quantity >= product.stock" aria-label="增加數量">
+                <%- include('../partials/icon', { name: 'plus' }) %>
+              </button>
+            </div>
+            <button
+              type="button"
+              @click="addToCart"
+              :disabled="adding || product.stock <= 0"
+              class="btn btn-primary min-h-[52px] flex-1 md:min-h-12"
+            >
+              <span v-if="adding" class="spinner"></span>
+              {{ product.stock <= 0 ? '已售完' : (adding ? '加入中…' : '加入購物車') }}
+            </button>
+          </div>
+
+          <div class="space-y-3 border-t border-line pb-8 pt-5 md:space-y-3.5 md:pt-6">
+            <h2 class="font-sans text-sm font-medium tracking-normal md:text-[15px]">購買須知</h2>
+            <ul class="space-y-3 text-[13px] text-ink-soft md:text-sm">
+              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'leaf', cls: 'text-base text-moss' }) %>花材依季節供應，實際花色可能與照片略有差異</li>
+              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'truck', cls: 'text-base text-moss' }) %>台北市區當日配送，其他縣市隔日到貨</li>
+              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'receipt', cls: 'text-base text-moss' }) %>消費滿 NT$ 500 免運，未滿酌收 NT$ 150</li>
+            </ul>
+          </div>
         </div>
       </div>
-
-      <button
-        @click="addToCart"
-        :disabled="adding || product.stock <= 0"
-        class="w-full bg-rose-primary text-white py-3 rounded-full text-sm font-medium hover:bg-rose-dark transition-colors disabled:opacity-50"
-      >
-        {{ product.stock <= 0 ? '已售完' : '加入購物車' }}
-      </button>
-
-      <!-- Purchase Notes -->
-      <div class="mt-8 bg-blush rounded-xl p-5">
-        <h3 class="font-medium text-text-primary mb-2 text-sm">購買須知</h3>
-        <ul class="text-text-muted text-xs space-y-1.5">
-          <li>- 花材依據季節供應，實際花束可能略有差異</li>
-          <li>- 台北市區可享當日配送服務</li>
-          <li>- 消費滿 NT$ 500 享免運優惠</li>
-        </ul>
-      </div>
     </div>
-  </div>
+  </template>
+
+  <section id="related" class="mt-0 bg-paper-deep py-10 md:mt-24 md:py-[72px]" v-show="related.length" v-cloak>
+    <div class="container-page">
+      <h2 class="mb-5 text-[22px] font-bold md:mb-8 md:text-[25px]">也許你也會喜歡</h2>
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        <li v-for="(item, idx) in related" :key="item.id" class="product-card relative flex flex-col gap-3.5" :class="{ 'hidden md:flex': idx >= 2 }">
+          <div class="aspect-[4/5] overflow-hidden rounded-[4px] bg-paper-deep">
+            <img :src="item.image_url" :alt="item.name" class="product-card-img size-full object-cover" loading="lazy" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="text-base font-medium tracking-normal md:text-lg">
+              <a :href="'/products/' + item.id" class="product-card-name after:absolute after:inset-0">{{ item.name }}</a>
+            </h3>
+            <p class="price text-xl text-terracotta md:text-[22px]">NT$ {{ item.price.toLocaleString() }}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
 </div>

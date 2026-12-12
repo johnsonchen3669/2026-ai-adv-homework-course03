@@ -4,6 +4,7 @@ createApp({
   setup() {
     const productId = document.getElementById('app').dataset.productId;
     const product = ref(null);
+    const related = ref([]);
     const loading = ref(true);
     const notFound = ref(false);
     const quantity = ref(1);
@@ -25,17 +26,23 @@ createApp({
           method: 'POST',
           body: JSON.stringify({ productId: product.value.id, quantity: quantity.value })
         });
-        Notification.show('已加入購物車', 'success');
-        var badge = document.getElementById('cart-badge');
-        if (badge) {
-          var count = parseInt(badge.textContent || '0') + 1;
-          badge.textContent = count;
-          badge.style.display = 'flex';
-        }
+        Notification.show('已加入購物車：' + product.value.name + ' × ' + quantity.value, 'success');
+        bumpCartBadge(1);
       } catch (e) {
-        Notification.show('加入購物車失敗', 'error');
+        Notification.show(e?.data?.message || '無法加入購物車，請稍後再試', 'error');
       } finally {
         adding.value = false;
+      }
+    }
+
+    async function loadRelated() {
+      try {
+        const res = await apiFetch('/api/products?page=1&limit=8');
+        related.value = res.data.products
+          .filter(function (p) { return p.id !== productId && p.stock > 0; })
+          .slice(0, 4);
+      } catch (e) {
+        related.value = [];
       }
     }
 
@@ -43,13 +50,15 @@ createApp({
       try {
         const res = await apiFetch('/api/products/' + productId);
         product.value = res.data;
+        document.title = res.data.name + ' - 花漾生活';
       } catch (e) {
         notFound.value = true;
       } finally {
         loading.value = false;
       }
+      loadRelated();
     });
 
-    return { product, loading, notFound, quantity, adding, decrease, increase, addToCart };
+    return { product, related, loading, notFound, quantity, adding, decrease, increase, addToCart };
   }
 }).mount('#app');

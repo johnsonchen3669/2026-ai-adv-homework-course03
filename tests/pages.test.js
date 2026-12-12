@@ -15,4 +15,12 @@ describe('Front pages', () => {
     const res = await request(app).get('/');
     expectPage(res, ['id="app"', 'id="products"', 'id="story"']);
   });
+
+  it('should render product detail with its id and related products', async () => {
+    const list = await request(app).get('/api/products');
+    const productId = list.body.data.products[0].id;
+
+    const res = await request(app).get('/products/' + productId);
+    expectPage(res, ['data-product-id="' + productId + '"', 'id="related"']);
+  });
 });
