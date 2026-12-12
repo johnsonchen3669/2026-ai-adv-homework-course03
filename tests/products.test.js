@@ -18,6 +18,19 @@ describe('Products API', () => {
     productId = res.body.data.products[0].id;
   });
 
+  it('should serve seeded Unsplash images at 1200px width', async () => {
+    const res = await request(app).get('/api/products?page=1&limit=100');
+
+    const unsplashUrls = res.body.data.products
+      .map((p) => p.image_url)
+      .filter((url) => url && url.startsWith('https://images.unsplash.com/'));
+
+    expect(unsplashUrls.length).toBeGreaterThan(0);
+    for (const url of unsplashUrls) {
+      expect(url).toMatch(/\?w=1200&q=80$/);
+    }
+  });
+
   it('should support pagination', async () => {
     const res = await request(app).get('/api/products?page=1&limit=2');
 
