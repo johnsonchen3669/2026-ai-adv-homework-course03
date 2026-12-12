@@ -23,4 +23,9 @@ describe('Front pages', () => {
     const res = await request(app).get('/products/' + productId);
     expectPage(res, ['data-product-id="' + productId + '"', 'id="related"']);
   });
+
+  it('should render cart with checkout progress and a native remove dialog', async () => {
+    const res = await request(app).get('/cart');
+    expectPage(res, ['id="app"', 'aria-label="結帳進度"', '<dialog']);
+  });
 });

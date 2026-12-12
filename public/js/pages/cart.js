@@ -4,8 +4,8 @@ createApp({
   setup() {
     const items = ref([]);
     const loading = ref(true);
-    const confirmVisible = ref(false);
-    const deleteItemId = ref('');
+    const confirmDialog = ref(null);
+    const pendingDelete = ref(null);
 
     const total = computed(function () {
       return items.value.reduce(function (sum, item) {
@@ -13,45 +13,63 @@ createApp({
       }, 0);
     });
 
+    const shipping = computed(function () {
+      return total.value >= 500 ? 0 : 150;
+    });
+
     async function loadCart() {
       loading.value = true;
       try {
         const res = await apiFetch('/api/cart');
-        items.value = res.data.items;
+        items.value = res.data.items.map(function (i) {
+          i._busy = false;
+          return i;
+        });
       } catch (e) {
-        Notification.show('載入購物車失敗', 'error');
+        Notification.show('購物車載入失敗，請重新整理頁面', 'error');
       } finally {
         loading.value = false;
       }
     }
 
-    async function updateQuantity(itemId, qty) {
-      if (qty < 1) return;
+    async function updateQuantity(item, qty) {
+      if (qty < 1 || item._busy) return;
+      item._busy = true;
       try {
-        await apiFetch('/api/cart/' + itemId, {
+        await apiFetch('/api/cart/' + item.id, {
           method: 'PATCH',
           body: JSON.stringify({ quantity: qty })
         });
-        var item = items.value.find(function (i) { return i.id === itemId; });
-        if (item) item.quantity = qty;
+        item.quantity = qty;
       } catch (e) {
-        Notification.show('更新數量失敗', 'error');
+        Notification.show(e?.data?.message || '數量更新失敗，請稍後再試', 'error');
+      } finally {
+        item._busy = false;
       }
     }
 
-    function confirmDelete(itemId) {
-      deleteItemId.value = itemId;
-      confirmVisible.value = true;
+    function confirmDelete(item) {
+      pendingDelete.value = item;
+      confirmDialog.value.showModal();
     }
 
-    async function handleDelete() {
-      confirmVisible.value = false;
+    async function onDialogClose() {
+      const dialog = confirmDialog.value;
+      const choice = dialog.returnValue;
+      dialog.returnValue = '';
+      const item = pendingDelete.value;
+      if (choice !== 'remove' || !item) return;
       try {
-        await apiFetch('/api/cart/' + deleteItemId.value, { method: 'DELETE' });
-        items.value = items.value.filter(function (i) { return i.id !== deleteItemId.value; });
-        Notification.show('已從購物車移除', 'success');
+        await apiFetch('/api/cart/' + item.id, { method: 'DELETE' });
+        items.value = items.value.filter(function (i) { return i.id !== item.id; });
+        Notification.show('已移除：' + item.product.name, 'success');
+        const badge = document.getElementById('cart-badge');
+        if (badge) {
+          badge.textContent = items.value.length;
+          badge.style.display = items.value.length ? 'flex' : 'none';
+        }
       } catch (e) {
-        Notification.show('移除失敗', 'error');
+        Notification.show('移除失敗，請稍後再試', 'error');
       }
     }
 
@@ -68,8 +86,8 @@ createApp({
     });
 
     return {
-      items, loading, total, confirmVisible,
-      updateQuantity, confirmDelete, handleDelete, goCheckout
+      items, loading, total, shipping, confirmDialog, pendingDelete,
+      updateQuantity, confirmDelete, onDialogClose, goCheckout
     };
   }
 }).mount('#app');

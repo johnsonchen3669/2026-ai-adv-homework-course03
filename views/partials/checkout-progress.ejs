@@ -1,0 +1,42 @@
+<%
+  // step: 1-4 is current; 5 means all done. failed: the payment step did not complete.
+  const steps = ['購物車', '結帳', '確認', '付款'];
+  const isFailed = typeof failed !== 'undefined' && failed;
+  const current = Math.min(step, 4);
+  const mobileLabel = step > 4 ? '付款完成' : steps[current - 1];
+  const nextLabel = step > 4 ? '' : (isFailed ? '尚未完成' : (steps[current] ? '下一步：' + steps[current] : ''));
+%>
+<nav aria-label="結帳進度" class="<%= typeof cls !== 'undefined' ? cls : '' %>">
+  <ol class="hidden items-center gap-3 md:flex">
+    <% steps.forEach(function (label, i) {
+      const n = i + 1;
+      const done = n < step;
+      const now = n === step;
+      const bad = now && isFailed;
+    %>
+    <% if (i > 0) { %><li aria-hidden="true" class="h-px w-10 <%= n <= step ? 'bg-moss' : 'bg-line' %>"></li><% } %>
+    <li class="flex items-center gap-2" <%- now ? 'aria-current="step"' : '' %>>
+      <span class="grid size-7 place-items-center rounded-full border text-[13px] font-medium
+        <%= bad ? 'border-danger bg-danger text-surface' : (done || now ? 'border-moss bg-moss text-surface' : 'border-line bg-surface text-ink-muted') %>">
+        <% if (done) { %><%- include('icon', { name: 'check', cls: 'text-sm' }) %><span class="sr-only">已完成</span><% } else { %><%= n %><% } %>
+      </span>
+      <span class="text-sm <%= done || now ? 'text-ink' : 'text-ink-muted' %> <%= now ? 'font-medium' : '' %>"><%= label %></span>
+    </li>
+    <% }) %>
+  </ol>
+
+  <div class="md:hidden">
+    <div class="flex justify-between text-[13px]">
+      <span class="font-medium">步驟 <%= current %> / 4　<%= mobileLabel %></span>
+      <span class="<%= isFailed ? 'text-danger' : 'text-ink-muted' %>"><%= nextLabel %></span>
+    </div>
+    <div class="mt-2.5 flex gap-1" aria-hidden="true">
+      <% steps.forEach(function (_, i) {
+        const n = i + 1;
+        const color = isFailed && n === current ? 'bg-danger' : (n <= step && (n < step || step <= 4) ? 'bg-moss' : 'bg-line');
+      %>
+      <span class="h-1 flex-1 rounded-full <%= color %>"></span>
+      <% }) %>
+    </div>
+  </div>
+</nav>
