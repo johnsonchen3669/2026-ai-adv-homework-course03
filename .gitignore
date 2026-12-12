@@ -39,3 +39,6 @@ coverage/
 .claude/*.local.json
 public/css/output.css
 qa.md
+
+# Playwright MCP auto-named output
+.playwright-mcp/
