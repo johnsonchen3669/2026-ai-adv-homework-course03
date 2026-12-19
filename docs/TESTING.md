@@ -315,3 +315,44 @@ integration 測試透過 `request(app)` 直接對 Express 實例發送請求，�
 - 不需要管理埠號衝突
 - 不會觸發 `server.js` 中的 `app.listen()`
 - `src/database.js` 在 `require('../../app')` 時即初始化（建表 + 種子資料）
+
+## CI（GitHub Actions）
+
+專案透過 `.github/workflows/test.yml` 在 GitHub Actions 自動執行測試，確保合併前所有單元與整合測試皆通過。
+
+### 觸發條件與執行環境
+
+| 項目 | 設定 |
+|------|------|
+| Workflow 檔案 | `.github/workflows/test.yml` |
+| 觸發事件 | `push`（所有分支）、`pull_request`（目標分支 `main`） |
+| 執行器 | `ubuntu-latest` |
+| Node.js 版本 | `22`（搭配 `actions/setup-node@v4` 與 npm cache） |
+| 依賴安裝 | `npm ci` |
+
+### 測試步驟
+
+Workflow 將 unit 與 integration 拆為兩個獨立且具名的步驟，便於從執行結果一眼辨識失敗層級：
+
+1. **Run unit tests**：執行 `npm run test:unit`
+2. **Run integration tests**：執行 `npm run test:integration`
+
+### 設計原則
+
+- **不啟動伺服器、不跑 E2E**：integration 測試以 `supertest` 直接對 Express `app` 發出請求，不需啟動 HTTP 服務，也不在 CI 執行依賴外部綠界測試環境的 E2E 測試。
+- **不需要 GitHub Secrets**：測試使用的 `JWT_SECRET` 由 workflow `env` 與 `vitest.integration.config.mjs` 提供假值（`test-jwt-secret`）；資料庫則由 `vitest.integration.config.mjs` 注入 `DB_PATH=:memory:`，完全不依賴 `.env` 或正式 `database.sqlite`。
+- **CI 與本機工具分工**：CI 環境依作業規範使用 `npm ci` 與 `npm run`；本機日常開發仍使用 Vite+（`vp`）管理 Node 環境與依賴。
+
+### 本機驗證 CI 流程
+
+修改 workflow 或依賴設定後，可在本機執行以下檢查模擬 CI：
+
+```bash
+# 1. 驗證 workflow YAML 語法正確
+ruby -ryaml -e 'YAML.load_file(".github/workflows/test.yml"); puts "YAML OK"'
+
+# 2. 模擬乾淨依賴安裝並分別執行兩層測試
+npm ci
+npm run test:unit
+npm run test:integration
+```
