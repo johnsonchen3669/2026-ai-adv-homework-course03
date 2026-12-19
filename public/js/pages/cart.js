@@ -13,9 +13,8 @@ createApp({
       }, 0);
     });
 
-    const shipping = computed(function () {
-      return total.value >= 500 ? 0 : 150;
-    });
+    // 與後端 Shipping 模組的 FREE_SHIPPING_THRESHOLD 一致；實際運費於結帳頁由 API 試算
+    const freeShippingThreshold = 1500;
 
     async function loadCart() {
       loading.value = true;
@@ -86,7 +85,7 @@ createApp({
     });
 
     return {
-      items, loading, total, shipping, confirmDialog, pendingDelete,
+      items, loading, total, freeShippingThreshold, confirmDialog, pendingDelete,
       updateQuantity, confirmDelete, onDialogClose, goCheckout
     };
   }

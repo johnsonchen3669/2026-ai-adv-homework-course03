@@ -16,8 +16,8 @@
 
   <div v-else class="mt-5 flex flex-col gap-6 md:mt-10 lg:flex-row lg:items-start lg:gap-12" v-cloak>
     <div class="flex flex-1 flex-col gap-5 md:gap-6">
-      <p v-if="total >= 500" class="rounded-[12px] bg-moss-tint px-4 py-3 text-[13px] font-medium text-moss md:px-5 md:py-4 md:text-sm">已達免運門檻，本單免運費</p>
-      <p v-else class="rounded-[12px] bg-terracotta-tint px-4 py-3 text-[13px] font-medium text-terracotta md:px-5 md:py-4 md:text-sm">再買 NT$ {{ (500 - total).toLocaleString() }} 即可免運</p>
+      <p v-if="total >= freeShippingThreshold" class="rounded-[12px] bg-moss-tint px-4 py-3 text-[13px] font-medium text-moss md:px-5 md:py-4 md:text-sm">已達滿額免運，本單免收基本運費</p>
+      <p v-else class="rounded-[12px] bg-terracotta-tint px-4 py-3 text-[13px] font-medium text-terracotta md:px-5 md:py-4 md:text-sm">再買 NT$ {{ (freeShippingThreshold - total).toLocaleString() }} 即可免基本運費</p>
 
       <ul class="border-t border-line">
         <li v-for="item in items" :key="item.id" class="flex gap-3.5 border-b border-line py-4 md:items-center md:gap-6 md:py-6">
@@ -73,23 +73,23 @@
         </ul>
         <dl class="flex flex-col gap-2.5 border-t border-line pt-4 text-[15px]">
           <div class="flex justify-between"><dt class="text-ink-soft">商品小計</dt><dd>NT$ {{ total.toLocaleString() }}</dd></div>
-          <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd>{{ shipping === 0 ? '免運' : 'NT$ ' + shipping }}</dd></div>
+          <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd class="text-ink-muted">結帳時依配送方式計算</dd></div>
         </dl>
         <div class="flex items-end justify-between border-t border-line pt-4">
-          <span class="font-medium">總計</span>
-          <span class="price text-[31px] leading-none">NT$ {{ (total + shipping).toLocaleString() }}</span>
+          <span class="font-medium">商品小計</span>
+          <span class="price text-[31px] leading-none">NT$ {{ total.toLocaleString() }}</span>
         </div>
       </div>
 
       <dl class="flex flex-col gap-2.5 text-sm lg:hidden">
         <div class="flex justify-between"><dt class="text-ink-soft">商品小計</dt><dd>NT$ {{ total.toLocaleString() }}</dd></div>
-        <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd>{{ shipping === 0 ? '免運' : 'NT$ ' + shipping }}</dd></div>
+        <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd class="text-ink-muted">結帳時依配送方式計算</dd></div>
       </dl>
 
       <div class="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-line bg-surface px-4 pb-4 pt-3 md:-mx-8 md:px-8 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
         <div class="flex items-end justify-between lg:hidden">
-          <span class="text-sm font-medium">總計</span>
-          <span class="price text-[25px] leading-none">NT$ {{ (total + shipping).toLocaleString() }}</span>
+          <span class="text-sm font-medium">商品小計</span>
+          <span class="price text-[25px] leading-none">NT$ {{ total.toLocaleString() }}</span>
         </div>
         <button type="button" @click="goCheckout" class="btn btn-primary min-h-[52px] w-full">前往結帳</button>
         <p class="hidden items-center justify-center gap-2 text-[13px] text-ink-muted lg:flex">

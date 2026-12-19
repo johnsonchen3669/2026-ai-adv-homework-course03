@@ -39,7 +39,7 @@
 
           <p class="flex items-center gap-2 text-[13px] text-ink-soft md:text-sm">
             <span class="size-2 rounded-full" :class="product.stock > 0 ? 'bg-moss' : 'bg-ink-muted'"></span>
-            <template v-if="product.stock > 0">現貨 {{ product.stock }} 件，今日 14:00 前下單當日配送</template>
+            <template v-if="product.stock > 0">現貨 {{ product.stock }} 件，可加購當日急件</template>
             <template v-else>已售完，下一批花材到貨後會重新上架</template>
           </p>
 
@@ -70,8 +70,8 @@
             <h2 class="font-sans text-sm font-medium tracking-normal md:text-[15px]">購買須知</h2>
             <ul class="space-y-3 text-[13px] text-ink-soft md:text-sm">
               <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'leaf', cls: 'text-base text-moss' }) %>花材依季節供應，實際花色可能與照片略有差異</li>
-              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'truck', cls: 'text-base text-moss' }) %>台北市區當日配送，其他縣市隔日到貨</li>
-              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'receipt', cls: 'text-base text-moss' }) %>消費滿 NT$ 500 免運，未滿酌收 NT$ 150</li>
+              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'truck', cls: 'text-base text-moss' }) %>宅配或超商取貨，可加購當日急件（NT$ 250）</li>
+              <li class="flex items-center gap-2.5"><%- include('../partials/icon', { name: 'receipt', cls: 'text-base text-moss' }) %>消費滿 NT$ 1,500 免基本運費；宅配 NT$ 120、超商取貨 NT$ 60</li>
             </ul>
           </div>
         </div>

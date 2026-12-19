@@ -23,7 +23,7 @@
         </div>
         <p class="flex items-center gap-2 text-[13px] text-ink-soft lg:border-t lg:border-line lg:pt-4 lg:text-sm">
           <%- include('../partials/icon', { name: 'truck', cls: 'text-base text-moss' }) %>
-          今日 14:00 前下單，台北市區當日送達
+          可加購當日急件，今天就送到
         </p>
       </div>
     </div>
@@ -124,9 +124,9 @@
   <section class="pt-12 md:py-[72px]">
     <ul class="container-page grid gap-6 md:grid-cols-3">
       <% [
-        ['truck', '當日配送', '台北市區 14:00 前下單，當天送達；其他縣市隔日到貨。'],
+        ['truck', '當日急件', '結帳時勾選當日急件（加收 NT$ 250），當天送達；偏遠地區加收 NT$ 200。'],
         ['package', '手工包裝', '牛皮紙與麻布緞帶包紮，附保鮮營養劑與照顧小卡。'],
-        ['wallet', '滿 NT$ 500 免運', '未滿酌收運費 NT$ 150。付款由綠界 ECPay 處理。']
+        ['wallet', '滿 NT$ 1,500 免運', '宅配 NT$ 120、超商取貨 NT$ 60，滿額免基本運費。付款由綠界 ECPay 處理。']
       ].forEach(function (item) { %>
       <li class="flex gap-4 border-t border-line pt-5 md:flex-col md:gap-3 md:pt-6">
         <%- include('../partials/icon', { name: item[0], cls: 'text-[22px] text-moss md:text-2xl' }) %>
