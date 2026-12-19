@@ -12,6 +12,7 @@ npm run css:build        # 編譯並壓縮 CSS
 npm run test             # 依序執行 unit 與 integration 測試
 npm run test:unit        # 僅執行 unit 測試（純邏輯）
 npm run test:integration # 僅執行 integration 測試（記憶體 SQLite，不影響 database.sqlite）
+npm run test:e2e         # Playwright E2E（需先 npm run start，打 http://localhost:3001）
 npm run openapi          # 從 JSDoc 生成 openapi.json
 ```
 

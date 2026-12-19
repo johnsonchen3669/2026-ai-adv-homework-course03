@@ -10,6 +10,7 @@
 - 訂單新增 `subtotal`、`shipping_method`、`shipping_fee`、`is_remote`、`is_urgent` 欄位；`total_amount` 改為商品小計＋運費
 - 結帳頁新增配送方式、偏遠地區與當日急件選項及即時運費明細；訂單頁與後台顯示配送方式與運費
 - 新增 `GLOSSARY.md` 領域用語表
+- 新增 Playwright E2E（`npm run test:e2e`）：綠界網路 ATM（台灣土地銀行）付款到返回商店顯示已付款
 - bloom-design 設計系統 Skill（`.claude/skills/bloom-design/SKILL.md`）：色彩與字體 token、元件規格、響應式與動態規則、驗收清單
 - Pencil 設計稿（`docs/design/bloom.pen`）：設計系統、前台 8 頁與後台 2 頁的桌機與手機版，以及 1440 / 768 / 390 切版截圖
 - 前台與後台頁面依設計稿全面改版：新配色與字體、線條 SVG 圖示、結帳進度條、原生 `<dialog>` 確認框、手機版選單與底部固定操作列

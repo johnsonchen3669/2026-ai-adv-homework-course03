@@ -10,7 +10,8 @@
     "openapi": "node generate-openapi.js",
     "test:unit": "vitest run --config vitest.unit.config.mjs",
     "test:integration": "vitest run --config vitest.integration.config.mjs",
-    "test": "npm run test:unit && npm run test:integration"
+    "test": "npm run test:unit && npm run test:integration",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -24,6 +25,7 @@
     "uuid": "^11.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/cli": "^4.2.2",
     "supertest": "^7.2.2",
     "tailwindcss": "^4.2.2",

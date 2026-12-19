@@ -48,3 +48,8 @@ docs/e2e/reports/
 
 # Scratch files
 .scratch/
+
+# Playwright E2E artifacts
+test-results/
+playwright-report/
+test/e2e/screenshots/

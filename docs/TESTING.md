@@ -6,6 +6,7 @@
 |------|------|
 | [Vitest](https://vitest.dev/) | Unit 與 Integration 測試執行器（相容 Jest API） |
 | [supertest](https://github.com/ladjs/supertest) | HTTP 請求測試（直接對 Express `app` 發請求，不啟動伺服器） |
+| [Playwright](https://playwright.dev/) | E2E 瀏覽器測試（對已啟動的 `http://localhost:3001` 操作，含綠界測試環境） |
 
 ## 測試分層結構
 
@@ -15,7 +16,7 @@
 test/
 ├── unit/          # 單元測試：純邏輯模組（無 DB、無 HTTP、無外部服務）
 ├── integration/   # 整合測試：supertest API / 頁面測試與 SQLite 資料層（使用記憶體 DB）
-└── e2e/           # 端到端測試：Playwright 瀏覽器流程（規劃於後續階段加入）
+└── e2e/           # 端到端測試：Playwright 瀏覽器流程（對已啟動的網站，含綠界付款）
 ```
 
 ### 為何原有測試歸類為 integration
@@ -33,6 +34,9 @@ npm run test:unit
 
 # 僅執行 integration 測試（記憶體 SQLite，不影響專案根目錄的 database.sqlite）
 npm run test:integration
+
+# E2E：需先另開終端機執行 npm run start（http://localhost:3001）
+npm run test:e2e
 ```
 
 本機開發使用 Vite+ 時，也可用 `vp run test`、`vp run test:unit`、`vp run test:integration`，或執行單一測試檔：
@@ -111,6 +115,8 @@ export default defineConfig({
 | 檔案 | 測試範圍 |
 |------|----------|
 | `test/unit/ecpay.test.js` | 綠界 `CheckMacValue` 計算與驗證（以綠界官方文件範例值驗證）、`ecpayUrlEncode` 編碼規則 |
+| `test/unit/shipping.test.js` | 配送運費規則：宅配、超商取貨、小計 1,499／1,500 免運邊界、偏遠地區、當日急件、附加費累加、滿額免運＋附加費、錯誤輸入 |
+| `test/unit/ecpayAioForm.test.js` | 綠界付款表單：付款金額為訂單總額、有運費時商品名稱附加「運費」 |
 
 ### Integration（`test/integration/`）
 
@@ -125,6 +131,23 @@ export default defineConfig({
 | `test/integration/adminOrders.test.js` | 後台訂單列表、詳情、狀態篩選 | 6 |
 | `test/integration/pages.test.js` | 前台與後台頁面能渲染，且保留頁面腳本依賴的 DOM 鉤子（`#app`、`data-*`、`#cart-badge` 等）、404 狀態碼 | 7 |
 | `test/integration/database.test.js` | `DB_PATH` 隔離驗證（`:memory:` 不設 WAL、指定檔案路徑啟用 WAL） | 依序接續 |
+| `test/integration/shipping.test.js` | 運費試算 API：宅配、超商＋附加費＋滿額免運、空購物車、400、401 | 依序接續 |
+| `test/integration/orderShipping.test.js` | 完整下單流程：會員 → 商品 → 購物車 → 帶配送方式下單；驗證訂單／品項寫入、運費、訂單總額、扣庫存、清空購物車、試算與訂單一致、配送方式不合法 | 依序接續 |
+
+### E2E（`test/e2e/`）
+
+| 檔案 | 測試範圍 |
+|------|----------|
+| `test/e2e/ecpay-webatm.spec.js` | 登入 → 加入購物車 → 結帳選宅配 → 建立訂單 → 綠界網路 ATM（台灣土地銀行）→ 關閉提示 → 銀行測試頁 Save → 付款成功 → 返回商店 → 畫面「已付款」、API 狀態 `paid` → 截圖 |
+
+## E2E 測試（Playwright）
+
+- **前置**：網站已啟動在 `http://localhost:3001`（`npm run start`）。設定檔 `playwright.config.js` 不使用 `webServer`，不會另外啟動測試伺服器；可用環境變數 `E2E_BASE_URL` 指向其他網址。
+- **瀏覽器**：使用本機 Chrome（`channel: 'chrome'`），預設 headless，不需另外 `playwright install`。要看畫面可加 `--headed`：`npm run test:e2e -- --headed`。
+- **帳號**：`admin@hexschool.com` / `12345678`。開始前會透過 API 清空該帳號購物車，避免殘留影響金額。
+- **選擇器**：綠界頁面元素（`#liWebATM`、`#selWebATMBank`、`#WebATMPaySubmit`、提示視窗「關閉」、土地銀行模擬頁的 `Save`）來自綠界測試環境；綠界改版時需同步調整。
+- **產物**：付款成功截圖存到 `test/e2e/screenshots/payment-success-<時間>.png`；失敗時的截圖與 trace 在 `test-results/`，HTML 報告在 `playwright-report/`（`npx playwright show-report`）。三者皆在 `.gitignore`，不進版控。
+- **副作用**：E2E 會在本機 `database.sqlite` 建立 admin 的已付款訂單並扣庫存；種子商品庫存用完時可刪除 `database.sqlite` 讓伺服器重新 seed。
 
 ## 輔助函式說明
 
