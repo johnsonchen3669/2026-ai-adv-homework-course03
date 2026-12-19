@@ -8,6 +8,7 @@
     "dev:css": "npx @tailwindcss/cli -i public/css/input.css -o public/css/output.css --watch",
     "css:build": "npx @tailwindcss/cli -i public/css/input.css -o public/css/output.css --minify",
     "openapi": "node generate-openapi.js",
+    "postman": "npm run openapi && node scripts/generate-postman.js",
     "test:unit": "vitest run --config vitest.unit.config.mjs",
     "test:integration": "vitest run --config vitest.integration.config.mjs",
     "test": "npm run test:unit && npm run test:integration",
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@tailwindcss/cli": "^4.2.2",
+    "openapi-to-postmanv2": "^6.4.6",
     "supertest": "^7.2.2",
     "tailwindcss": "^4.2.2",
     "vitest": "^2.1.9"
