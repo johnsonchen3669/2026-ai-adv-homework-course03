@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('../database');
+const { serializeOrder } = require('../utils/orderSerializer');
 const authMiddleware = require('../middleware/authMiddleware');
 const adminMiddleware = require('../middleware/adminMiddleware');
 
@@ -103,7 +104,7 @@ router.get('/', (req, res) => {
 
   res.json({
     data: {
-      orders,
+      orders: orders.map(serializeOrder),
       pagination: {
         total,
         page,
@@ -202,7 +203,7 @@ router.get('/:id', (req, res) => {
 
   res.json({
     data: {
-      ...order,
+      ...serializeOrder(order),
       items,
       user: user || null
     },

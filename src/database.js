@@ -77,6 +77,24 @@ function initializeDatabase() {
     // Column already exists, ignore
   }
 
+  // Migration: shipping (配送方式與運費)；total_amount 為訂單總額＝商品小計＋運費
+  const shippingColumns = [
+    'subtotal INTEGER',
+    "shipping_method TEXT NOT NULL DEFAULT 'home'",
+    'shipping_fee INTEGER NOT NULL DEFAULT 0',
+    'is_remote INTEGER NOT NULL DEFAULT 0',
+    'is_urgent INTEGER NOT NULL DEFAULT 0',
+  ];
+  for (const column of shippingColumns) {
+    try {
+      db.exec(`ALTER TABLE orders ADD COLUMN ${column}`);
+    } catch (e) {
+      // Column already exists, ignore
+    }
+  }
+  // 舊訂單沒有運費：商品小計即訂單總額
+  db.exec('UPDATE orders SET subtotal = total_amount WHERE subtotal IS NULL');
+
   // Migration: serve seeded Unsplash images at full width
   db.exec(`
     UPDATE products

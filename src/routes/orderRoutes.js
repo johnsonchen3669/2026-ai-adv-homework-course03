@@ -3,6 +3,8 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('../database');
 const authMiddleware = require('../middleware/authMiddleware');
 const { queryTradeInfo, verifyCheckMacValue, ECPAY_CONFIG } = require('../utils/ecpay');
+const { calculateShipping, isValidMethod } = require('../utils/shipping');
+const { serializeOrder } = require('../utils/orderSerializer');
 
 const router = express.Router();
 
@@ -38,6 +40,20 @@ function generateOrderNo() {
  *                 format: email
  *               recipientAddress:
  *                 type: string
+ *                 description: 宅配為收件地址；超商取貨為取貨門市名稱
+ *               shippingMethod:
+ *                 type: string
+ *                 enum: [home, store]
+ *                 default: home
+ *                 description: home＝宅配、store＝超商取貨
+ *               isRemote:
+ *                 type: boolean
+ *                 default: false
+ *                 description: 是否為偏遠地區（加收 200）
+ *               isUrgent:
+ *                 type: boolean
+ *                 default: false
+ *                 description: 是否為當日急件（加收 250）
  *     responses:
  *       201:
  *         description: 訂單建立成功
@@ -53,8 +69,24 @@ function generateOrderNo() {
  *                       type: string
  *                     order_no:
  *                       type: string
+ *                     subtotal:
+ *                       type: integer
+ *                       description: 商品小計
+ *                     shipping_method:
+ *                       type: string
+ *                       enum: [home, store]
+ *                     shipping_fee:
+ *                       type: integer
+ *                       description: 運費
+ *                     is_remote:
+ *                       type: boolean
+ *                     is_urgent:
+ *                       type: boolean
  *                     total_amount:
  *                       type: integer
+ *                       description: 訂單總額（商品小計＋運費）
+ *                     shipping:
+ *                       $ref: '#/components/schemas/ShippingQuote'
  *                     status:
  *                       type: string
  *                     items:
@@ -76,11 +108,20 @@ function generateOrderNo() {
  *                 message:
  *                   type: string
  *       400:
- *         description: 購物車為空或庫存不足或收件資訊缺失
+ *         description: 購物車為空、庫存不足、收件資訊缺失或配送方式不合法
  */
 router.post('/', (req, res) => {
   const { recipientName, recipientEmail, recipientAddress } = req.body;
+  const { shippingMethod = 'home', isRemote = false, isUrgent = false } = req.body;
   const userId = req.user.userId;
+
+  if (!isValidMethod(shippingMethod)) {
+    return res.status(400).json({
+      data: null,
+      error: 'VALIDATION_ERROR',
+      message: '配送方式必須為 home（宅配）或 store（超商取貨）'
+    });
+  }
 
   if (!recipientName || !recipientEmail || !recipientAddress) {
     return res.status(400).json({
@@ -127,10 +168,16 @@ router.post('/', (req, res) => {
     });
   }
 
-  // Calculate total
-  const totalAmount = cartItems.reduce(
+  // 商品小計 → 運費 → 訂單總額
+  const subtotal = cartItems.reduce(
     (sum, item) => sum + item.product_price * item.quantity, 0
   );
+  const shipping = calculateShipping({
+    subtotal,
+    method: shippingMethod,
+    isRemote: Boolean(isRemote),
+    isUrgent: Boolean(isUrgent),
+  });
 
   const orderId = uuidv4();
   const orderNo = generateOrderNo();
@@ -139,9 +186,14 @@ router.post('/', (req, res) => {
   // Transaction: create order, order items, deduct stock, clear cart
   const createOrder = db.transaction(() => {
     db.prepare(
-      `INSERT INTO orders (id, order_no, user_id, recipient_name, recipient_email, recipient_address, total_amount, merchant_trade_no)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(orderId, orderNo, userId, recipientName, recipientEmail, recipientAddress, totalAmount, merchantTradeNo);
+      `INSERT INTO orders (id, order_no, user_id, recipient_name, recipient_email, recipient_address,
+                           subtotal, shipping_method, shipping_fee, is_remote, is_urgent, total_amount, merchant_trade_no)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(
+      orderId, orderNo, userId, recipientName, recipientEmail, recipientAddress,
+      shipping.subtotal, shipping.method, shipping.shippingFee, shipping.remoteFee > 0 ? 1 : 0, shipping.urgentFee > 0 ? 1 : 0,
+      shipping.total, merchantTradeNo
+    );
 
     const insertItem = db.prepare(
       `INSERT INTO order_items (id, order_id, product_id, product_name, product_price, quantity)
@@ -169,7 +221,13 @@ router.post('/', (req, res) => {
     data: {
       id: order.id,
       order_no: order.order_no,
+      subtotal: order.subtotal,
+      shipping_method: order.shipping_method,
+      shipping_fee: order.shipping_fee,
+      is_remote: Boolean(order.is_remote),
+      is_urgent: Boolean(order.is_urgent),
       total_amount: order.total_amount,
+      shipping,
       status: order.status,
       items: orderItems,
       created_at: order.created_at
@@ -221,7 +279,7 @@ router.post('/', (req, res) => {
  */
 router.get('/', (req, res) => {
   const orders = db.prepare(
-    'SELECT id, order_no, total_amount, status, created_at FROM orders WHERE user_id = ? ORDER BY created_at DESC'
+    'SELECT id, order_no, subtotal, shipping_method, shipping_fee, total_amount, status, created_at FROM orders WHERE user_id = ? ORDER BY created_at DESC'
   ).all(req.user.userId);
 
   res.json({
@@ -305,7 +363,7 @@ router.get('/:id', (req, res) => {
   const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id);
 
   res.json({
-    data: { ...order, items },
+    data: { ...serializeOrder(order), items },
     error: null,
     message: '成功'
   });
@@ -411,7 +469,7 @@ router.patch('/:id/pay', (req, res) => {
   const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all(order.id);
 
   res.json({
-    data: { ...updated, items },
+    data: { ...serializeOrder(updated), items },
     error: null,
     message: action === 'success' ? '付款成功' : '付款失敗'
   });
@@ -450,7 +508,7 @@ router.post('/:id/check-payment', async (req, res) => {
   if (order.status !== 'pending') {
     const items = db.prepare('SELECT product_name, product_price, quantity FROM order_items WHERE order_id = ?').all(order.id);
     return res.json({
-      data: { ...order, items },
+      data: { ...serializeOrder(order), items },
       error: null,
       message: order.status === 'paid' ? '此訂單已付款' : '此訂單付款失敗'
     });
@@ -468,7 +526,7 @@ router.post('/:id/check-payment', async (req, res) => {
       const updated = db.prepare('SELECT * FROM orders WHERE id = ?').get(order.id);
       const items = db.prepare('SELECT product_name, product_price, quantity FROM order_items WHERE order_id = ?').all(order.id);
       return res.json({
-        data: { ...updated, items },
+        data: { ...serializeOrder(updated), items },
         error: null,
         message: '付款成功'
       });
@@ -476,7 +534,7 @@ router.post('/:id/check-payment', async (req, res) => {
 
     const items = db.prepare('SELECT product_name, product_price, quantity FROM order_items WHERE order_id = ?').all(order.id);
     return res.json({
-      data: { ...order, items, ecpay_trade_status: result.TradeStatus },
+      data: { ...serializeOrder(order), items, ecpay_trade_status: result.TradeStatus },
       error: null,
       message: '尚未完成付款，請稍後再查詢'
     });
