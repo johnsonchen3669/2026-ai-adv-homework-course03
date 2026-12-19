@@ -45,3 +45,6 @@ qa.md
 
 # E2E test reports (generated)
 docs/e2e/reports/
+
+# Scratch files
+.scratch/
