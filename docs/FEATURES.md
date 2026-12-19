@@ -7,14 +7,15 @@
 | 使用者認證 | ✅ 完成 | 註冊、登入、個人資料 |
 | 商品瀏覽 | ✅ 完成 | 公開商品列表與詳情 |
 | 購物車管理 | ✅ 完成 | 雙模式認證（JWT / Session ID） |
-| 訂單管理 | ✅ 完成 | 建立、查詢、模擬付款 |
+| 訂單管理 | ✅ 完成 | 建立（含配送方式與運費）、查詢、模擬付款 |
+| 配送運費 | ✅ 完成 | 宅配／超商取貨、滿 1,500 免基本運費、偏遠地區與當日急件附加費、運費試算 API |
 | 綠界金流串接 | ✅ 完成 | ECPay AIO 付款、QueryTradeInfo 查詢驗證 |
 | 後台商品管理 | ✅ 完成 | 商品 CRUD |
 | 後台訂單管理 | ✅ 完成 | 訂單查詢與狀態篩選 |
 | 前台頁面 | ✅ 完成 | EJS + Tailwind CSS，依 bloom-design 設計系統改版，響應式 390 / 768 / 1440 |
 | 後台頁面 | ✅ 完成 | EJS + Tailwind CSS，依 bloom-design 設計系統改版 |
 | 設計稿 | ✅ 完成 | Pencil 設計稿與切版截圖，見 docs/design/README.md |
-| 測試 | ✅ 完成 | Vitest + supertest，7 個測試檔案 |
+| 測試 | ✅ 完成 | Vitest + supertest，unit／integration 分層，見 docs/TESTING.md |
 | API 文件 | ✅ 完成 | Swagger/OpenAPI 生成 |
 
 ---
@@ -231,7 +232,10 @@
 |------|------|------|----------|
 | recipientName | string | 是 | 非空 |
 | recipientEmail | string | 是 | 符合 email 正則 |
-| recipientAddress | string | 是 | 非空 |
+| recipientAddress | string | 是 | 非空；超商取貨時填取貨門市名稱 |
+| shippingMethod | string | 否 | `home`（預設）或 `store` |
+| isRemote | boolean | 否 | 偏遠地區，預設 false |
+| isUrgent | boolean | 否 | 當日急件，預設 false |
 
 **業務邏輯**：
 1. 驗證收件人三個欄位皆存在
@@ -239,10 +243,10 @@
 3. 從 `cart_items JOIN products` 取得購物車品項（僅查 `user_id`，不含 session）
 4. 購物車為空 → 400 CART_EMPTY
 5. 逐品項檢查庫存，不足者收集名稱 → 400「以下商品庫存不足：名稱1, 名稱2」
-6. 計算 `totalAmount = Σ(price × quantity)`
+6. 計算商品小計 `subtotal = Σ(price × quantity)`，交給 Shipping 模組算出運費與訂單總額（規則見下方「配送運費」）
 7. 生成 `orderNo = ORD-YYYYMMDD-{5碼UUID大寫}`
 8. **Transaction**：INSERT order → INSERT order_items（快照名稱+價格） → UPDATE stock → DELETE cart_items
-9. 回傳 201 + 訂單詳情
+9. 回傳 201 + 訂單詳情（含 `subtotal`、`shipping_method`、`shipping_fee`、`is_remote`、`is_urgent`、`total_amount` 與 `shipping` 明細）
 
 **錯誤情境**：
 
@@ -250,6 +254,7 @@
 |--------|--------|------|
 | 400 | VALIDATION_ERROR | 缺少收件人欄位 |
 | 400 | VALIDATION_ERROR | Email 格式不正確 |
+| 400 | VALIDATION_ERROR | 配送方式不是 home／store |
 | 400 | CART_EMPTY | 購物車為空 |
 | 400 | STOCK_INSUFFICIENT | 庫存不足（訊息中列出所有不足商品名稱） |
 
@@ -295,6 +300,38 @@
 | 400 | VALIDATION_ERROR | action 不是 success 或 fail |
 | 400 | INVALID_STATUS | 訂單狀態不是 pending |
 | 404 | NOT_FOUND | 訂單不存在或非本人所有 |
+
+---
+
+## 配送運費
+
+用語依 [GLOSSARY.md](../GLOSSARY.md)。規則集中於 `src/utils/shipping.js`，前端不重複實作。
+
+| 配送條件 | 費用 |
+|---|---|
+| 宅配基本運費 | 120 元 |
+| 超商取貨 | 60 元 |
+| 商品小計滿 1,500 元（含） | 免基本運費（兩種配送方式皆適用） |
+| 偏遠地區 | 加收 200 元 |
+| 當日急件 | 加收 250 元 |
+
+- 附加費可同時成立並累加；滿額免運不免附加費。
+- 運費＝免運後的基本運費＋附加費；訂單總額＝商品小計＋運費。
+
+### POST /api/shipping/quote — 運費試算
+
+**行為描述**：以登入會員目前購物車的商品小計，依配送方式與附加條件回傳運費明細。結帳頁每次切換條件都會呼叫，金額與實際建立訂單一致。
+
+**Request Body**：`shippingMethod`（`home`／`store`，預設 `home`）、`isRemote`、`isUrgent`（boolean，預設 false）
+
+**回應 data**：`subtotal`、`method`、`baseFee`、`freeShippingApplied`、`baseFeeCharged`、`remoteFee`、`urgentFee`、`shippingFee`、`total`
+
+**錯誤情境**：
+
+| 狀態碼 | 錯誤碼 | 情境 |
+|--------|--------|------|
+| 400 | VALIDATION_ERROR | 配送方式不是 home／store |
+| 401 | UNAUTHORIZED | 未登入 |
 
 ---
 

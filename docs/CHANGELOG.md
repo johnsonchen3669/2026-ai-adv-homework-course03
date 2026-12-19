@@ -5,6 +5,11 @@
 ## [Unreleased]
 
 ### Added
+- 配送運費：新增 `src/utils/shipping.js`（宅配 120、超商取貨 60、滿 1,500 免基本運費、偏遠地區 +200、當日急件 +250）與 unit test
+- 新增 `POST /api/shipping/quote` 運費試算 API
+- 訂單新增 `subtotal`、`shipping_method`、`shipping_fee`、`is_remote`、`is_urgent` 欄位；`total_amount` 改為商品小計＋運費
+- 結帳頁新增配送方式、偏遠地區與當日急件選項及即時運費明細；訂單頁與後台顯示配送方式與運費
+- 新增 `GLOSSARY.md` 領域用語表
 - bloom-design 設計系統 Skill（`.claude/skills/bloom-design/SKILL.md`）：色彩與字體 token、元件規格、響應式與動態規則、驗收清單
 - Pencil 設計稿（`docs/design/bloom.pen`）：設計系統、前台 8 頁與後台 2 頁的桌機與手機版，以及 1440 / 768 / 390 切版截圖
 - 前台與後台頁面依設計稿全面改版：新配色與字體、線條 SVG 圖示、結帳進度條、原生 `<dialog>` 確認框、手機版選單與底部固定操作列
@@ -17,6 +22,8 @@
 - 訂單新增 `merchant_trade_no` 欄位：對應綠界 MerchantTradeNo，由 order_no 去除連字號產生
 
 ### Changed
+- 移除前端寫死的「滿 500 免運、未滿收 150」規則，購物車、首頁、商品頁、頁尾文案改為新運費規則
+- 綠界付款商品名稱在有運費時附加「運費」項目
 - 結帳頁面（checkout.js）：建立訂單後導向訂單確認頁 `/orders/:id`，由使用者確認後再前往綠界付款
 - 種子商品圖片改用 1200px 寬（`?w=1200&q=80`），既有資料庫自動遷移
 - `package.json` 加入 `allowScripts`，讓 npm 12 能編譯 better-sqlite3 等原生套件

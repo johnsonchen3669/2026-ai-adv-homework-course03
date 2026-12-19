@@ -265,6 +265,15 @@ router.post('/', (req, res) => {
  *                             type: string
  *                           order_no:
  *                             type: string
+ *                           subtotal:
+ *                             type: integer
+ *                             description: 商品小計
+ *                           shipping_method:
+ *                             type: string
+ *                             enum: [home, store]
+ *                           shipping_fee:
+ *                             type: integer
+ *                             description: 運費
  *                           total_amount:
  *                             type: integer
  *                           status:
@@ -324,6 +333,19 @@ router.get('/', (req, res) => {
  *                       type: string
  *                     recipient_address:
  *                       type: string
+ *                     subtotal:
+ *                       type: integer
+ *                       description: 商品小計
+ *                     shipping_method:
+ *                       type: string
+ *                       enum: [home, store]
+ *                     shipping_fee:
+ *                       type: integer
+ *                       description: 運費
+ *                     is_remote:
+ *                       type: boolean
+ *                     is_urgent:
+ *                       type: boolean
  *                     total_amount:
  *                       type: integer
  *                     status:
@@ -409,6 +431,19 @@ router.get('/:id', (req, res) => {
  *                       type: string
  *                     order_no:
  *                       type: string
+ *                     subtotal:
+ *                       type: integer
+ *                       description: 商品小計
+ *                     shipping_method:
+ *                       type: string
+ *                       enum: [home, store]
+ *                     shipping_fee:
+ *                       type: integer
+ *                       description: 運費
+ *                     is_remote:
+ *                       type: boolean
+ *                     is_urgent:
+ *                       type: boolean
  *                     total_amount:
  *                       type: integer
  *                     status:
