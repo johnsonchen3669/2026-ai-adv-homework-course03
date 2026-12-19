@@ -1,0 +1,12 @@
+[mcp_servers.playwright]
+command = "npx"
+args = [
+  "-y",
+  "@playwright/mcp@0.0.85",
+  "--browser",
+  "chrome",
+  "--isolated",
+  "--output-dir",
+  ".playwright-mcp",
+]
+startup_timeout_sec = 30

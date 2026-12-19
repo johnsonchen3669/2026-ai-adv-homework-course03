@@ -42,3 +42,6 @@ qa.md
 
 # Playwright MCP auto-named output
 .playwright-mcp/
+
+# E2E test reports (generated)
+docs/e2e/reports/
