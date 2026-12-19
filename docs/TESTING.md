@@ -116,6 +116,7 @@ export default defineConfig({
 |------|----------|
 | `test/unit/ecpay.test.js` | 綠界 `CheckMacValue` 計算與驗證（以綠界官方文件範例值驗證）、`ecpayUrlEncode` 編碼規則 |
 | `test/unit/shipping.test.js` | 配送運費規則：宅配、超商取貨、小計 1,499／1,500 免運邊界、偏遠地區、當日急件、附加費累加、滿額免運＋附加費、錯誤輸入 |
+| `test/unit/postmanPostprocess.test.js` | Postman Collection 後處理：`{{baseUrl}}`、Bearer／noauth 分派、登入存 token script、購物車 `X-Session-Id` |
 | `test/unit/ecpayAioForm.test.js` | 綠界付款表單：付款金額為訂單總額、有運費時商品名稱附加「運費」 |
 
 ### Integration（`test/integration/`）
@@ -132,6 +133,7 @@ export default defineConfig({
 | `test/integration/pages.test.js` | 前台與後台頁面能渲染，且保留頁面腳本依賴的 DOM 鉤子（`#app`、`data-*`、`#cart-badge` 等）、404 狀態碼 | 7 |
 | `test/integration/database.test.js` | `DB_PATH` 隔離驗證（`:memory:` 不設 WAL、指定檔案路徑啟用 WAL） | 依序接續 |
 | `test/integration/shipping.test.js` | 運費試算 API：宅配、超商＋附加費＋滿額免運、空購物車、400、401 | 依序接續 |
+| `test/integration/orderAtomicity.test.js` | 建立訂單失敗的原子性：庫存不足（事前檢查）與 transaction 中途失敗（SQLite trigger `RAISE(ABORT)`）皆不留訂單／品項、不扣庫存、保留購物車 | 依序接續 |
 | `test/integration/orderShipping.test.js` | 完整下單流程：會員 → 商品 → 購物車 → 帶配送方式下單；驗證訂單／品項寫入、運費、訂單總額、扣庫存、清空購物車、試算與訂單一致、配送方式不合法 | 依序接續 |
 
 ### E2E（`test/e2e/`）

@@ -1,8 +1,8 @@
 # 配送運費、完整測試流程與 CI 規格
 
-> 狀態：ready-for-agent
+> 狀態：已完成（2026-12-19）
 > 範圍：第三課作業挑戰一（配送運費模組）、挑戰二（Integration / E2E / Postman）、挑戰三（GitHub Actions）
-> 用語依 [GLOSSARY.md](../../GLOSSARY.md)
+> 用語依 [GLOSSARY.md](../../../GLOSSARY.md)
 
 ## Problem Statement
 

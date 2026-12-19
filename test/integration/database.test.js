@@ -64,5 +64,6 @@ describe('Database DB_PATH isolation', () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
-  });
+    // 子程序需冷啟動 Node 與 better-sqlite3／bcrypt 原生模組，CI 首次執行可能超過預設 5 秒
+  }, 20_000);
 });
