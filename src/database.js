@@ -3,11 +3,13 @@ const path = require('path');
 const bcrypt = require('bcrypt');
 const { v4: uuidv4 } = require('uuid');
 
-const dbPath = path.join(__dirname, '..', 'database.sqlite');
+const dbPath = process.env.DB_PATH || path.join(__dirname, '..', 'database.sqlite');
 const db = new Database(dbPath);
 
-// Enable WAL mode for better performance
-db.pragma('journal_mode = WAL');
+// Enable WAL mode for file-based databases (in-memory SQLite does not support WAL)
+if (dbPath !== ':memory:') {
+  db.pragma('journal_mode = WAL');
+}
 db.pragma('foreign_keys = ON');
 
 function initializeDatabase() {
