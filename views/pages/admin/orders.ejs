@@ -27,6 +27,7 @@
           <tr>
             <th scope="col" class="w-[240px] px-5 py-3 text-left font-normal">訂單編號</th>
             <th scope="col" class="px-5 py-3 text-left font-normal">收件人</th>
+            <th scope="col" class="w-[150px] px-5 py-3 text-left font-normal">配送方式</th>
             <th scope="col" class="w-[140px] px-5 py-3 text-right font-normal">金額</th>
             <th scope="col" class="w-[140px] px-5 py-3 text-right font-normal">狀態</th>
             <th scope="col" class="w-[140px] px-5 py-3 text-right font-normal">建立日期</th>
@@ -38,6 +39,7 @@
               <button type="button" @click="viewDetail(order.id)" class="font-medium hover:text-moss hover:underline">{{ order.order_no }}</button>
             </td>
             <td class="px-5 py-4 text-ink-soft">{{ order.recipient_name }}</td>
+            <td class="px-5 py-4 text-ink-soft">{{ shippingLabel(order) }}</td>
             <td class="px-5 py-4 text-right">NT$ {{ order.total_amount.toLocaleString() }}</td>
             <td class="px-5 py-4 text-right"><span class="badge" :class="statusMap[order.status]?.cls">{{ statusMap[order.status]?.label || order.status }}</span></td>
             <td class="px-5 py-4 text-right text-ink-muted">{{ formatDate(order.created_at) }}</td>
@@ -54,7 +56,7 @@
             <span class="badge" :class="statusMap[order.status]?.cls">{{ statusMap[order.status]?.label || order.status }}</span>
           </span>
           <span class="flex w-full items-end justify-between gap-3">
-            <span class="text-[13px] text-ink-muted">{{ order.recipient_name }}・{{ formatDate(order.created_at) }}</span>
+            <span class="text-[13px] text-ink-muted">{{ order.recipient_name }}・{{ shippingLabel(order) }}・{{ formatDate(order.created_at) }}</span>
             <span class="price text-xl">NT$ {{ order.total_amount.toLocaleString() }}</span>
           </span>
         </button>
@@ -93,7 +95,8 @@
         <div><dt class="text-xs text-ink-muted">買家帳號</dt><dd class="mt-0.5 break-all">{{ detailOrder.user?.name }}（{{ detailOrder.user?.email }}）</dd></div>
         <div><dt class="text-xs text-ink-muted">收件人</dt><dd class="mt-0.5">{{ detailOrder.recipient_name }}</dd></div>
         <div><dt class="text-xs text-ink-muted">收件 Email</dt><dd class="mt-0.5 break-all">{{ detailOrder.recipient_email }}</dd></div>
-        <div><dt class="text-xs text-ink-muted">收件地址</dt><dd class="mt-0.5">{{ detailOrder.recipient_address }}</dd></div>
+        <div><dt class="text-xs text-ink-muted">配送方式</dt><dd class="mt-0.5">{{ shippingLabel(detailOrder) }}</dd></div>
+        <div><dt class="text-xs text-ink-muted">{{ detailOrder.shipping_method === 'store' ? '取貨門市' : '收件地址' }}</dt><dd class="mt-0.5">{{ detailOrder.recipient_address }}</dd></div>
       </dl>
 
       <table class="mt-5 w-full border-t border-line text-sm">
@@ -114,6 +117,10 @@
           </tr>
         </tbody>
       </table>
+      <dl class="flex flex-col gap-2 border-t border-line py-3 text-sm">
+        <div class="flex justify-between"><dt class="text-ink-soft">商品小計</dt><dd>NT$ {{ (detailOrder.subtotal ?? detailOrder.total_amount).toLocaleString() }}</dd></div>
+        <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd>{{ detailOrder.shipping_fee ? 'NT$ ' + detailOrder.shipping_fee.toLocaleString() : '免運' }}</dd></div>
+      </dl>
       <div class="flex items-end justify-between border-t border-line pt-4">
         <span class="font-medium">總計</span>
         <span class="price text-[25px] leading-none">NT$ {{ detailOrder.total_amount.toLocaleString() }}</span>

@@ -1,4 +1,4 @@
-const { createApp, ref, onMounted } = Vue;
+const { createApp, ref, computed, onMounted } = Vue;
 
 createApp({
   setup() {
@@ -85,6 +85,20 @@ createApp({
       loading.value = false;
     });
 
-    return { order, loading, paying, view, resultTitle, statusMap, formatDate, checkPayment };
+    const surchargeLabels = computed(function () {
+      if (!order.value) return [];
+      const labels = [];
+      if (order.value.is_remote) labels.push('偏遠地區');
+      if (order.value.is_urgent) labels.push('當日急件');
+      return labels;
+    });
+
+    const shippingSummary = computed(function () {
+      if (!order.value) return '';
+      const method = order.value.shipping_method === 'store' ? '超商取貨' : '宅配';
+      return [method].concat(surchargeLabels.value).join('・');
+    });
+
+    return { order, loading, paying, view, resultTitle, statusMap, formatDate, checkPayment, surchargeLabels, shippingSummary };
   }
 }).mount('#app');

@@ -91,7 +91,8 @@
             <dl class="flex flex-col gap-3 text-[15px] md:gap-2.5">
               <div class="flex flex-col gap-0.5 md:flex-row md:gap-6"><dt class="text-xs text-ink-muted md:w-[72px] md:text-[15px]">收件人</dt><dd>{{ order.recipient_name }}</dd></div>
               <div class="flex flex-col gap-0.5 md:flex-row md:gap-6"><dt class="text-xs text-ink-muted md:w-[72px] md:text-[15px]">Email</dt><dd class="break-all">{{ order.recipient_email }}</dd></div>
-              <div class="flex flex-col gap-0.5 md:flex-row md:gap-6"><dt class="text-xs text-ink-muted md:w-[72px] md:text-[15px]">地址</dt><dd>{{ order.recipient_address }}</dd></div>
+              <div class="flex flex-col gap-0.5 md:flex-row md:gap-6"><dt class="text-xs text-ink-muted md:w-[72px] md:text-[15px]">配送方式</dt><dd data-testid="shipping-method">{{ shippingSummary }}</dd></div>
+              <div class="flex flex-col gap-0.5 md:flex-row md:gap-6"><dt class="text-xs text-ink-muted md:w-[72px] md:text-[15px]">{{ order.shipping_method === 'store' ? '取貨門市' : '地址' }}</dt><dd>{{ order.recipient_address }}</dd></div>
             </dl>
           </section>
 
@@ -118,7 +119,11 @@
                 </tr>
               </tbody>
             </table>
-            <div v-if="order.status !== 'pending'" class="flex items-end justify-between pt-4">
+            <dl class="flex flex-col gap-2.5 pt-4 text-[15px]">
+              <div class="flex justify-between"><dt class="text-ink-soft">商品小計</dt><dd>NT$ {{ (order.subtotal ?? order.total_amount).toLocaleString() }}</dd></div>
+              <div class="flex justify-between"><dt class="text-ink-soft">運費<span v-if="surchargeLabels.length" class="text-ink-muted">（含{{ surchargeLabels.join('、') }}附加費）</span></dt><dd data-testid="order-shipping-fee">{{ order.shipping_fee ? 'NT$ ' + order.shipping_fee.toLocaleString() : '免運' }}</dd></div>
+            </dl>
+            <div v-if="order.status !== 'pending'" class="flex items-end justify-between border-t border-line pt-4">
               <span class="font-medium">總計</span>
               <span class="price text-[25px] leading-none">NT$ {{ order.total_amount.toLocaleString() }}</span>
             </div>
@@ -129,7 +134,7 @@
           <div class="panel flex flex-col gap-2 p-5 md:gap-3 md:p-8">
             <p class="text-sm text-ink-soft md:text-[15px]">應付金額</p>
             <p class="price text-[39px] leading-tight md:text-[49px]">NT$ {{ order.total_amount.toLocaleString() }}</p>
-            <p v-if="order.total_amount >= 500" class="text-xs text-ink-muted md:text-[13px]">已達免運門檻，本單免運費</p>
+            <p class="text-xs text-ink-muted md:text-[13px]">含運費 {{ order.shipping_fee ? 'NT$ ' + order.shipping_fee.toLocaleString() : '0（免運）' }}・{{ shippingSummary }}</p>
             <a :href="'/ecpay/payment/' + order.id" class="btn btn-primary mt-4 hidden min-h-[52px] w-full lg:flex">前往綠界付款</a>
             <p class="hidden text-[13px] leading-relaxed text-ink-muted lg:block">將前往綠界 ECPay 付款頁面。完成付款後會自動回到本站，並顯示付款結果。</p>
             <div class="mt-2 hidden items-center gap-2 border-t border-line pt-4 text-sm lg:flex">
