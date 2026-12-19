@@ -43,6 +43,9 @@ npm run test
 
 # 6. 生成 OpenAPI 文件
 npm run openapi
+
+# 7. 生成 Postman Collection（輸出至 postman/collection.json）
+npm run postman
 ```
 
 ### 預設帳號
@@ -63,6 +66,7 @@ npm run openapi
 | `npm run css:build` | 編譯並壓縮 CSS |
 | `npm run test` | 執行全部測試 |
 | `npm run openapi` | 生成 openapi.json |
+| `npm run postman` | 生成最新 openapi.json 並轉換、後處理輸出 Postman Collection（`postman/collection.json`） |
 
 ## 文件索引
 

@@ -356,3 +356,33 @@ npm ci
 npm run test:unit
 npm run test:integration
 ```
+
+## Postman Collection
+
+專案提供一鍵產生 Postman Collection 的腳本，供本機 API 測試與除錯使用。
+
+### 產生指令
+
+```bash
+npm run postman
+```
+
+此指令會依序執行：
+
+1. `npm run openapi`：從路由 JSDoc `@openapi` 註解產生最新的 `openapi.json`
+2. `openapi-to-postmanv2`：將 `openapi.json` 依 Tag 分資料夾轉換為 Postman Collection v2.1
+3. `scripts/postprocess-postman.js`：進行後處理，並寫入專案根目錄的 `postman/collection.json`（已在 `.gitignore` 中忽略，不進版控），最後重新解析 JSON 驗證產物有效
+
+### 匯入與使用方式
+
+1. 開啟 Postman，選擇 **Import** 匯入 `postman/collection.json`。
+2. Collection 內建三個變數，可依環境調整：
+   - `baseUrl`：API 伺服器網址，預設 `http://localhost:3001`（所有請求皆使用 `{{baseUrl}}`）
+   - `token`：會員 JWT Token（預設空字串）
+   - `sessionId`：訪客購物車識別碼（預設空字串）
+3. **認證分派**：
+   - Collection 層級預設使用 `Bearer {{token}}`
+   - OpenAPI 中未宣告 `security` 的公開 API（如商品列表、商品詳情、登入、註冊）自動設為 `noauth`
+   - 需要登入的 API 自動繼承 Collection 層級的 Bearer Token
+4. **自動保存 JWT**：執行 `POST /api/auth/login` 或 `POST /api/auth/register` 成功（2xx）時，內建的 test script 會自動將回應中的 `data.token` 存入 Collection 變數 `token`，後續需要認證的請求無需手動貼上。
+5. **訪客購物車**：購物車相關請求（`/api/cart`、`/api/cart/:itemId`）自動附帶 `X-Session-Id: {{sessionId}}` header，方便測試訪客購物車流程。
