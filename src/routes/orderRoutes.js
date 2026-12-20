@@ -3,7 +3,8 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('../database');
 const authMiddleware = require('../middleware/authMiddleware');
 const { queryTradeInfo, verifyCheckMacValue, ECPAY_CONFIG } = require('../utils/ecpay');
-const { calculateShipping, isValidMethod } = require('../utils/shipping');
+const { calculateShipping } = require('../utils/shipping');
+const { parseShippingOptions } = require('../utils/shippingRequest');
 const { serializeOrder } = require('../utils/orderSerializer');
 
 const router = express.Router();
@@ -112,15 +113,11 @@ function generateOrderNo() {
  */
 router.post('/', (req, res) => {
   const { recipientName, recipientEmail, recipientAddress } = req.body;
-  const { shippingMethod = 'home', isRemote = false, isUrgent = false } = req.body;
   const userId = req.user.userId;
 
-  if (!isValidMethod(shippingMethod)) {
-    return res.status(400).json({
-      data: null,
-      error: 'VALIDATION_ERROR',
-      message: '配送方式必須為 home（宅配）或 store（超商取貨）'
-    });
+  const { options: shippingOptions, message: shippingError } = parseShippingOptions(req.body);
+  if (!shippingOptions) {
+    return res.status(400).json({ data: null, error: 'VALIDATION_ERROR', message: shippingError });
   }
 
   if (!recipientName || !recipientEmail || !recipientAddress) {
@@ -172,12 +169,7 @@ router.post('/', (req, res) => {
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.product_price * item.quantity, 0
   );
-  const shipping = calculateShipping({
-    subtotal,
-    method: shippingMethod,
-    isRemote: Boolean(isRemote),
-    isUrgent: Boolean(isUrgent),
-  });
+  const shipping = calculateShipping({ subtotal, ...shippingOptions });
 
   const orderId = uuidv4();
   const orderNo = generateOrderNo();
@@ -191,7 +183,7 @@ router.post('/', (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).run(
       orderId, orderNo, userId, recipientName, recipientEmail, recipientAddress,
-      shipping.subtotal, shipping.method, shipping.shippingFee, shipping.remoteFee > 0 ? 1 : 0, shipping.urgentFee > 0 ? 1 : 0,
+      shipping.subtotal, shipping.method, shipping.shippingFee, Number(shippingOptions.isRemote), Number(shippingOptions.isUrgent),
       shipping.total, merchantTradeNo
     );
 
@@ -212,26 +204,17 @@ router.post('/', (req, res) => {
 
   createOrder();
 
-  const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId);
+  const order = db.prepare(
+    `SELECT id, order_no, subtotal, shipping_method, shipping_fee, is_remote, is_urgent,
+            total_amount, status, created_at
+     FROM orders WHERE id = ?`
+  ).get(orderId);
   const orderItems = db.prepare(
     'SELECT product_name, product_price, quantity FROM order_items WHERE order_id = ?'
   ).all(orderId);
 
   res.status(201).json({
-    data: {
-      id: order.id,
-      order_no: order.order_no,
-      subtotal: order.subtotal,
-      shipping_method: order.shipping_method,
-      shipping_fee: order.shipping_fee,
-      is_remote: Boolean(order.is_remote),
-      is_urgent: Boolean(order.is_urgent),
-      total_amount: order.total_amount,
-      shipping,
-      status: order.status,
-      items: orderItems,
-      created_at: order.created_at
-    },
+    data: { ...serializeOrder(order), shipping, items: orderItems },
     error: null,
     message: '訂單建立成功'
   });

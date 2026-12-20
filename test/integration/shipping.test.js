@@ -76,15 +76,31 @@ describe('Shipping quote API', () => {
     expect(res.body.data).toMatchObject({ subtotal: 0, method: 'home', shippingFee: 120, total: 120 });
   });
 
-  it('配送方式不合法回 400', async () => {
+  it.each([['drone'], [['home']]])('配送方式不合法（%j）回 400', async (shippingMethod) => {
     const { token } = await registerUser();
     const res = await request(app)
       .post('/api/shipping/quote')
       .set('Authorization', `Bearer ${token}`)
-      .send({ shippingMethod: 'drone' });
+      .send({ shippingMethod });
 
     expect(res.status).toBe(400);
     expect(res.body).toMatchObject({ data: null, error: 'VALIDATION_ERROR' });
+  });
+
+  it.each([
+    ['isRemote', 'false'],
+    ['isRemote', 1],
+    ['isUrgent', 'true'],
+    ['isUrgent', null],
+  ])('%s 不是 boolean（%j）回 400，不會被當成 true 加收附加費', async (field, value) => {
+    const { token } = await registerUser();
+    const res = await request(app)
+      .post('/api/shipping/quote')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ shippingMethod: 'home', [field]: value });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ data: null, error: 'VALIDATION_ERROR', message: `${field} 必須為 boolean` });
   });
 
   it('未登入回 401', async () => {

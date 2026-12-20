@@ -127,6 +127,22 @@ describe('建立訂單：配送方式與運費', () => {
     expect(order.body.data.total_amount).toBe(quote.body.data.total);
   });
 
+  it.each(['isRemote', 'isUrgent'])('%s 傳字串 "false" 回 400，且不建立訂單、保留購物車', async (field) => {
+    const { token, user } = await registerUser();
+    const productId = await createProduct(adminToken, 300);
+    await addToCart(token, productId, 1);
+
+    const res = await request(app)
+      .post('/api/orders')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ ...recipient, [field]: 'false' });
+
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ data: null, error: 'VALIDATION_ERROR', message: `${field} 必須為 boolean` });
+    expect(db.prepare('SELECT COUNT(*) AS n FROM orders WHERE user_id = ?').get(user.id).n).toBe(0);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM cart_items WHERE user_id = ?').get(user.id).n).toBe(1);
+  });
+
   it('配送方式不合法回 400，且不建立訂單、不扣庫存、保留購物車', async () => {
     const { token, user } = await registerUser();
     const productId = await createProduct(adminToken, 300, 5);

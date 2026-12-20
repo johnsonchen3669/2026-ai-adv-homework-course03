@@ -14,7 +14,7 @@ const REMOTE_FEE = 200;
 const URGENT_FEE = 250;
 
 function isValidMethod(method) {
-  return Object.prototype.hasOwnProperty.call(BASE_FEES, method);
+  return typeof method === 'string' && Object.prototype.hasOwnProperty.call(BASE_FEES, method);
 }
 
 /**

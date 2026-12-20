@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../database');
 const authMiddleware = require('../middleware/authMiddleware');
 const { calculateShipping } = require('../utils/shipping');
+const { parseShippingOptions } = require('../utils/shippingRequest');
 
 const router = express.Router();
 
@@ -91,14 +92,9 @@ router.use(authMiddleware);
  *           description: 訂單總額（商品小計＋運費）
  */
 router.post('/quote', (req, res) => {
-  const { shippingMethod = 'home', isRemote = false, isUrgent = false } = req.body || {};
-
-  if (!['home', 'store'].includes(shippingMethod)) {
-    return res.status(400).json({
-      data: null,
-      error: 'VALIDATION_ERROR',
-      message: '配送方式必須為 home（宅配）或 store（超商取貨）'
-    });
+  const { options, message } = parseShippingOptions(req.body);
+  if (!options) {
+    return res.status(400).json({ data: null, error: 'VALIDATION_ERROR', message });
   }
 
   const { subtotal } = db.prepare(
@@ -108,12 +104,7 @@ router.post('/quote', (req, res) => {
      WHERE ci.user_id = ?`
   ).get(req.user.userId);
 
-  const quote = calculateShipping({
-    subtotal,
-    method: shippingMethod,
-    isRemote: Boolean(isRemote),
-    isUrgent: Boolean(isUrgent),
-  });
+  const quote = calculateShipping({ subtotal, ...options });
 
   res.json({ data: quote, error: null, message: '成功' });
 });
