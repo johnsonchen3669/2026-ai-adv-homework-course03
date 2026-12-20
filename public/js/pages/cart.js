@@ -13,9 +13,17 @@ createApp({
       }, 0);
     });
 
-    const shipping = computed(function () {
-      return total.value >= 500 ? 0 : 150;
-    });
+    // 免運門檻由 API 提供；取得前或失敗時不顯示免運提示，實際運費於結帳頁試算
+    const freeShippingThreshold = ref(null);
+
+    async function loadRates() {
+      try {
+        const res = await apiFetch('/api/shipping/rates');
+        freeShippingThreshold.value = res.data.free_shipping_threshold;
+      } catch (e) {
+        freeShippingThreshold.value = null;
+      }
+    }
 
     async function loadCart() {
       loading.value = true;
@@ -83,10 +91,11 @@ createApp({
 
     onMounted(function () {
       loadCart();
+      loadRates();
     });
 
     return {
-      items, loading, total, shipping, confirmDialog, pendingDelete,
+      items, loading, total, freeShippingThreshold, confirmDialog, pendingDelete,
       updateQuantity, confirmDelete, onDialogClose, goCheckout
     };
   }

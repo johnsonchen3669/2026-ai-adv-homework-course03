@@ -21,12 +21,17 @@
 │   │   ├── sessionMiddleware.js    # 提取 X-Session-Id header → 設定 req.sessionId（訪客購物車用）
 │   │   └── errorHandler.js         # 全域錯誤處理：安全訊息對照表，500 一律回「伺服器內部錯誤」
 │   ├── utils/
-│   │   └── ecpay.js                # 綠界 ECPay 工具：CheckMacValue 簽章、URL 編碼、AIO 表單產生、QueryTradeInfo 查詢
+│   │   ├── ecpay.js                # 綠界 ECPay 工具：CheckMacValue 簽章、URL 編碼、AIO 表單產生（有運費時附加「運費」品項）、QueryTradeInfo 查詢
+│   │   ├── shipping.js             # 配送運費計算（純函式）：基本運費、滿額免運、偏遠地區／當日急件附加費 → 運費與訂單總額
+│   │   ├── shippingRequest.js      # 解析並驗證配送參數，供運費試算與建立訂單共用
+│   │   ├── shippingSerializer.js   # 運費結果與費率轉成 API 回應格式（snake_case）
+│   │   └── orderSerializer.js      # 訂單回應格式：is_remote／is_urgent 轉為 boolean
 │   └── routes/
 │       ├── authRoutes.js           # 認證路由：註冊、登入、個人資料
 │       ├── productRoutes.js        # 公開商品路由：列表（分頁）、詳情
 │       ├── cartRoutes.js           # 購物車路由：CRUD（含 dualAuth 雙模式認證邏輯）
-│       ├── orderRoutes.js          # 訂單路由：建立、列表、詳情、模擬付款、綠界付款查詢（全部需 JWT）
+│       ├── orderRoutes.js          # 訂單路由：建立（含配送方式與運費）、列表、詳情、模擬付款、綠界付款查詢（全部需 JWT）
+│       ├── shippingRoutes.js       # 運費路由：費率（公開）、以購物車試算運費明細（需 JWT）
 │       ├── adminProductRoutes.js   # 後台商品路由：CRUD（需 JWT + admin）
 │       ├── adminOrderRoutes.js     # 後台訂單路由：列表（含狀態篩選）、詳情（需 JWT + admin）
 │       └── pageRoutes.js           # 頁面路由：渲染 EJS 模板（無認證）+ 綠界付款表單頁
@@ -156,6 +161,13 @@ server.js
 | GET | `/api/orders/:id` | JWT | 訂單詳情 | orderRoutes.js |
 | PATCH | `/api/orders/:id/pay` | JWT | 模擬付款（開發除錯用） | orderRoutes.js |
 | POST | `/api/orders/:id/check-payment` | JWT | 查詢綠界付款狀態 | orderRoutes.js |
+
+### 運費（/api/shipping）
+
+| 方法 | 路徑 | 認證 | 說明 | 檔案 |
+|------|------|------|------|------|
+| GET | `/api/shipping/rates` | 無 | 運費費率與免運門檻 | shippingRoutes.js |
+| POST | `/api/shipping/quote` | JWT | 以目前購物車試算運費明細 | shippingRoutes.js |
 
 ### 後台商品（/api/admin/products）
 
@@ -331,8 +343,13 @@ server.js
 | user_id | TEXT | NOT NULL, FK → users.id | 下單使用者 ID |
 | recipient_name | TEXT | NOT NULL | 收件人姓名 |
 | recipient_email | TEXT | NOT NULL | 收件人 Email |
-| recipient_address | TEXT | NOT NULL | 收件地址 |
-| total_amount | INTEGER | NOT NULL | 訂單總金額 |
+| recipient_address | TEXT | NOT NULL | 宅配為收件地址；超商取貨為取貨門市名稱 |
+| subtotal | INTEGER | 可為 NULL（舊資料以 total_amount 回填） | 商品小計 |
+| shipping_method | TEXT | NOT NULL DEFAULT 'home' | 配送方式：`home` 宅配、`store` 超商取貨 |
+| shipping_fee | INTEGER | NOT NULL DEFAULT 0 | 運費（實收基本運費＋附加費） |
+| is_remote | INTEGER | NOT NULL DEFAULT 0 | 是否為偏遠地區（0/1，API 回傳 boolean） |
+| is_urgent | INTEGER | NOT NULL DEFAULT 0 | 是否為當日急件（0/1，API 回傳 boolean） |
+| total_amount | INTEGER | NOT NULL | 訂單總額＝商品小計＋運費（綠界付款金額） |
 | status | TEXT | NOT NULL DEFAULT 'pending', CHECK IN ('pending','paid','failed') | 訂單狀態 |
 | merchant_trade_no | TEXT | 可為 NULL | 綠界交易編號（由 order_no 去除連字號產生，如 `ORD20260412A1B2C`） |
 | created_at | TEXT | NOT NULL DEFAULT datetime('now') | 建立時間 |

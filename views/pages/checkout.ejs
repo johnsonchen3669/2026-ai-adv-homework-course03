@@ -23,11 +23,47 @@
           <span class="text-ink-soft">{{ item.product.name }} × {{ item.quantity }}</span>
           <span>NT$ {{ (item.product.price * item.quantity).toLocaleString() }}</span>
         </li>
-        <li class="flex justify-between text-sm"><span class="text-ink-soft">運費</span><span>{{ shipping === 0 ? '免運' : 'NT$ ' + shipping }}</span></li>
+        <li class="flex justify-between text-sm"><span class="text-ink-soft">運費</span><span>{{ quote ? formatFee(quote.shipping_fee) : '計算中…' }}</span></li>
       </ul>
     </div>
 
     <form id="checkout-form" @submit.prevent="submitOrder" novalidate class="flex flex-1 flex-col gap-5 md:gap-8">
+      <fieldset class="panel flex flex-col gap-4 p-5 md:gap-6 md:p-8" data-testid="shipping-options">
+        <legend class="contents">
+          <span class="block font-serif text-lg font-bold md:text-xl">配送方式</span>
+        </legend>
+        <div class="grid gap-3 md:grid-cols-2">
+          <label v-for="opt in shippingOptions" :key="opt.value"
+            class="flex cursor-pointer items-center gap-3 rounded-[8px] border-[1.5px] px-4 py-3.5 transition-colors duration-150 md:gap-4 md:px-5 md:py-4"
+            :class="form.shippingMethod === opt.value ? 'border-moss bg-moss-tint' : 'border-line bg-surface hover:bg-paper-deep'">
+            <input type="radio" name="shippingMethod" :value="opt.value" v-model="form.shippingMethod" class="size-5 accent-moss" />
+            <span class="flex-1">
+              <span class="block text-[15px] font-medium">{{ opt.label }}</span>
+              <span class="block text-[13px] text-ink-soft">{{ opt.hint }}</span>
+            </span>
+            <span v-if="rates" class="text-[15px]">NT$ {{ rates.base_fees[opt.value] }}</span>
+          </label>
+        </div>
+        <div class="flex flex-col gap-3">
+          <label class="flex cursor-pointer items-start gap-3">
+            <input type="checkbox" v-model="form.isRemote" name="isRemote" class="mt-1 size-5 accent-moss" />
+            <span>
+              <span class="block text-[15px]">偏遠地區<span v-if="rates" class="text-ink-soft">　加收 NT$ {{ rates.remote_fee }}</span></span>
+              <span class="block text-[13px] text-ink-muted">澎湖、金門、馬祖、綠島、蘭嶼等地區請勾選。</span>
+            </span>
+          </label>
+          <label class="flex cursor-pointer items-start gap-3">
+            <input type="checkbox" v-model="form.isUrgent" name="isUrgent" class="mt-1 size-5 accent-moss" />
+            <span>
+              <span class="block text-[15px]">當日急件<span v-if="rates" class="text-ink-soft">　加收 NT$ {{ rates.urgent_fee }}</span></span>
+              <span class="block text-[13px] text-ink-muted">今天就要送達時選擇。</span>
+            </span>
+          </label>
+        </div>
+        <p v-if="quote && quote.free_shipping_applied" class="rounded-[8px] bg-moss-tint px-4 py-3 text-[13px] font-medium text-moss md:text-sm">已享滿額免運，免收基本運費<span v-if="quote.remote_fee || quote.urgent_fee">；附加費照收</span></p>
+        <p v-else-if="quote && rates" class="rounded-[8px] bg-terracotta-tint px-4 py-3 text-[13px] font-medium text-terracotta md:text-sm">再買 NT$ {{ (rates.free_shipping_threshold - quote.subtotal).toLocaleString() }} 即可免基本運費</p>
+      </fieldset>
+
       <fieldset class="panel flex flex-col gap-4 p-5 md:gap-6 md:p-8">
         <legend class="contents">
           <span class="block font-serif text-lg font-bold md:text-xl">收件資訊</span>
@@ -48,8 +84,8 @@
           </div>
         </div>
         <div>
-          <label for="recipient-address" class="field-label">收件地址</label>
-          <input id="recipient-address" v-model="form.recipientAddress" type="text" autocomplete="street-address" placeholder="例如：台北市大安區溫州街 18 巷 3 號" class="field-input"
+          <label for="recipient-address" class="field-label">{{ isStore ? '取貨門市名稱' : '收件地址' }}</label>
+          <input id="recipient-address" v-model="form.recipientAddress" type="text" :autocomplete="isStore ? 'off' : 'street-address'" :placeholder="isStore ? '例如：7-ELEVEN 溫州門市' : '例如：台北市大安區溫州街 18 巷 3 號'" class="field-input"
             :aria-invalid="!!errors.recipientAddress" :aria-describedby="errors.recipientAddress ? 'recipient-address-error' : null" />
           <p v-if="errors.recipientAddress" id="recipient-address-error" class="field-error">{{ errors.recipientAddress }}</p>
         </div>
@@ -85,11 +121,17 @@
         </ul>
         <dl class="flex flex-col gap-2.5 border-t border-line pt-4 text-[15px]">
           <div class="flex justify-between"><dt class="text-ink-soft">商品小計</dt><dd>NT$ {{ cartTotal.toLocaleString() }}</dd></div>
-          <div class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd>{{ shipping === 0 ? '免運' : 'NT$ ' + shipping }}</dd></div>
+          <template v-if="quote">
+            <div class="flex justify-between"><dt class="text-ink-soft">基本運費（{{ isStore ? '超商取貨' : '宅配' }}）</dt><dd data-testid="base-fee">{{ quote.free_shipping_applied ? '免運' : 'NT$ ' + quote.base_fee_charged }}</dd></div>
+            <div v-if="quote.remote_fee" class="flex justify-between"><dt class="text-ink-soft">偏遠地區附加費</dt><dd>NT$ {{ quote.remote_fee }}</dd></div>
+            <div v-if="quote.urgent_fee" class="flex justify-between"><dt class="text-ink-soft">當日急件附加費</dt><dd>NT$ {{ quote.urgent_fee }}</dd></div>
+            <div class="flex justify-between font-medium"><dt>運費</dt><dd data-testid="shipping-fee">{{ formatFee(quote.shipping_fee) }}</dd></div>
+          </template>
+          <div v-else class="flex justify-between"><dt class="text-ink-soft">運費</dt><dd>計算中…</dd></div>
         </dl>
         <div class="flex items-end justify-between border-t border-line pt-4">
           <span class="font-medium">總計</span>
-          <span class="price text-[31px] leading-none">NT$ {{ grandTotal.toLocaleString() }}</span>
+          <span class="price text-[31px] leading-none" data-testid="grand-total">NT$ {{ grandTotal.toLocaleString() }}</span>
         </div>
       </div>
 

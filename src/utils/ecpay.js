@@ -110,7 +110,9 @@ function buildAioFormHtml(order, items, config) {
     PaymentType: 'aio',
     TotalAmount: String(order.total_amount),
     TradeDesc: encodeURIComponent('花卉電商訂單'),
-    ItemName: buildItemName(items),
+    ItemName: buildItemName(
+      order.shipping_fee > 0 ? [...items, { product_name: '運費', quantity: 1 }] : items
+    ),
     ReturnURL: baseUrl + '/ecpay/notify',
     ClientBackURL: baseUrl + '/orders/' + order.id + '?payment=pending',
     ChoosePayment: 'ALL',

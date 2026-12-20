@@ -6,7 +6,8 @@
 |------|------|------|
 | 檔案名稱（路由） | camelCase | `authRoutes.js`, `adminProductRoutes.js` |
 | 檔案名稱（middleware） | camelCase | `authMiddleware.js`, `errorHandler.js` |
-| 檔案名稱（測試） | camelCase + `.test.js` | `auth.test.js`, `adminOrders.test.js` |
+| 檔案名稱（unit／integration 測試） | camelCase + `.test.js` | `auth.test.js`, `adminOrders.test.js` |
+| 檔案名稱（E2E 測試） | kebab-case + `.spec.js`（Playwright 慣例） | `ecpay-webatm.spec.js` |
 | 檔案名稱（前端 JS） | kebab-case | `header-init.js`, `admin-products.js` |
 | 檔案名稱（EJS 模板） | kebab-case | `product-detail.ejs`, `order-detail.ejs` |
 | 資料庫表名 | snake_case（複數） | `users`, `cart_items`, `order_items` |
@@ -37,8 +38,8 @@ module.exports = db;
 ```
 
 注意事項：
-- `vitest.config.js` 使用 ESM（`import`），因為 Vitest 要求
-- 測試檔案（`tests/*.test.js`）使用 CommonJS
+- `vitest.unit.config.mjs`、`vitest.integration.config.mjs` 使用 ESM（`import`），因為 Vitest 要求
+- 測試檔案（`test/` 下的 `.test.js`、`.spec.js`）使用 CommonJS
 - 前端 JS（`public/js/`）在瀏覽器中以 `<script>` 載入，使用全域變數模式
 
 ## 新增 API 端點步驟
@@ -94,8 +95,8 @@ router.get('/profile', authMiddleware, (req, res) => { ... });
  */
 ```
 
-6. **撰寫測試**：在 `tests/` 下新增對應測試檔案
-7. **更新 vitest.config.js**：在 `sequence.files` 中加入新測試檔案（注意順序依賴）
+6. **撰寫測試**：API 測試放 `test/integration/`，純邏輯測試放 `test/unit/`，檔名符合 `*.test.js` 就會自動執行
+7. **更新 API 文件**：執行 `npm run openapi` 更新 `openapi.json`
 
 ## 新增 Middleware 步驟
 
@@ -151,6 +152,7 @@ CREATE TABLE IF NOT EXISTS your_table (
 | `ADMIN_EMAIL` | 種子管理員信箱 | 選填 | `admin@hexschool.com` |
 | `ADMIN_PASSWORD` | 種子管理員密碼 | 選填 | `12345678` |
 | `NODE_ENV` | 執行環境 | 選填 | 無（影響 bcrypt salt rounds：`test` → 1，其他 → 10） |
+| `DB_PATH` | SQLite 資料庫路徑；設為 `:memory:` 使用記憶體 DB | 選填 | `database.sqlite` |
 | `ECPAY_MERCHANT_ID` | 綠界商店代號 | 選填（目前未使用） | `3002607` |
 | `ECPAY_HASH_KEY` | 綠界 HashKey | 選填（目前未使用） | — |
 | `ECPAY_HASH_IV` | 綠界 HashIV | 選填（目前未使用） | — |
@@ -207,7 +209,7 @@ CREATE TABLE IF NOT EXISTS your_table (
 
 ### 標記規則
 
-- `tags`：功能分類，使用 `[Auth]`、`[Products]`、`[Cart]`、`[Orders]`、`[Admin Products]`、`[Admin Orders]`
+- `tags`：功能分類，使用 `[Auth]`、`[Products]`、`[Cart]`、`[Orders]`、`[Shipping]`、`[Admin Products]`、`[Admin Orders]`
 - `security`：需認證的端點加上 `- bearerAuth: []`，購物車端點同時列出 `- sessionId: []`
 - `responses`：每個可能的 HTTP 狀態碼都應列出（200/201/400/401/403/404/409）
 - 所有回應 schema 必須包含 `data`、`error`、`message` 三個頂層欄位
