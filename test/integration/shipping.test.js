@@ -8,6 +8,24 @@ async function createProduct(adminToken, price) {
   return res.body.data.id;
 }
 
+describe('Shipping rates API', () => {
+  it('未登入也能取得運費費率與免運門檻', async () => {
+    const res = await request(app).get('/api/shipping/rates');
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({
+      data: {
+        base_fees: { home: 120, store: 60 },
+        free_shipping_threshold: 1500,
+        remote_fee: 200,
+        urgent_fee: 250,
+      },
+      error: null,
+      message: '成功',
+    });
+  });
+});
+
 describe('Shipping quote API', () => {
   let adminToken;
   let product500;
@@ -34,8 +52,8 @@ describe('Shipping quote API', () => {
     expect(res.body.data).toMatchObject({
       subtotal: 1000,
       method: 'home',
-      baseFeeCharged: 120,
-      shippingFee: 120,
+      base_fee_charged: 120,
+      shipping_fee: 120,
       total: 1120,
     });
   });
@@ -56,11 +74,11 @@ describe('Shipping quote API', () => {
     expect(res.body.data).toMatchObject({
       subtotal: 1500,
       method: 'store',
-      freeShippingApplied: true,
-      baseFeeCharged: 0,
-      remoteFee: 200,
-      urgentFee: 250,
-      shippingFee: 450,
+      free_shipping_applied: true,
+      base_fee_charged: 0,
+      remote_fee: 200,
+      urgent_fee: 250,
+      shipping_fee: 450,
       total: 1950,
     });
   });
@@ -73,7 +91,7 @@ describe('Shipping quote API', () => {
       .send({});
 
     expect(res.status).toBe(200);
-    expect(res.body.data).toMatchObject({ subtotal: 0, method: 'home', shippingFee: 120, total: 120 });
+    expect(res.body.data).toMatchObject({ subtotal: 0, method: 'home', shipping_fee: 120, total: 120 });
   });
 
   it.each([['drone'], [['home']]])('配送方式不合法（%j）回 400', async (shippingMethod) => {

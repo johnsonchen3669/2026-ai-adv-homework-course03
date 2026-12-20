@@ -22,14 +22,16 @@
 │   │   └── errorHandler.js         # 全域錯誤處理：安全訊息對照表，500 一律回「伺服器內部錯誤」
 │   ├── utils/
 │   │   ├── ecpay.js                # 綠界 ECPay 工具：CheckMacValue 簽章、URL 編碼、AIO 表單產生（有運費時附加「運費」品項）、QueryTradeInfo 查詢
-│   │   ├── shipping.js             # 配送運費計算（純函式）：基本運費、滿額免運、偏遠／急件附加費 → 運費與訂單總額
+│   │   ├── shipping.js             # 配送運費計算（純函式）：基本運費、滿額免運、偏遠地區／當日急件附加費 → 運費與訂單總額
+│   │   ├── shippingRequest.js      # 解析並驗證配送參數，供運費試算與建立訂單共用
+│   │   ├── shippingSerializer.js   # 運費結果與費率轉成 API 回應格式（snake_case）
 │   │   └── orderSerializer.js      # 訂單回應格式：is_remote／is_urgent 轉為 boolean
 │   └── routes/
 │       ├── authRoutes.js           # 認證路由：註冊、登入、個人資料
 │       ├── productRoutes.js        # 公開商品路由：列表（分頁）、詳情
 │       ├── cartRoutes.js           # 購物車路由：CRUD（含 dualAuth 雙模式認證邏輯）
 │       ├── orderRoutes.js          # 訂單路由：建立（含配送方式與運費）、列表、詳情、模擬付款、綠界付款查詢（全部需 JWT）
-│       ├── shippingRoutes.js       # 運費試算路由：以購物車計算運費明細（需 JWT）
+│       ├── shippingRoutes.js       # 運費路由：費率（公開）、以購物車試算運費明細（需 JWT）
 │       ├── adminProductRoutes.js   # 後台商品路由：CRUD（需 JWT + admin）
 │       ├── adminOrderRoutes.js     # 後台訂單路由：列表（含狀態篩選）、詳情（需 JWT + admin）
 │       └── pageRoutes.js           # 頁面路由：渲染 EJS 模板（無認證）+ 綠界付款表單頁
@@ -164,6 +166,7 @@ server.js
 
 | 方法 | 路徑 | 認證 | 說明 | 檔案 |
 |------|------|------|------|------|
+| GET | `/api/shipping/rates` | 無 | 運費費率與免運門檻 | shippingRoutes.js |
 | POST | `/api/shipping/quote` | JWT | 以目前購物車試算運費明細 | shippingRoutes.js |
 
 ### 後台商品（/api/admin/products）

@@ -55,7 +55,7 @@ describe('建立訂單：配送方式與運費', () => {
       total_amount: 1120,
       status: 'pending',
     });
-    expect(res.body.data.shipping).toMatchObject({ baseFeeCharged: 120, remoteFee: 200, urgentFee: 0, shippingFee: 320, total: 1120 });
+    expect(res.body.data.shipping).toMatchObject({ base_fee_charged: 120, remote_fee: 200, urgent_fee: 0, shipping_fee: 320, total: 1120 });
 
     const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(res.body.data.id);
     expect(order).toMatchObject({
@@ -122,8 +122,8 @@ describe('建立訂單：配送方式與運費', () => {
     const quote = await request(app).post('/api/shipping/quote').set('Authorization', `Bearer ${token}`).send(options);
     const order = await request(app).post('/api/orders').set('Authorization', `Bearer ${token}`).send({ ...recipient, ...options });
 
-    expect(quote.body.data).toMatchObject({ subtotal: 900, shippingFee: 310, total: 1210 });
-    expect(order.body.data.shipping_fee).toBe(quote.body.data.shippingFee);
+    expect(quote.body.data).toMatchObject({ subtotal: 900, shipping_fee: 310, total: 1210 });
+    expect(order.body.data.shipping_fee).toBe(quote.body.data.shipping_fee);
     expect(order.body.data.total_amount).toBe(quote.body.data.total);
   });
 

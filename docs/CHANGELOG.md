@@ -6,7 +6,7 @@
 
 ### Added
 - 配送運費：新增 `src/utils/shipping.js`（宅配 120、超商取貨 60、滿 1,500 免基本運費、偏遠地區 +200、當日急件 +250）與 unit test
-- 新增 `POST /api/shipping/quote` 運費試算 API
+- 新增 `POST /api/shipping/quote` 運費試算 API 與 `GET /api/shipping/rates` 運費費率 API（公開）
 - 訂單新增 `subtotal`、`shipping_method`、`shipping_fee`、`is_remote`、`is_urgent` 欄位；`total_amount` 改為商品小計＋運費
 - 結帳頁新增配送方式、偏遠地區與當日急件選項及即時運費明細；訂單頁與後台顯示配送方式與運費
 - 新增 `GLOSSARY.md` 領域用語表
@@ -27,7 +27,12 @@
 - 新增 `POST /api/orders/:id/check-payment` API：透過 QueryTradeInfo API 主動查詢付款狀態（取代本地端無法接收的 Server Notify）
 - 訂單新增 `merchant_trade_no` 欄位：對應綠界 MerchantTradeNo，由 order_no 去除連字號產生
 
+### Fixed
+- `isRemote`／`isUrgent` 不是 boolean 時回 400，避免字串 `"false"` 被當成 true 而多收附加費
+
 ### Changed
+- 運費試算回應與訂單回應的 `shipping` 明細改用 snake_case 欄位
+- 購物車與結帳頁的費率、免運門檻改由 API 取得，不再寫死於前端程式
 - 移除前端寫死的「滿 500 免運、未滿收 150」規則，購物車、首頁、商品頁、頁尾文案改為新運費規則
 - 綠界付款商品名稱在有運費時附加「運費」項目
 - 結帳頁面（checkout.js）：建立訂單後導向訂單確認頁 `/orders/:id`，由使用者確認後再前往綠界付款

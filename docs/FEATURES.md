@@ -255,6 +255,7 @@
 | 400 | VALIDATION_ERROR | 缺少收件人欄位 |
 | 400 | VALIDATION_ERROR | Email 格式不正確 |
 | 400 | VALIDATION_ERROR | 配送方式不是 home／store |
+| 400 | VALIDATION_ERROR | isRemote／isUrgent 不是 boolean（例如字串 `"false"`） |
 | 400 | CART_EMPTY | 購物車為空 |
 | 400 | STOCK_INSUFFICIENT | 庫存不足（訊息中列出所有不足商品名稱） |
 
@@ -318,19 +319,26 @@
 - 附加費可同時成立並累加；滿額免運不免附加費。
 - 運費＝免運後的基本運費＋附加費；訂單總額＝商品小計＋運費。
 
+### GET /api/shipping/rates — 運費費率
+
+**行為描述**：公開端點（訪客購物車也會用到），回傳費率與免運門檻，供購物車與結帳頁顯示；兩頁的前端程式不寫死金額。
+
+**回應 data**：`base_fees`（`home`、`store`）、`free_shipping_threshold`、`remote_fee`、`urgent_fee`
+
 ### POST /api/shipping/quote — 運費試算
 
 **行為描述**：以登入會員目前購物車的商品小計，依配送方式與附加條件回傳運費明細。結帳頁每次切換條件都會呼叫，金額與實際建立訂單一致。
 
 **Request Body**：`shippingMethod`（`home`／`store`，預設 `home`）、`isRemote`、`isUrgent`（boolean，預設 false）
 
-**回應 data**：`subtotal`、`method`、`baseFee`、`freeShippingApplied`、`baseFeeCharged`、`remoteFee`、`urgentFee`、`shippingFee`、`total`
+**回應 data**：`subtotal`、`method`、`base_fee`、`free_shipping_applied`、`base_fee_charged`、`remote_fee`、`urgent_fee`、`shipping_fee`、`total`
 
 **錯誤情境**：
 
 | 狀態碼 | 錯誤碼 | 情境 |
 |--------|--------|------|
 | 400 | VALIDATION_ERROR | 配送方式不是 home／store |
+| 400 | VALIDATION_ERROR | isRemote／isUrgent 不是 boolean（例如字串 `"false"`） |
 | 401 | UNAUTHORIZED | 未登入 |
 
 ---

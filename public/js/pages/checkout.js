@@ -17,10 +17,10 @@ createApp({
       isUrgent: false
     });
     const quote = ref(null);
-    const freeShippingThreshold = 1500;
+    const rates = ref(null);
     const shippingOptions = [
-      { value: 'home', label: '宅配', hint: '送到你填寫的地址', fee: 120 },
-      { value: 'store', label: '超商取貨', hint: '送到指定門市，到店領取', fee: 60 }
+      { value: 'home', label: '宅配', hint: '送到你填寫的地址' },
+      { value: 'store', label: '超商取貨', hint: '送到指定門市，到店領取' }
     ];
     const isStore = computed(function () { return form.value.shippingMethod === 'store'; });
     const errors = ref({});
@@ -38,6 +38,16 @@ createApp({
 
     function formatFee(fee) {
       return fee === 0 ? '免運' : 'NT$ ' + fee.toLocaleString();
+    }
+
+    async function loadRates() {
+      try {
+        const res = await apiFetch('/api/shipping/rates');
+        rates.value = res.data;
+      } catch (err) {
+        // 費率只用於顯示，取得失敗時不影響試算與下單
+        rates.value = null;
+      }
     }
 
     let quoteSeq = 0;
@@ -114,13 +124,13 @@ createApp({
       const user = Auth.getUser();
       if (user?.name) form.value.recipientName = user.name;
       if (user?.email) form.value.recipientEmail = user.email;
-      await refreshQuote();
+      await Promise.all([loadRates(), refreshQuote()]);
       loading.value = false;
     });
 
     return {
       loading, submitting, summaryOpen, cartItems, form, errors, cartTotal, grandTotal, submitOrder,
-      quote, isStore, shippingOptions, freeShippingThreshold, formatFee
+      quote, isStore, shippingOptions, rates, formatFee
     };
   }
 }).mount('#app');

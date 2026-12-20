@@ -5,6 +5,7 @@ const authMiddleware = require('../middleware/authMiddleware');
 const { queryTradeInfo, verifyCheckMacValue, ECPAY_CONFIG } = require('../utils/ecpay');
 const { calculateShipping } = require('../utils/shipping');
 const { parseShippingOptions } = require('../utils/shippingRequest');
+const { serializeQuote } = require('../utils/shippingSerializer');
 const { serializeOrder } = require('../utils/orderSerializer');
 
 const router = express.Router();
@@ -109,7 +110,7 @@ function generateOrderNo() {
  *                 message:
  *                   type: string
  *       400:
- *         description: 購物車為空、庫存不足、收件資訊缺失或配送方式不合法
+ *         description: 購物車為空、庫存不足、收件資訊缺失或配送參數不合法
  */
 router.post('/', (req, res) => {
   const { recipientName, recipientEmail, recipientAddress } = req.body;
@@ -214,7 +215,7 @@ router.post('/', (req, res) => {
   ).all(orderId);
 
   res.status(201).json({
-    data: { ...serializeOrder(order), shipping, items: orderItems },
+    data: { ...serializeOrder(order), shipping: serializeQuote(shipping), items: orderItems },
     error: null,
     message: '訂單建立成功'
   });

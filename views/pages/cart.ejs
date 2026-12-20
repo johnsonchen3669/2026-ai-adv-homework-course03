@@ -16,8 +16,10 @@
 
   <div v-else class="mt-5 flex flex-col gap-6 md:mt-10 lg:flex-row lg:items-start lg:gap-12" v-cloak>
     <div class="flex flex-1 flex-col gap-5 md:gap-6">
-      <p v-if="total >= freeShippingThreshold" class="rounded-[12px] bg-moss-tint px-4 py-3 text-[13px] font-medium text-moss md:px-5 md:py-4 md:text-sm">已達滿額免運，本單免收基本運費</p>
-      <p v-else class="rounded-[12px] bg-terracotta-tint px-4 py-3 text-[13px] font-medium text-terracotta md:px-5 md:py-4 md:text-sm">再買 NT$ {{ (freeShippingThreshold - total).toLocaleString() }} 即可免基本運費</p>
+      <template v-if="freeShippingThreshold !== null">
+        <p v-if="total >= freeShippingThreshold" class="rounded-[12px] bg-moss-tint px-4 py-3 text-[13px] font-medium text-moss md:px-5 md:py-4 md:text-sm">已達滿額免運，本單免收基本運費</p>
+        <p v-else class="rounded-[12px] bg-terracotta-tint px-4 py-3 text-[13px] font-medium text-terracotta md:px-5 md:py-4 md:text-sm">再買 NT$ {{ (freeShippingThreshold - total).toLocaleString() }} 即可免基本運費</p>
+      </template>
 
       <ul class="border-t border-line">
         <li v-for="item in items" :key="item.id" class="flex gap-3.5 border-b border-line py-4 md:items-center md:gap-6 md:py-6">

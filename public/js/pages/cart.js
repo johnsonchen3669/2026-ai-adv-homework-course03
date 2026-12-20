@@ -13,8 +13,17 @@ createApp({
       }, 0);
     });
 
-    // 與後端 Shipping 模組的 FREE_SHIPPING_THRESHOLD 一致；實際運費於結帳頁由 API 試算
-    const freeShippingThreshold = 1500;
+    // 免運門檻由 API 提供；取得前或失敗時不顯示免運提示，實際運費於結帳頁試算
+    const freeShippingThreshold = ref(null);
+
+    async function loadRates() {
+      try {
+        const res = await apiFetch('/api/shipping/rates');
+        freeShippingThreshold.value = res.data.free_shipping_threshold;
+      } catch (e) {
+        freeShippingThreshold.value = null;
+      }
+    }
 
     async function loadCart() {
       loading.value = true;
@@ -82,6 +91,7 @@ createApp({
 
     onMounted(function () {
       loadCart();
+      loadRates();
     });
 
     return {

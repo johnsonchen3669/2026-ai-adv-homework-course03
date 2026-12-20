@@ -76,8 +76,8 @@ createApp({
     function shippingLabel(order) {
       if (!order) return '';
       const parts = [order.shipping_method === 'store' ? '超商取貨' : '宅配'];
-      if (order.is_remote) parts.push('偏遠');
-      if (order.is_urgent) parts.push('急件');
+      if (order.is_remote) parts.push('偏遠地區');
+      if (order.is_urgent) parts.push('當日急件');
       return parts.join('・');
     }
 
