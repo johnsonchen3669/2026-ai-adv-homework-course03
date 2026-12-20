@@ -132,9 +132,9 @@ export default defineConfig({
 | `test/integration/adminOrders.test.js` | 後台訂單列表、詳情、狀態篩選 | 6 |
 | `test/integration/pages.test.js` | 前台與後台頁面能渲染，且保留頁面腳本依賴的 DOM 鉤子（`#app`、`data-*`、`#cart-badge` 等）、404 狀態碼 | 7 |
 | `test/integration/database.test.js` | `DB_PATH` 隔離驗證（`:memory:` 不設 WAL、指定檔案路徑啟用 WAL） | 依序接續 |
-| `test/integration/shipping.test.js` | 運費試算 API：宅配、超商＋附加費＋滿額免運、空購物車、400、401 | 依序接續 |
+| `test/integration/shipping.test.js` | 運費費率 API（公開）；運費試算 API：宅配、超商＋附加費＋滿額免運、空購物車、配送方式或布林參數不合法 400、401 | 依序接續 |
 | `test/integration/orderAtomicity.test.js` | 建立訂單失敗的原子性：庫存不足（事前檢查）與 transaction 中途失敗（SQLite trigger `RAISE(ABORT)`）皆不留訂單／品項、不扣庫存、保留購物車 | 依序接續 |
-| `test/integration/orderShipping.test.js` | 完整下單流程：會員 → 商品 → 購物車 → 帶配送方式下單；驗證訂單／品項寫入、運費、訂單總額、扣庫存、清空購物車、試算與訂單一致、配送方式不合法 | 依序接續 |
+| `test/integration/orderShipping.test.js` | 完整下單流程：會員 → 商品 → 購物車 → 帶配送方式下單；驗證訂單／品項寫入、運費、訂單總額、扣庫存、清空購物車、試算與訂單一致、配送方式或布林參數不合法 | 依序接續 |
 
 ### E2E（`test/e2e/`）
 
@@ -148,7 +148,7 @@ export default defineConfig({
 - **瀏覽器**：使用本機 Chrome（`channel: 'chrome'`），預設 headless，不需另外 `playwright install`。要看畫面可加 `--headed`：`npm run test:e2e -- --headed`。
 - **帳號**：`admin@hexschool.com` / `12345678`。開始前會透過 API 清空該帳號購物車，避免殘留影響金額。
 - **選擇器**：綠界頁面元素（`#liWebATM`、`#selWebATMBank`、`#WebATMPaySubmit`、提示視窗「關閉」、土地銀行模擬頁的 `Save`）來自綠界測試環境；綠界改版時需同步調整。
-- **產物**：付款成功截圖存到 `test/e2e/screenshots/payment-success-<時間>.png`；失敗時的截圖與 trace 在 `test-results/`，HTML 報告在 `playwright-report/`（`npx playwright show-report`）。三者皆在 `.gitignore`，不進版控。
+- **產物**：每次存兩張截圖到 `test/e2e/screenshots/`：綠界顯示付款成功的 `ecpay-paid-<時間>.png`，以及返回商店後的 `payment-success-<時間>.png`；失敗時的截圖與 trace 在 `test-results/`，HTML 報告在 `playwright-report/`（`npx playwright show-report`）。三者皆在 `.gitignore`，不進版控。
 - **副作用**：E2E 會在本機 `database.sqlite` 建立 admin 的已付款訂單並扣庫存；種子商品庫存用完時可刪除 `database.sqlite` 讓伺服器重新 seed。
 
 ## 輔助函式說明

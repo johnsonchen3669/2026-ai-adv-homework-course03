@@ -15,6 +15,12 @@ async function api(request, method, url, token, data) {
   return res.json();
 }
 
+async function saveScreenshot(page, name) {
+  const file = path.join(SCREENSHOT_DIR, `${name}-${new Date().toISOString().replace(/[:.]/g, '-')}.png`);
+  await page.screenshot({ path: file, fullPage: true, animations: 'disabled' });
+  test.info().annotations.push({ type: 'screenshot', description: file });
+}
+
 test('登入 → 宅配結帳 → 綠界網路 ATM（台灣土地銀行）付款 → 返回商店顯示已付款', async ({ page, request }) => {
   // 準備：清空測試帳號購物車，挑一項有庫存、未達免運的商品
   const login = await api(request, 'POST', '/api/auth/login', null, ADMIN);
@@ -79,6 +85,7 @@ test('登入 → 宅配結帳 → 綠界網路 ATM（台灣土地銀行）付款
 
   // 12. 等待綠界顯示付款成功
   await expect(page.getByText('付款成功', { exact: true })).toBeVisible({ timeout: 30_000 });
+  await saveScreenshot(page, 'ecpay-paid');
 
   // 13. 點擊「返回商店」
   await page.getByRole('link', { name: '返回商店' }).click();
@@ -94,7 +101,5 @@ test('登入 → 宅配結帳 → 綠界網路 ATM（台灣土地銀行）付款
   expect(order.data.total_amount).toBe(expectedTotal);
 
   // 16. 付款並返回站點後的成功截圖
-  const file = path.join(SCREENSHOT_DIR, `payment-success-${new Date().toISOString().replace(/[:.]/g, '-')}.png`);
-  await page.screenshot({ path: file, fullPage: true, animations: 'disabled' });
-  test.info().annotations.push({ type: 'screenshot', description: file });
+  await saveScreenshot(page, 'payment-success');
 });
