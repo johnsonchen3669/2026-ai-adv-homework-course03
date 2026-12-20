@@ -329,7 +329,7 @@ integration 測試透過 `request(app)` 直接對 Express 實例發送請求，�
 | Workflow 檔案 | `.github/workflows/test.yml` |
 | 觸發事件 | `push`（所有分支）、`pull_request`（目標分支 `main`） |
 | 執行器 | `ubuntu-latest` |
-| Node.js 版本 | `22`（搭配 `actions/setup-node@v4` 與 npm cache） |
+| Node.js 版本 | `22`（搭配 `actions/setup-node@v7` 與 npm cache） |
 | 依賴安裝 | `npm ci` |
 
 ### 測試步驟
