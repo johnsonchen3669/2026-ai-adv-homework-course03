@@ -2,7 +2,7 @@
 
 用一個 Claude Code Skill 驅動 Playwright MCP，在真的瀏覽器裡跑完花漾生活的綠界付款流程，最後到綠界測試後台確認訂單。
 
-- **測試影片**：（上傳後填入 YouTube 連結）
+- **測試影片**：[https://youtu.be/zc_K-Es9GMs](https://youtu.be/zc_K-Es9GMs)
 
 ## 組成
 
