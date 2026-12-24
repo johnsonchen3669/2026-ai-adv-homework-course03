@@ -147,11 +147,28 @@ export default defineConfig({
 ## E2E 測試（Playwright）
 
 - **前置**：網站已啟動在 `http://localhost:3001`（`npm run start`）。設定檔 `playwright.config.js` 不使用 `webServer`，不會另外啟動測試伺服器；可用環境變數 `E2E_BASE_URL` 指向其他網址。
-- **瀏覽器**：使用本機 Chrome（`channel: 'chrome'`），預設 headless，不需另外 `playwright install`。要看畫面可加 `--headed`：`npm run test:e2e -- --headed`。
+- **瀏覽器**：預設使用本機 Google Chrome（`channel: 'chrome'`），headless 執行，不需另外 `playwright install`。要看畫面可加 `--headed`：`npm run test:e2e -- --headed`。
+- **沒有 Google Chrome 時**：先下載 Playwright 內建的 Chromium，再用環境變數 `E2E_CHANNEL` 切換：
+
+  ```bash
+  npx playwright install chromium
+  E2E_CHANNEL=chromium npm run test:e2e
+  ```
 - **帳號**：`admin@hexschool.com` / `12345678`。開始前會透過 API 清空該帳號購物車，避免殘留影響金額。
 - **選擇器**：綠界頁面元素（`#liWebATM`、`#selWebATMBank`、`#WebATMPaySubmit`、提示視窗「關閉」、土地銀行模擬頁的 `Save`）來自綠界測試環境；綠界改版時需同步調整。
 - **產物**：每次存兩張截圖到 `test/e2e/screenshots/`：綠界顯示付款成功的 `ecpay-paid-<時間>.png`，以及返回商店後的 `payment-success-<時間>.png`；失敗時的截圖與 trace 在 `test-results/`，HTML 報告在 `playwright-report/`（`npx playwright show-report`）。三者皆在 `.gitignore`，不進版控。
-- **副作用**：E2E 會在本機 `database.sqlite` 建立 admin 的已付款訂單並扣庫存；種子商品庫存用完時可刪除 `database.sqlite` 讓伺服器重新 seed。
+- **副作用**：E2E 會建立 admin 的已付款訂單並扣庫存。用平常的 `npm run start` 啟動時，這些資料會寫進開發用的 `database.sqlite`。
+- **不動到開發資料**：用 `DB_PATH` 讓伺服器改用另一個資料庫檔案，再跑 E2E：
+
+  ```bash
+  # 終端機 1：以獨立的 e2e.sqlite 啟動伺服器（不存在時自動建立並寫入種子資料）
+  DB_PATH=./e2e.sqlite npm run start
+
+  # 終端機 2：執行 E2E
+  npm run test:e2e
+  ```
+
+  `e2e.sqlite` 符合 `.gitignore` 的 `*.sqlite` 規則，不會進版控；種子商品庫存用完時，刪除 `e2e.sqlite` 再重新啟動即可。
 
 ## 瀏覽器 E2E 測試 Skill（綠界信用卡付款）
 
@@ -342,7 +359,8 @@ integration 測試透過 `request(app)` 直接對 Express 實例發送請求，�
 | 項目 | 設定 |
 |------|------|
 | Workflow 檔案 | `.github/workflows/test.yml` |
-| 觸發事件 | `push`（所有分支）、`pull_request`（目標分支 `main`） |
+| 觸發事件 | `push` 到 `main`、目標為 `main` 的 `pull_request` |
+| 重複執行 | `concurrency` 以 workflow 與 PR 編號（或分支）分組，同組有新的 push 時取消舊的執行 |
 | 執行器 | `ubuntu-latest` |
 | Node.js 版本 | `22`（搭配 `actions/setup-node@v7` 與 npm cache） |
 | 依賴安裝 | `npm ci` |
