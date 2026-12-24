@@ -27,7 +27,9 @@ disable-model-invocation: true
 
 1. 在專案根目錄執行 `curl -s -o /dev/null -w "%{http_code}" http://localhost:3001/`。
    - 回應 `200`：沿用使用者已啟動的伺服器，記下 `STARTED_BY_SKILL=no`。
-   - 不是 `200`：先執行 `npm run css:build`，再在背景執行 `npm run dev:server`，每 2 秒檢查一次直到回應 `200`。成功後用 `lsof -nP -t -iTCP:3001 -sTCP:LISTEN` 取得監聽 3001 的程序 PID，記下 `STARTED_BY_SKILL=yes` 與 `SERVER_PID=<PID>`。30 秒內沒有 `200`，或程序提早結束（例如 `.env` 缺 `JWT_SECRET`），就讀程序輸出、停掉剛才的背景程序、回報使用者並中止。
+   - 不是 `200`：先執行 `npm run css:build`，再在背景執行 `npm run dev:server`，並立刻用 `echo $!` 記下背景程序的 `BG_PID`（這是 npm 的 PID，伺服器 node 是它的子程序）。之後每 2 秒檢查一次直到回應 `200`。
+     - 成功：用 `lsof -nP -t -iTCP:3001 -sTCP:LISTEN` 取得監聽 3001 的程序 PID，記下 `STARTED_BY_SKILL=yes` 與 `SERVER_PID=<PID>`。
+     - 30 秒內沒有 `200`，或程序提早結束（例如 `.env` 缺 `JWT_SECRET`）：讀程序輸出，再執行 `pkill -P <BG_PID>; kill <BG_PID>` 停掉 npm 與它啟動的 node（程序已結束時忽略錯誤），然後回報使用者並中止。
 2. 執行 `date +%Y%m%d-%H%M%S` 取得本次編號 `RUN`（本地時間，精確到秒，避免同一分鐘重跑時測試帳號重複註冊而失敗），建立 `docs/e2e/reports/<RUN>/`。
 3. 測試帳號：Email `e2e-<RUN>@example.com`、姓名 `E2E 測試`、密碼 `e2e-pass-1234`。
 4. `browser_navigate` 到 `http://localhost:3001/login`，再用 `browser_resize` 把視窗設成 1280×1000（錄影時放在螢幕右側，左側留給終端機；1280 寬會顯示網站的桌機版）。

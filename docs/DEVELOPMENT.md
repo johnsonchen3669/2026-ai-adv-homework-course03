@@ -153,6 +153,8 @@ CREATE TABLE IF NOT EXISTS your_table (
 | `ADMIN_PASSWORD` | 種子管理員密碼 | 選填 | `12345678` |
 | `NODE_ENV` | 執行環境 | 選填 | 無（影響 bcrypt salt rounds：`test` → 1，其他 → 10） |
 | `DB_PATH` | SQLite 資料庫路徑；設為 `:memory:` 使用記憶體 DB | 選填 | `database.sqlite` |
+| `E2E_BASE_URL` | Playwright E2E 測試的網站網址（僅 `npm run test:e2e` 使用） | 選填 | `http://localhost:3001` |
+| `E2E_CHANNEL` | Playwright E2E 使用的瀏覽器；沒有 Google Chrome 時設為 `chromium` | 選填 | `chrome` |
 | `ECPAY_MERCHANT_ID` | 綠界商店代號 | 選填（未設定時使用綠界測試值） | `3002607` |
 | `ECPAY_HASH_KEY` | 綠界 HashKey | 選填（未設定時使用綠界測試值） | `pwFHCqoQZGmho4w6` |
 | `ECPAY_HASH_IV` | 綠界 HashIV | 選填（未設定時使用綠界測試值） | `EkRm7iFT261dpevs` |

@@ -376,7 +376,7 @@ Workflow 將 unit 與 integration 拆為兩個獨立且具名的步驟，便於�
 
 - **不啟動伺服器、不跑 E2E**：integration 測試以 `supertest` 直接對 Express `app` 發出請求，不需啟動 HTTP 服務，也不在 CI 執行依賴外部綠界測試環境的 E2E 測試。
 - **不需要 GitHub Secrets**：測試使用的 `JWT_SECRET` 由 workflow `env` 與 `vitest.integration.config.mjs` 提供假值（`test-jwt-secret`）；資料庫則由 `vitest.integration.config.mjs` 注入 `DB_PATH=:memory:`，完全不依賴 `.env` 或正式 `database.sqlite`。
-- **CI 與本機工具分工**：CI 環境依作業規範使用 `npm ci` 與 `npm run`；本機日常開發仍使用 Vite+（`vp`）管理 Node 環境與依賴。
+- **只依賴 npm**：CI 使用 `npm ci` 與 `npm run`，本機也只需要 Node.js 與 npm；有安裝 Vite+（`vp`）的話可以替代使用，但不是必要工具。
 
 ### 本機驗證 CI 流程
 

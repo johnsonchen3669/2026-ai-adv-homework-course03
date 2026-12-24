@@ -16,7 +16,7 @@
 ├── database.sqlite                 # SQLite 資料庫檔案（自動建立）
 ├── .env                            # 環境變數（不進版控）
 ├── .env.example                    # 環境變數範本
-├── .github/workflows/test.yml      # GitHub Actions：push／PR 時執行 unit 與 integration 測試
+├── .github/workflows/test.yml      # GitHub Actions：push 到 main 或對 main 發 PR 時執行 unit 與 integration 測試
 ├── .mcp.json                       # Claude Code 的 Playwright MCP 設定（E2E Skill 用）
 ├── .codex/config.toml              # Codex 的 Playwright MCP 設定
 ├── .agents/                        # 共用 agent 設定，skills 連結到 .claude/skills
