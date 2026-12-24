@@ -2979,7 +2979,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "generated-1.png",
+                "url": "ai-hero-vase.jpg",
                 "mode": "cover"
               }
             },
@@ -2992,7 +2992,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "generated.png",
+                "url": "ai-story-florist.jpg",
                 "mode": "cover"
               }
             }
@@ -3040,7 +3040,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "generated-1.png",
+                "url": "ai-hero-vase.jpg",
                 "mode": "cover"
               },
               "layout": "none",
@@ -3485,7 +3485,7 @@
                   "fill": {
                     "type": "image",
                     "enabled": true,
-                    "url": "generated.png",
+                    "url": "ai-story-florist.jpg",
                     "mode": "cover"
                   },
                   "cornerRadius": "$radius-image"
@@ -6834,7 +6834,7 @@
               "fill": {
                 "type": "image",
                 "enabled": true,
-                "url": "generated-1.png",
+                "url": "ai-hero-vase.jpg",
                 "mode": "cover",
                 "transform": [
                   1.6,
@@ -7319,7 +7319,7 @@
                   "fill": {
                     "type": "image",
                     "enabled": true,
-                    "url": "generated.png",
+                    "url": "ai-story-florist.jpg",
                     "mode": "cover"
                   },
                   "cornerRadius": "$radius-image"
@@ -10102,7 +10102,7 @@
                   "fill": {
                     "type": "image",
                     "enabled": true,
-                    "url": "generated.png",
+                    "url": "ai-story-florist.jpg",
                     "mode": "cover"
                   },
                   "cornerRadius": "$radius-image",
