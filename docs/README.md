@@ -64,7 +64,7 @@ npm run postman
 | `npm run dev:server` | 僅啟動伺服器 |
 | `npm run dev:css` | Tailwind CSS watch 模式 |
 | `npm run css:build` | 編譯並壓縮 CSS |
-| `npm run test` | 依序執行 unit 與 integration 測試 |
+| `npm run test` | 依序執行 unit 與 integration 測試（不含 E2E） |
 | `npm run test:unit` | 僅執行 unit 測試 |
 | `npm run test:integration` | 僅執行 integration 測試（記憶體 SQLite） |
 | `npm run test:e2e` | Playwright E2E（需先 `npm run start`） |

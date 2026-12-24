@@ -11,7 +11,8 @@ module.exports = defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: process.env.E2E_BASE_URL || 'http://localhost:3001',
-    channel: 'chrome',
+    // 預設用本機 Google Chrome；沒有 Chrome 時設 E2E_CHANNEL=chromium，改用 Playwright 內建的 Chromium
+    channel: process.env.E2E_CHANNEL || 'chrome',
     headless: true,
     viewport: { width: 1280, height: 1000 },
     locale: 'zh-TW',
