@@ -6,12 +6,30 @@
 ├── app.js                          # Express 應用設定：view engine、靜態檔案、middleware 串接、路由掛載、404/錯誤處理
 ├── server.js                       # 伺服器啟動入口，監聽 PORT（預設 3001）
 ├── package.json                    # 專案設定與 npm scripts
-├── vitest.config.js                # Vitest 測試設定（循序執行、檔案順序）
+├── vitest.unit.config.mjs          # Vitest unit 測試設定
+├── vitest.integration.config.mjs   # Vitest integration 測試設定（DB_PATH=:memory:、循序執行）
+├── playwright.config.js            # Playwright E2E 設定（對已啟動的 http://localhost:3001）
+├── openapi.json                    # 由 npm run openapi 生成的 OpenAPI 文件
+├── GLOSSARY.md                     # 領域用語表（運費、配送等）
 ├── swagger-config.js               # Swagger/OpenAPI 設定（OpenAPI 3.0.3）
 ├── generate-openapi.js             # 從 JSDoc 註解生成 openapi.json
 ├── database.sqlite                 # SQLite 資料庫檔案（自動建立）
 ├── .env                            # 環境變數（不進版控）
 ├── .env.example                    # 環境變數範本
+├── .github/workflows/test.yml      # GitHub Actions：push／PR 時執行 unit 與 integration 測試
+├── .mcp.json                       # Claude Code 的 Playwright MCP 設定（E2E Skill 用）
+├── .codex/config.toml              # Codex 的 Playwright MCP 設定
+├── .agents/                        # 共用 agent 設定，skills 連結到 .claude/skills
+├── .claude/skills/
+│   ├── bloom-design/               # 設計系統 Skill：token、元件規格、響應式與動態規則
+│   └── e2e-payment-test/           # 綠界金流瀏覽器 E2E 測試 Skill（/e2e-payment-test）
+├── scripts/
+│   ├── generate-postman.js         # openapi.json 轉 Postman Collection
+│   └── postprocess-postman.js      # 補上 baseUrl、token、sessionId 變數與認證設定
+├── docs/
+│   ├── design/                     # Pencil 設計稿 bloom.pen、設計稿與切版截圖
+│   ├── e2e/                        # E2E Skill 說明與錄影腳本；reports/ 為本機測試報告（不進版控）
+│   └── plans/                      # 開發計畫與歸檔
 │
 ├── src/
 │   ├── database.js                 # 資料庫初始化：建表、WAL 模式、foreign keys、種子資料（admin + 8 個花卉商品）
@@ -85,14 +103,10 @@
 │           ├── admin-products.js   # 後台商品管理腳本
 │           └── admin-orders.js     # 後台訂單管理腳本
 │
-└── tests/
-    ├── setup.js                    # 測試輔助：getAdminToken()、registerUser()
-    ├── auth.test.js                # 認證 API 測試
-    ├── products.test.js            # 商品 API 測試
-    ├── cart.test.js                # 購物車 API 測試
-    ├── orders.test.js              # 訂單 API 測試
-    ├── adminProducts.test.js       # 後台商品 API 測試
-    └── adminOrders.test.js         # 後台訂單 API 測試
+└── test/
+    ├── unit/                       # 純邏輯測試：運費、綠界簽章與付款表單、Postman 後處理
+    ├── integration/                # supertest API 與頁面測試（記憶體 SQLite），含 setup.js 輔助函式
+    └── e2e/                        # Playwright 綠界網路 ATM 付款測試；screenshots/ 不進版控
 ```
 
 ## 啟動流程

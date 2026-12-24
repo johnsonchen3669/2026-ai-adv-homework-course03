@@ -64,9 +64,13 @@ npm run postman
 | `npm run dev:server` | 僅啟動伺服器 |
 | `npm run dev:css` | Tailwind CSS watch 模式 |
 | `npm run css:build` | 編譯並壓縮 CSS |
-| `npm run test` | 執行全部測試 |
+| `npm run test` | 依序執行 unit 與 integration 測試 |
+| `npm run test:unit` | 僅執行 unit 測試 |
+| `npm run test:integration` | 僅執行 integration 測試（記憶體 SQLite） |
+| `npm run test:e2e` | Playwright E2E（需先 `npm run start`） |
 | `npm run openapi` | 生成 openapi.json |
 | `npm run postman` | 生成最新 openapi.json 並轉換、後處理輸出 Postman Collection（`postman/collection.json`） |
+| `/e2e-payment-test`（在 Claude Code 輸入） | 綠界信用卡付款的瀏覽器 E2E 測試，見 [e2e/README.md](./e2e/README.md) |
 
 ## 文件索引
 
@@ -77,5 +81,7 @@ npm run postman
 | [FEATURES.md](./FEATURES.md) | 功能列表與完成狀態（含行為描述） |
 | [TESTING.md](./TESTING.md) | 測試規範與指南 |
 | [CHANGELOG.md](./CHANGELOG.md) | 更新日誌 |
+| [design/README.md](./design/README.md) | 設計稿、設計系統與切版截圖 |
+| [e2e/README.md](./e2e/README.md) | 綠界金流 E2E 測試 Skill 與錄影腳本 |
 | [plans/](./plans/) | 開發計畫目錄 |
 | [plans/archive/](./plans/archive/) | 已完成計畫歸檔 |

@@ -3,7 +3,6 @@
 用一個 Claude Code Skill 驅動 Playwright MCP，在真的瀏覽器裡跑完花漾生活的綠界付款流程，最後到綠界測試後台確認訂單。
 
 - **測試影片**：（上傳後填入 YouTube 連結）
-- **最近一次報告**：（測試後填入 `reports/<RUN>/report.md` 連結）
 
 ## 組成
 
@@ -12,13 +11,13 @@
 | Skill | [`.claude/skills/e2e-payment-test/SKILL.md`](../../.claude/skills/e2e-payment-test/SKILL.md) | 測試步驟、每步的完成條件、失敗處理、報告格式 |
 | 參考資料 | [`.claude/skills/e2e-payment-test/reference.md`](../../.claude/skills/e2e-payment-test/reference.md) | 各頁面預期文字、驗證錯誤訊息、API 檢查片段、綠界測試卡與後台帳號 |
 | 瀏覽器自動化 | [`.mcp.json`](../../.mcp.json) | Playwright MCP `0.0.85`，使用本機 Chrome、每次獨立的瀏覽器設定 |
-| 測試報告 | `reports/<RUN>/` | 每次執行的 `report.md` 與關鍵截圖 |
+| 測試報告 | `reports/<RUN>/` | 每次執行的 `report.md` 與關鍵截圖；在本機產生，已列入 `.gitignore`，不進版控 |
 
 ## 怎麼執行
 
 1. 第一次使用時，在專案根目錄啟動 Claude Code，允許載入 `.mcp.json` 裡的 `playwright` MCP。
 2. 在 Claude Code 輸入 `/e2e-payment-test`。
-3. Skill 會自己檢查並啟動伺服器（`http://localhost:3001`），開一個 Chrome 視窗依序執行。
+3. Skill 會先檢查 `http://localhost:3001`；沒有在執行就用 `npm run css:build` 與 `npm run dev:server` 啟動，測試結束後再停掉。接著開一個 Chrome 視窗依序執行。
 4. 綠界後台登入頁有圖形驗證碼，Claude 會停下來提示，請在瀏覽器手動輸入並按「登入」，再回覆 Claude 繼續。
 
 ## 測試情境
@@ -43,7 +42,7 @@
 | 情境 2 | 綠界付款頁 → 付款未完成 | 「第二個情境：進到綠界但沒有付款就回來，網站查詢後顯示付款未完成，可以重新付款。」 |
 | 情境 3 | 填卡號、3D 驗證、付款完成 | 「第三個情境：用綠界測試信用卡付款，3D 驗證碼是 1234，回到網站自動確認付款完成。」 |
 | 情境 4 | 綠界後台查詢結果 | 「最後到綠界測試後台查詢這筆訂單，可以看到訂單已建立而且已付款。」 |
-| 結尾 | 終端機的結果表 | 「四個情境都通過，報告和截圖存在 docs/e2e/reports。」 |
+| 結尾 | 終端機的結果表 | 「四個情境都通過，報告和截圖存在本機的 docs/e2e/reports。」 |
 
 **YouTube 上傳**：權限選「不公開」（知道連結的人都能觀看）。
 

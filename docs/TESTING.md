@@ -39,15 +39,17 @@ npm run test:integration
 npm run test:e2e
 ```
 
-本機開發使用 Vite+ 時，也可用 `vp run test`、`vp run test:unit`、`vp run test:integration`，或執行單一測試檔：
+執行單一測試檔：
 
 ```bash
 # 執行單一 unit 測試檔
-vp exec vitest run --config vitest.unit.config.mjs test/unit/ecpay.test.js
+npx vitest run --config vitest.unit.config.mjs test/unit/ecpay.test.js
 
 # 執行單一 integration 測試檔
-vp exec vitest run --config vitest.integration.config.mjs test/integration/orders.test.js
+npx vitest run --config vitest.integration.config.mjs test/integration/orders.test.js
 ```
+
+有安裝 Vite+（`vp` 指令）的話，也可以把 `npm run` 換成 `vp run`、`npx` 換成 `vp exec`；不安裝也不影響。
 
 ## 測試設定
 
@@ -150,6 +152,19 @@ export default defineConfig({
 - **選擇器**：綠界頁面元素（`#liWebATM`、`#selWebATMBank`、`#WebATMPaySubmit`、提示視窗「關閉」、土地銀行模擬頁的 `Save`）來自綠界測試環境；綠界改版時需同步調整。
 - **產物**：每次存兩張截圖到 `test/e2e/screenshots/`：綠界顯示付款成功的 `ecpay-paid-<時間>.png`，以及返回商店後的 `payment-success-<時間>.png`；失敗時的截圖與 trace 在 `test-results/`，HTML 報告在 `playwright-report/`（`npx playwright show-report`）。三者皆在 `.gitignore`，不進版控。
 - **副作用**：E2E 會在本機 `database.sqlite` 建立 admin 的已付款訂單並扣庫存；種子商品庫存用完時可刪除 `database.sqlite` 讓伺服器重新 seed。
+
+## 瀏覽器 E2E 測試 Skill（綠界信用卡付款）
+
+除了上面的 Playwright E2E，另有一套第二課留下的 Claude Code Skill，在看得見的 Chrome 裡測試綠界**信用卡**付款與綠界測試後台。它不是程式化測試，`npm run test:e2e` 不會執行它。
+
+- **執行方式**：在專案根目錄啟動 Claude Code，輸入 `/e2e-payment-test`。第一次使用時要允許載入 `.mcp.json` 的 `playwright` MCP。
+- **測試情境**：結帳欄位驗證錯誤、進入綠界後未付款返回、綠界測試信用卡付款成功、到綠界測試後台查詢訂單。每個情境同時驗證畫面與 API 資料。
+- **伺服器**：Skill 會先檢查 `http://localhost:3001`，沒有在執行就用 `npm run css:build` 與 `npm run dev:server` 啟動，測試結束後再停掉；使用者自己啟動的伺服器不會被停掉。
+- **測試帳號**：每次註冊新帳號 `e2e-<RUN>@example.com`，`RUN` 精確到秒，重跑不會撞號。
+- **人工步驟**：綠界測試後台登入有圖形驗證碼，需要手動輸入。
+- **產物**：報告與截圖存在 `docs/e2e/reports/<RUN>/`，已列入 `.gitignore`，不進版控。
+
+完整說明與錄影腳本見 [docs/e2e/README.md](e2e/README.md)，測試步驟見 [`.claude/skills/e2e-payment-test/SKILL.md`](../.claude/skills/e2e-payment-test/SKILL.md)。
 
 ## 輔助函式說明
 

@@ -16,6 +16,7 @@
 - 新增 `npm run postman`：由 openapi.json 產生 Postman Collection（`{{baseUrl}}`、`token`、`sessionId`、登入自動存 JWT）
 - 新增 GitHub Actions workflow（`.github/workflows/test.yml`）：push／PR 時執行 unit 與 integration 測試
 - 新增 Playwright E2E（`npm run test:e2e`）：綠界網路 ATM（台灣土地銀行）付款到返回商店顯示已付款
+- 綠界金流瀏覽器 E2E 測試 Skill（`/e2e-payment-test`）：以 Playwright MCP 測試欄位驗證錯誤、付款未完成、信用卡付款成功與綠界後台查詢，說明見 `docs/e2e/README.md`
 - bloom-design 設計系統 Skill（`.claude/skills/bloom-design/SKILL.md`）：色彩與字體 token、元件規格、響應式與動態規則、驗收清單
 - Pencil 設計稿（`docs/design/bloom.pen`）：設計系統、前台 8 頁與後台 2 頁的桌機與手機版，以及 1440 / 768 / 390 切版截圖
 - 前台與後台頁面依設計稿全面改版：新配色與字體、線條 SVG 圖示、結帳進度條、原生 `<dialog>` 確認框、手機版選單與底部固定操作列
@@ -31,6 +32,8 @@
 - `isRemote`／`isUrgent` 不是 boolean 時回 400，避免字串 `"false"` 被當成 true 而多收附加費
 
 ### Changed
+- E2E Skill 改用 `npm run css:build`、`npm run dev:server` 啟動伺服器，測試編號精確到秒，結束時停掉 Skill 自己啟動的伺服器
+- 設計稿截圖改為調色盤 PNG，`docs/design/` 由約 33 MB 降至約 10 MB；AI 生成照片改為正確的 `.jpg` 副檔名（`ai-hero-vase.jpg`、`ai-story-florist.jpg`），並同步更新 `bloom.pen` 的引用
 - 運費試算回應與訂單回應的 `shipping` 明細改用 snake_case 欄位
 - 購物車與結帳頁的費率、免運門檻改由 API 取得，不再寫死於前端程式
 - 移除前端寫死的「滿 500 免運、未滿收 150」規則，購物車、首頁、商品頁、頁尾文案改為新運費規則

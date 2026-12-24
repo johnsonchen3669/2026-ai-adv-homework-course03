@@ -17,6 +17,7 @@ disable-model-invocation: true
 - **一步一驗**：每個動作之後用 `browser_snapshot` 或 `browser_wait_for` 確認預期文字出現，才做下一步。
 - **重試一次**：某步失敗（找不到元素、逾時、頁面沒回應）時重新 snapshot 再試一次；仍失敗就截圖、在報告記下原因，把該情境標為 ❌ 並進入下一個情境。下一個情境需要的前置狀態（例如停在結帳頁、購物車有商品）若因此不成立，先自行補做再開始。
 - **準備失敗就中止**：第 0 步任何一項失敗（伺服器起不來、註冊失敗），停止測試並回報使用者，不跑後續情境。
+- **一定要收尾**：不論全部跑完或中途中止，結束前都要做第 6 步，把 Skill 自己啟動的伺服器停掉。
 - **截圖存證**：每個情境的關鍵畫面用 `browser_take_screenshot`，檔名給完整路徑 `docs/e2e/reports/<RUN>/<情境>-<步驟>.png`。
 - 遇到需要人手的步驟（綠界後台的圖形驗證碼），在對話中告訴使用者要做什麼，等使用者回覆後再 snapshot 確認，不要截圖辨識或猜。
 
@@ -24,8 +25,10 @@ disable-model-invocation: true
 
 ### 0. 準備
 
-1. 在專案根目錄執行 `curl -s -o /dev/null -w "%{http_code}" http://localhost:3001/`。不是 `200` 就先 `vp exec tailwindcss -i public/css/input.css -o public/css/output.css`，再用 `vp node --env-file=.env server.js` 背景啟動，每 2 秒檢查一次直到回應 `200`。30 秒內沒有 `200`，或程序提早結束（例如 `.env` 缺 `JWT_SECRET`），就讀程序輸出、回報使用者並中止。
-2. 決定本次編號 `RUN`＝`YYYYMMDD-HHmm`（本地時間），建立 `docs/e2e/reports/<RUN>/`。
+1. 在專案根目錄執行 `curl -s -o /dev/null -w "%{http_code}" http://localhost:3001/`。
+   - 回應 `200`：沿用使用者已啟動的伺服器，記下 `STARTED_BY_SKILL=no`。
+   - 不是 `200`：先執行 `npm run css:build`，再在背景執行 `npm run dev:server`，每 2 秒檢查一次直到回應 `200`。成功後用 `lsof -nP -t -iTCP:3001 -sTCP:LISTEN` 取得監聽 3001 的程序 PID，記下 `STARTED_BY_SKILL=yes` 與 `SERVER_PID=<PID>`。30 秒內沒有 `200`，或程序提早結束（例如 `.env` 缺 `JWT_SECRET`），就讀程序輸出、停掉剛才的背景程序、回報使用者並中止。
+2. 執行 `date +%Y%m%d-%H%M%S` 取得本次編號 `RUN`（本地時間，精確到秒，避免同一分鐘重跑時測試帳號重複註冊而失敗），建立 `docs/e2e/reports/<RUN>/`。
 3. 測試帳號：Email `e2e-<RUN>@example.com`、姓名 `E2E 測試`、密碼 `e2e-pass-1234`。
 4. `browser_navigate` 到 `http://localhost:3001/login`，再用 `browser_resize` 把視窗設成 1280×1000（錄影時放在螢幕右側，左側留給終端機；1280 寬會顯示網站的桌機版）。
 5. 切到「註冊」分頁，填姓名、Email、密碼後按「建立帳號」。
@@ -82,6 +85,7 @@ disable-model-invocation: true
 
 - 測試帳號：e2e-<RUN>@example.com
 - 工具：Playwright MCP（Chrome）
+- 伺服器：由 Skill 啟動，測試後已停止／沿用已啟動的伺服器
 
 | # | 情境 | 結果 | 畫面驗證 | 資料驗證 | 截圖 |
 |---|---|---|---|---|---|
@@ -95,3 +99,11 @@ disable-model-invocation: true
 ```
 
 完成條件：報告檔存在、四列都有結果、每個 ❌ 都寫明失敗在哪一步與原因。
+
+### 6. 收尾
+
+1. `STARTED_BY_SKILL=yes`：執行 `kill <SERVER_PID>`，再用第 0 步的 `curl` 確認不再回應 `200`。
+2. `STARTED_BY_SKILL=no`：不要停止伺服器，它是使用者自己啟動的。
+3. 在對話中說明伺服器的處理方式。
+
+完成條件：Skill 啟動的伺服器已停止，使用者原本啟動的伺服器仍在執行。
